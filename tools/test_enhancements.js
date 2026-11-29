@@ -32,23 +32,24 @@ const lineGroups = V.buildLineGroups(linesMap, parsedIdx.lineGroups || []);
 const groupTree = V.buildGroupTree(parsedIdx.stationGroups, stops);
 const view = V.buildStopView(stops, { linesMap, lineGroups, tree: groupTree });
 
-// Line 1 metrics
+// Line 1 metrics (no schematic mileage fields exposed)
 const m1 = V.computeLineMetrics('l0015', linesMap, stops, lineGroups, timeline);
-assert(m1.totalKm > 37 && m1.totalKm < 38.5, 'Line 1 totalKm expected ~37.7, got ' + m1.totalKm);
+assert.strictEqual(m1.totalKm, undefined, 'Displayed mileage fields must be removed from computeLineMetrics');
+assert.strictEqual(m1.avgSpacingKm, undefined);
 assert.strictEqual(m1.stopCount, 29, 'Line 1 stopCount expected 29, got ' + m1.stopCount);
 assert.strictEqual(m1.firstOpen, '1993-05-28');
 assert(m1.stages.length >= 5, 'Line 1 should have >=5 chronological stages');
-assert(m1.phaseKm.existing > 36 && m1.phaseKm.approved > 0.5);
+assert(m1.stages.every((s) => s.km === undefined), 'Stages must not carry schematic km');
 
 // Grouped line (Line 10 = main + branch)
 const m10 = V.computeLineMetrics('l0025', linesMap, stops, lineGroups, timeline);
-assert(m10.mainKm > 40 && m10.branchKm > 4 && Math.abs(m10.totalKm - (m10.mainKm + m10.branchKm)) < 1e-6);
+assert(m10.memberIds.length === 2 && m10.stopCount > 30, 'Line 10 grouped metrics should aggregate main + branch stops');
 
-// Network metrics
+// Network metrics (station & line counts only, no schematic mileage)
 const netAll = V.computeNetworkMetrics(linesMap, stops, lineGroups, view, { phaseActive: false });
 const netEx = V.computeNetworkMetrics(linesMap, stops, lineGroups, view, { phaseActive: true, phases: new Set(['existing']) });
-assert(netAll.total.km > 2500 && netAll.total.km < 3500, 'Total planning km unexpected: ' + netAll.total.km);
-assert(netEx.active.km > 850 && netEx.active.km < 1050, 'Existing km unexpected: ' + netEx.active.km);
+assert.strictEqual(netAll.total.km, undefined, 'Network metrics must not expose schematic km');
+assert.strictEqual(netEx.active.km, undefined);
 assert(netAll.total.stations > 700, 'Physical stations expected >700, got ' + netAll.total.stations);
 assert(netEx.active.stations > 350 && netEx.active.stations < netAll.total.stations);
 
@@ -60,7 +61,16 @@ const stMetrics = V.computeStationMetrics(stFocus, peoplesSqPin, linesMap, stops
 assert(stMetrics.lineDetails.length >= 3, 'People Square should have >=3 lines');
 assert(stMetrics.transferLabel.includes('换乘站'));
 assert(stMetrics.earliestOpen.startsWith('1995'), 'People Square opened 1995, got ' + stMetrics.earliestOpen);
-assert(stMetrics.lineDetails.every((d) => Number.isFinite(d.cumKm) && d.prev && d.next));
+assert(stMetrics.lineDetails.every((d) => d.cumKm === undefined && d.totalKm === undefined && d.prev && d.next && d.prev.km === undefined && d.next.km === undefined));
+
+// UI cutover contract: no displayed mileage elements/formatters remain in index.html or src/viewer.js
+const htmlSrc = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const viewerSrc = fs.readFileSync(path.join(ROOT, 'src/viewer.js'), 'utf8');
+assert.strictEqual(V.formatKm, undefined, 'formatKm must be removed from viewer_core');
+for (const forbidden of ['id="nsKm"', 'id="tlKm"', 'id="tlApproveKm"', 'id="tlBuildKm"', 'lp-seg-dist', 'lp-tl-km', 'lp-mphase']) {
+  assert(!htmlSrc.includes(forbidden), 'index.html must not contain removed mileage token: ' + forbidden);
+  assert(!viewerSrc.includes(forbidden), 'src/viewer.js must not contain removed mileage token: ' + forbidden);
+}
 
 // Timeline milestone resolution
 assert.strictEqual(V.timelineMilestoneAt(timeline, 1993.41).title, '1号线南段通车');
@@ -171,11 +181,8 @@ assert(!cleanedTl.includes('·'), 'timeline.json must not contain any non-statio
 
 console.log('ALL ENHANCEMENT TESTS PASSED!');
 console.log(JSON.stringify({
-  totalKm: Number(netAll.total.km.toFixed(1)),
-  existingKm: Number(netAll.byPhase.existing.toFixed(1)),
-  approvedKm: Number(netAll.byPhase.approved.toFixed(1)),
-  futureKm: Number(netAll.byPhase.future.toFixed(1)),
   physicalStations: netAll.total.stations,
   existingStations: netEx.active.stations,
   totalLines: netAll.total.lines,
+  existingLines: netEx.active.lines,
 }, null, 2));

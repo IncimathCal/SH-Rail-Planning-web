@@ -2423,38 +2423,13 @@
     if (!bar || !S.linesMap.size) return;
     const net = V.computeNetworkMetrics(S.linesMap, S.stops, S.lineGroups, S.view,
       { phases: S.phases, phaseActive: S.phaseActive });
-    const kmEl = $('nsKm'), lblEl = $('nsKmLbl'), stEl = $('nsStations'), lnEl = $('nsLines');
-    const kmVal = S.phaseActive ? net.active.km : net.total.km;
-    if (kmEl) kmEl.textContent = V.formatKm(kmVal);
-    if (lblEl) {
-      lblEl.textContent = S.phaseActive ? ((PHASE_CYCLE_LABEL[S.phaseCycle] || '') + '里程') : '规划总里程';
-    }
+    const stEl = $('nsStations'), lnEl = $('nsLines');
+    const stLbl = $('nsStationsLbl'), lnLbl = $('nsLinesLbl');
     if (stEl) stEl.textContent = String(S.phaseActive ? net.active.stations : net.total.stations);
     if (lnEl) lnEl.textContent = String(S.phaseActive ? net.active.lines : net.total.lines);
-    const tot = Math.max(0.1, net.total.km);
-    const pEx = (net.byPhase.existing / tot) * 100;
-    const pAp = (net.byPhase.approved / tot) * 100;
-    const pFu = Math.max(0, 100 - pEx - pAp);
-    const bEx = $('nsBarEx'), bAp = $('nsBarAp'), bFu = $('nsBarFu');
-    if (bEx) bEx.style.width = pEx.toFixed(1) + '%';
-    if (bAp) bAp.style.width = pAp.toFixed(1) + '%';
-    if (bFu) bFu.style.width = pFu.toFixed(1) + '%';
-    const leg = $('nsLegend');
-    if (leg) {
-      leg.textContent = '';
-      const items = [
-        { cls: 'ns-seg-ex', label: '既有 ' + Math.round(net.byPhase.existing) + 'km' },
-        { cls: 'ns-seg-ap', label: '近期 ' + Math.round(net.byPhase.approved) + 'km' },
-        { cls: 'ns-seg-fu', label: '远期 ' + Math.round(net.byPhase.future) + 'km' },
-      ];
-      for (const it of items) {
-        const sp = document.createElement('span');
-        const dot = document.createElement('i');
-        dot.className = 'ns-dot ' + it.cls;
-        sp.append(dot, document.createTextNode(it.label));
-        leg.appendChild(sp);
-      }
-    }
+    const prefix = S.phaseActive ? (PHASE_CYCLE_LABEL[S.phaseCycle] || '') : '';
+    if (stLbl) stLbl.textContent = prefix ? (prefix + '车站') : '实体车站';
+    if (lnLbl) lnLbl.textContent = prefix ? (prefix + '线路') : '线路';
   }
   function buildLineList() {
     const host = $('lineList');
@@ -2481,9 +2456,7 @@
       const m = getLineMetrics(line.lineId);
       const meta = document.createElement('span');
       meta.className = 'line-meta';
-      meta.textContent = m
-        ? (V.formatKm(m.totalKm) + 'km' + (m.stopCount > 0 ? ' / ' + m.stopCount + '站' : ''))
-        : '';
+      meta.textContent = (m && m.stopCount > 0) ? (m.stopCount + '站') : '';
       item.append(sw, nm, meta);
       if (!phaseOut) {
         item.addEventListener('click', () => {
@@ -2592,7 +2565,7 @@
       head.appendChild(chip);
     }
     body.appendChild(head);
-    // 线路里程、站点与开通时间数据卡（2026-11-28 增）
+    // 线路站点与开通时间数据卡（2026-11-28 增，2026-11-29 移除估算里程展示）
     const lm = getLineMetrics(lineId);
     if (lm) {
       const mCard = document.createElement('div');
@@ -2615,21 +2588,9 @@
         c.append(vEl, kEl);
         grid.appendChild(c);
       };
-      addMetric(V.formatKm(lm.totalKm), 'km', lm.branchKm > 0.05 ? ('总里程（主 ' + V.formatKm(lm.mainKm) + ' / 支 ' + V.formatKm(lm.branchKm) + '）') : '线路总里程');
       addMetric(lm.stopCount > 0 ? String(lm.stopCount) : '—', lm.stopCount > 0 ? '站' : '', '设站数量');
-      addMetric(lm.avgSpacingKm > 0 ? lm.avgSpacingKm.toFixed(2) : '—', lm.avgSpacingKm > 0 ? 'km' : '', '平均站间距');
       addMetric(lm.firstOpen || '—', '', '首通 / 规划时间');
       mCard.appendChild(grid);
-      const phaseParts = [];
-      if (lm.phaseKm.existing > 0.05) phaseParts.push('既有 ' + V.formatKm(lm.phaseKm.existing) + ' km');
-      if (lm.phaseKm.approved > 0.05) phaseParts.push('近期 ' + V.formatKm(lm.phaseKm.approved) + ' km');
-      if (lm.phaseKm.future > 0.05) phaseParts.push('远期 ' + V.formatKm(lm.phaseKm.future) + ' km');
-      if (phaseParts.length) {
-        const ph = document.createElement('div');
-        ph.className = 'lp-mphase';
-        ph.textContent = '分期里程：' + phaseParts.join('，');
-        mCard.appendChild(ph);
-      }
       body.appendChild(mCard);
 
       if (lm.summary || (lm.stages && lm.stages.length)) {
@@ -2654,10 +2615,7 @@
           const lbl = document.createElement('span');
           lbl.className = 'lp-tl-lbl';
           lbl.textContent = stg.label || (V.TIMELINE_STAGE_ZH[stg.stage] || '');
-          const kmSp = document.createElement('span');
-          kmSp.className = 'lp-tl-km';
-          kmSp.textContent = V.formatKm(stg.km) + 'km';
-          row.append(dt, lbl, kmSp);
+          row.append(dt, lbl);
           tBox.appendChild(row);
         }
         body.appendChild(tBox);
@@ -2906,19 +2864,15 @@
         nm.textContent = row.name || V.stopDisplayName('');
         r.appendChild(nm);
         if (subMetric && row.sid) {
-          const cumKm = subMetric.stopCumKm.get(row.sid);
           const opInfo = subMetric.stopOpen.get(row.sid);
-          const parts = [];
-          if (Number.isFinite(cumKm)) parts.push('K' + cumKm.toFixed(1));
           if (opInfo && opInfo.open) {
             const yrMatch = opInfo.open.match(/(\d{4})/);
-            if (yrMatch) parts.push((opInfo.stage === 'opened' ? '' : '预计') + yrMatch[1]);
-          }
-          if (parts.length) {
-            const sm = document.createElement('span');
-            sm.className = 'lp-stop-meta';
-            sm.textContent = parts.join(' / ');
-            r.appendChild(sm);
+            if (yrMatch) {
+              const sm = document.createElement('span');
+              sm.className = 'lp-stop-meta';
+              sm.textContent = (opInfo.stage === 'opened' ? '' : '预计') + yrMatch[1];
+              r.appendChild(sm);
+            }
           }
         }
         if (sh && shFirst) {
@@ -2952,16 +2906,6 @@
           if (pin) enterStationByPin(pin);
         });
         secEl.appendChild(r);
-        // 站间里程小注：相邻两真实站之间显示区间里程（km）
-        if (subMetric && row.sid && ri + 1 < sec.rows.length && sec.rows[ri + 1].kind !== 'arrow') {
-          const nx = subMetric.stopNext.get(row.sid);
-          if (nx && Number.isFinite(nx.km) && nx.km > 0) {
-            const distRow = document.createElement('div');
-            distRow.className = 'lp-seg-dist';
-            distRow.textContent = nx.km.toFixed(2) + ' km';
-            secEl.appendChild(distRow);
-          }
-        }
       });
       wrap.appendChild(secEl);
     });
@@ -3066,19 +3010,13 @@
         top.appendChild(badge);
       }
       item.appendChild(top);
-      const subParts = [];
-      if (Number.isFinite(ln.cumKm) && Number.isFinite(ln.totalKm)) {
-        subParts.push('里程 K' + ln.cumKm.toFixed(1) + ' / 全线 ' + V.formatKm(ln.totalKm) + 'km');
-      }
       const adj = [];
-      if (ln.prev) adj.push('← ' + V.stopDisplayName(ln.prev.name) + ' (' + ln.prev.km.toFixed(1) + 'km)');
-      if (ln.next) adj.push(V.stopDisplayName(ln.next.name) + ' (' + ln.next.km.toFixed(1) + 'km) →');
-      if (adj.length) subParts.push(adj.join(' ｜ '));
-      if (subParts.length) {
+      if (ln.prev) adj.push('← ' + V.stopDisplayName(ln.prev.name));
+      if (ln.next) adj.push(V.stopDisplayName(ln.next.name) + ' →');
+      if (adj.length) {
         const sub = document.createElement('div');
         sub.className = 'st-line-sub';
-        sub.textContent = subParts.join('\n');
-        sub.style.whiteSpace = 'pre-line';
+        sub.textContent = adj.join(' ｜ ');
         item.appendChild(sub);
       }
       item.addEventListener('click', () => {
@@ -5126,9 +5064,6 @@
     const shHi = S.tl.showcaseHighlight;
     const shHiType = shHi ? shHi.type : '';
     const shHiTime = (shHi && Number.isFinite(shHi.time)) ? shHi.time : null;
-    let liveKm = 0;
-    let approveKm = 0;
-    let buildKm = 0;
     const liveLines = new Set();
     let doneCount = 0;
     let handoverSwitched = 0;
@@ -5165,7 +5100,6 @@
         if (S.tl.buildOn && sg.isLocal) {
           if (sg.buildTime != null && sg.buildTime <= displayT + 0.01) {
             buildCount++;
-            buildKm += sg.totalKm;
             buildingFeats.push({
               type: 'Feature',
               geometry: { type: 'LineString', coordinates: sg.coords },
@@ -5173,7 +5107,6 @@
             });
           } else if (sg.approveTime != null && sg.approveTime <= displayT + 0.01) {
             approveCount++;
-            approveKm += sg.totalKm;
             approvedFeats.push({
               type: 'Feature',
               geometry: { type: 'LineString', coordinates: sg.coords },
@@ -5186,10 +5119,7 @@
       if (sg.endTime <= t) {
         doneCount++;
         handoverSwitched += eff.switched;
-        if (sg.isLocal) {
-          liveKm += sg.totalKm;
-          if (!sg.isConnector) liveLines.add(eff.mainId);
-        }
+        if (sg.isLocal && !sg.isConnector) liveLines.add(eff.mainId);
         doneFeats.push({
           type: 'Feature',
           geometry: { type: 'LineString', coordinates: sg.coords },
@@ -5203,10 +5133,7 @@
           activeTipCoord = (sliced && sliced.tip) ? sliced.tip : sg.coords[0];
         }
         if (sliced && sliced.coords.length >= 2) {
-          if (sg.isLocal) {
-            liveKm += sg.totalKm * rawP;
-            if (!sg.isConnector) liveLines.add(eff.mainId);
-          }
+          if (sg.isLocal && !sg.isConnector) liveLines.add(eff.mainId);
           activeFeats.push({
             type: 'Feature',
             geometry: { type: 'LineString', coordinates: sliced.coords },
@@ -5216,7 +5143,6 @@
         // 在建模式下，当前区段尚未画到的余段继续以在建虚影承接，观感丝滑衔接
         if (S.tl.buildOn && sg.isLocal && sg.buildTime != null && sg.buildTime <= displayT + 0.01) {
           buildCount++;
-          buildKm += sg.totalKm * (1 - rawP);
           buildingFeats.push({
             type: 'Feature',
             geometry: { type: 'LineString', coordinates: sg.coords },
@@ -5317,7 +5243,7 @@
     }
     S.map.getSource('tl-stops-fade').setData({ type: 'FeatureCollection', features: fadeFeats });
 
-    // 更新 HUD 实时数字、大字真实日期（无明确时间表近期/远期/远景不编造具体年份）、在建里程、阶段徽章、大事件/当前车站字幕与滑块
+    // 更新 HUD 实时数字、大字真实日期（无明确时间表近期/远期/远景不编造具体年份）、阶段徽章、大事件/当前车站字幕与滑块
     const dtEl = $('tlDateLabel');
     if (dtEl) {
       if ((activeBatch && activeBatch.stage === 'corridor') || (!activeBatch && displayT >= 2038.2)) {
@@ -5330,16 +5256,6 @@
         dtEl.textContent = V.formatDecimalYear(displayT);
       }
     }
-    const kmEl = $('tlKm');
-    if (kmEl) kmEl.textContent = V.formatKm(liveKm);
-    const aKpi = $('tlApproveKpi');
-    if (aKpi) aKpi.hidden = !(S.tl.buildOn && approveKm >= 0.5);
-    const aKmEl = $('tlApproveKm');
-    if (aKmEl && S.tl.buildOn) aKmEl.textContent = V.formatKm(approveKm);
-    const bKpi = $('tlBuildKpi');
-    if (bKpi) bKpi.hidden = !S.tl.buildOn;
-    const bKmEl = $('tlBuildKm');
-    if (bKmEl && S.tl.buildOn) bKmEl.textContent = V.formatKm(buildKm);
     const stEl = $('tlStations');
     if (stEl) stEl.textContent = String(liveStations);
     const lnEl = $('tlLines');

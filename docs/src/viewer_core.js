@@ -2735,10 +2735,6 @@
     }
     return { coords: out, tip: out[out.length - 1] };
   }
-  function formatKm(km) {
-    if (!Number.isFinite(km) || km < 0) return '0.0';
-    return km >= 100 ? km.toFixed(1) : km.toFixed(1);
-  }
   function formatDecimalYear(t) {
     if (!Number.isFinite(t)) return '';
     const yr = Math.floor(t + 1e-6);
@@ -2806,12 +2802,9 @@
     const grp = lineGroups && lineGroups.ofLine instanceof Map ? lineGroups.ofLine.get(mainId) : null;
     const memberIds = grp && Array.isArray(grp.members) && grp.members.length ? grp.members : [mainId];
 
-    let totalKm = 0, mainKm = 0, branchKm = 0;
-    const phaseKm = { existing: 0, approved: 0, future: 0 };
     const perLine = new Map();
     const stageMap = new Map();
     const uniqueStopKeys = new Set();
-    let totalIntervals = 0;
 
     for (const lid of memberIds) {
       const line = linesMap.get(lid);
@@ -2819,59 +2812,34 @@
       const ordStops = (Array.isArray(stops) ? stops : [])
         .filter((s) => s && s.kind !== 'arrow' && s.lineId === lid)
         .sort((a, b) => (a.stopIndex != null && b.stopIndex != null ? a.stopIndex - b.stopIndex : num(a.t) - num(b.t)));
-      const segKms = [];
-      let lineKm = 0;
       for (const seg of line.segments) {
-        const km = polylineLengthKm(seg.coords);
-        segKms.push({ segIndex: seg.segIndex, km, segStatus: seg.segStatus });
-        lineKm += km;
-        if (seg.segStatus === 'existing') phaseKm.existing += km;
-        else if (seg.segStatus === 'approved') phaseKm.approved += km;
-        else phaseKm.future += km;
         const om = segmentOpenMeta(timeline, lid, seg.segIndex, seg.segStatus);
         const sk = om.time.toFixed(2) + '|' + om.open + '|' + om.label;
-        if (!stageMap.has(sk)) stageMap.set(sk, { time: om.time, open: om.open, label: om.label, stage: om.stage, km: 0 });
-        stageMap.get(sk).km += km;
+        if (!stageMap.has(sk)) stageMap.set(sk, { time: om.time, open: om.open, label: om.label, stage: om.stage });
       }
-      totalKm += lineKm;
-      if (lid === mainId) mainKm += lineKm;
-      else branchKm += lineKm;
 
-      // 计算沿线各站累计里程与前后站间距
-      const stopCumKm = new Map();
+      // 沿线各站前后站与开通时间
       const stopPrev = new Map();
       const stopNext = new Map();
       const stopOpen = new Map();
-      let cum = 0;
       for (let i = 0; i < ordStops.length; i++) {
         const s = ordStops[i];
         if (i > 0) {
-          const prevSeg = segKms[i - 1];
-          const stepKm = prevSeg ? prevSeg.km : haversineKm([ordStops[i - 1].lon, ordStops[i - 1].lat], [s.lon, s.lat]);
-          cum += stepKm;
-          stopPrev.set(s.sid, { sid: ordStops[i - 1].sid, name: ordStops[i - 1].name, km: stepKm });
-          stopNext.set(ordStops[i - 1].sid, { sid: s.sid, name: s.name, km: stepKm });
-          totalIntervals++;
+          stopPrev.set(s.sid, { sid: ordStops[i - 1].sid, name: ordStops[i - 1].name });
+          stopNext.set(ordStops[i - 1].sid, { sid: s.sid, name: s.name });
         }
-        stopCumKm.set(s.sid, cum);
         stopOpen.set(s.sid, stopOpenMeta(timeline, line, s, ordStops));
         const uk = s.groupId ? ('g:' + s.groupId) : s.sid;
         uniqueStopKeys.add(uk);
       }
       if (line.loop && ordStops.length >= 2) {
-        const lastSeg = segKms[ordStops.length - 1];
-        const wrapKm = lastSeg ? lastSeg.km : haversineKm([ordStops[ordStops.length - 1].lon, ordStops[ordStops.length - 1].lat], [ordStops[0].lon, ordStops[0].lat]);
-        stopNext.set(ordStops[ordStops.length - 1].sid, { sid: ordStops[0].sid, name: ordStops[0].name, km: wrapKm });
-        stopPrev.set(ordStops[0].sid, { sid: ordStops[ordStops.length - 1].sid, name: ordStops[ordStops.length - 1].name, km: wrapKm });
-        totalIntervals++;
+        stopNext.set(ordStops[ordStops.length - 1].sid, { sid: ordStops[0].sid, name: ordStops[0].name });
+        stopPrev.set(ordStops[0].sid, { sid: ordStops[ordStops.length - 1].sid, name: ordStops[ordStops.length - 1].name });
       }
       perLine.set(lid, {
         lineId: lid,
-        km: lineKm,
         stopCount: ordStops.length,
         ordStops,
-        segKms,
-        stopCumKm,
         stopPrev,
         stopNext,
         stopOpen,
@@ -2883,17 +2851,11 @@
     const firstOpen = (tlEntry && tlEntry.firstOpen) || (stages.length ? stages[0].open : '');
     const summary = (tlEntry && tlEntry.summary) || '';
     const stopCount = uniqueStopKeys.size;
-    const avgSpacingKm = totalIntervals > 0 ? totalKm / totalIntervals : 0;
 
     return {
       mainId,
       memberIds,
-      totalKm,
-      mainKm,
-      branchKm,
-      phaseKm,
       stopCount,
-      avgSpacingKm,
       firstOpen,
       summary,
       stages,
@@ -2904,10 +2866,8 @@
     const o = opts || {};
     const phases = o.phases instanceof Set ? o.phases : null;
     const phaseActive = !!o.phaseActive && phases != null;
-    const total = { km: 0, lines: 0, stations: 0 };
-    const active = { km: 0, lines: 0, stations: 0 };
-    const byPhase = { existing: 0, approved: 0, future: 0 };
-    const byLayer = { '市区线': 0, '市域线': 0, '预控通道': 0 };
+    const total = { lines: 0, stations: 0 };
+    const active = { lines: 0, stations: 0 };
     const seenTotalLines = new Set();
     const seenActiveLines = new Set();
 
@@ -2918,15 +2878,9 @@
       seenTotalLines.add(mainId);
       let lineHit = false;
       for (const seg of line.segments) {
-        const km = polylineLengthKm(seg.coords);
-        total.km += km;
-        if (seg.segStatus === 'existing') byPhase.existing += km;
-        else if (seg.segStatus === 'approved') byPhase.approved += km;
-        else byPhase.future += km;
-        if (Object.prototype.hasOwnProperty.call(byLayer, line.layer)) byLayer[line.layer] += km;
         if (!phaseActive || phases.has(seg.segStatus)) {
-          active.km += km;
           lineHit = true;
+          break;
         }
       }
       if (lineHit) seenActiveLines.add(mainId);
@@ -2972,7 +2926,7 @@
         if (hit) active.stations++;
       }
     }
-    return { total, active, byPhase, byLayer };
+    return { total, active };
   }
   function computeStationMetrics(st, pin, linesMap, stops, lineGroups, groupTree, timeline, metricsCache) {
     if (!st) return null;
@@ -3002,8 +2956,6 @@
         name: ln.name,
         color: ln.color,
         calls: ln.calls || [],
-        totalKm: m.totalKm,
-        cumKm: (foundStop && foundSub && foundSub.stopCumKm.has(foundStop.sid)) ? foundSub.stopCumKm.get(foundStop.sid) : null,
         prev: (foundStop && foundSub) ? foundSub.stopPrev.get(foundStop.sid) || null : null,
         next: (foundStop && foundSub) ? foundSub.stopNext.get(foundStop.sid) || null : null,
         open: openInfo ? openInfo.open : m.firstOpen,
@@ -3088,7 +3040,7 @@
     outOfChina, wgs84ToGcj02, gcj02ToWgs84, makeDispCoord,
     niceTickStep, formatCoordinate, coordinateTicks, edgeTickPositions,
     haversineKm, polylineCumDistKm, polylineLengthKm, slicePolylineByRatio,
-    formatKm, formatDecimalYear, TIMELINE_STAGE_ZH,
+    formatDecimalYear, TIMELINE_STAGE_ZH,
     segmentOpenMeta, stopOpenMeta, computeLineMetrics, computeNetworkMetrics,
     computeStationMetrics, stationRenameHistory, stationNameAt, timelineMilestoneAt,
   };
