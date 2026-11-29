@@ -124,6 +124,7 @@ for (const [lid, si, desc] of [
   ['l0016', 30, '2号线南延伸（T1/T2—T3）'],
   ['l0056', 22, '嘉闵线南延伸（银都路—旗忠网球中心）'],
   ['l0064', 2, '浦南线（上海科技馆—国际创新协同区）'],
+  ['l0012', 0, '机场联络线南站支线（三林南—上海南站）'],
   ['l0051', 4, '奉贤线一期'],
   ['l0062', 0, '南枫线 亭林—四团段'],
   ['l0062', 7, '南枫线 亭林—省界段'],
@@ -134,6 +135,29 @@ for (const [lid, si, desc] of [
   assert.strictEqual(sm.open, '近期规划', `${desc} should display 近期规划`);
   assert(sm.time > seg20Mid.time && sm.time < seg26.time, `${desc} (${sm.time}) must be strictly between 2032-12 and 远期规划`);
 }
+// Airport Link South Station branch (l0012) must be segStatus=approved and approved in 2018-12
+const l12 = linesMap.get('l0012');
+assert(l12 && l12.segments.length === 1 && l12.segments[0].segStatus === 'approved', 'l0012 segStatus must be approved');
+assert.strictEqual(V.segmentOpenMeta(timeline, 'l0012', 0).approveTime, 2018.95);
+
+// Coincident 3-line stations 镇坪路 (g0052) and 金沙江路 (g0095) must render as big circle pins (not dropped into degenerate zero-length pills)
+for (const [gid, nm] of [['g0052', '镇坪路'], ['g0095', '金沙江路']]) {
+  const pin = view.pins.find((p) => p.groupId === gid);
+  assert(pin && pin.big === true && pin.groupType === 'same-station' && pin.name === nm,
+    `${nm} (${gid}) must exist in view.pins as a clickable big transfer circle`);
+  assert(!view.pills.some((p) => p.groupId === gid), `${nm} (${gid}) must not emit a zero-length pill`);
+}
+
+// 潘广路 (g0343) must be a 2-line same-station transfer between 7号线 (l0021) and future 宝嘉线 (l0047)
+const pgPin = view.pins.find((p) => p.name === '潘广路' && p.groupType === 'same-station');
+assert(pgPin && pgPin.groupId === 'g0343' && pgPin.big === true, '潘广路 must be a same-station transfer pin (g0343)');
+assert(pgPin.lineIds.includes('l0021') && pgPin.lineIds.includes('l0047'), '潘广路 must link 7号线 (l0021) and 宝嘉线 (l0047)');
+const pgFocus = V.stationFocusOf(pgPin, linesMap, lineGroups, groupTree, parsedIdx.indexOrder);
+const pgMetrics = V.computeStationMetrics(pgFocus, pgPin, linesMap, stops, lineGroups, groupTree, timeline);
+assert.strictEqual(pgMetrics.lineDetails.length, 2, '潘广路 station page must list 2 lines');
+assert(pgMetrics.lineDetails.some((d) => d.name === '7号线') && pgMetrics.lineDetails.some((d) => d.name === '宝嘉线'),
+  '潘广路 station page must list both 7号线 and 宝嘉线');
+assert.strictEqual(pgMetrics.earliestOpen, '2010-12-28');
 assert(timeline.deferredStations && timeline.deferredStations['l0030-s08'] && timeline.deferredStations['l0026-s06'] && timeline.deferredStations['l0013-s32'],
   'Should include real deferred stations (14号线龙居路, 11号线陈翔公路, 15号线桂林路)');
 // Line 19 north先行段 (2027-07) with 4 deferred intermediate stations (泰和路/兰岗路/铁山路/铁通路)

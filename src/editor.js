@@ -2573,19 +2573,26 @@
     const kidNote = kids.length ? `（含子组 ${kids.join('、')}）` : '';
     if (isPill) {
       // 药丸：双描边法——黑垫层（厚＋2×边宽）＋白面层，圆帽圆角＝胶囊；命中/提示挂在面层。
-      // 胶囊沿成员站圈位置的贪心最近邻链（planGroupPillChain，n 点连线 n-1 次）
+      // 成员几乎共点（如 3/4/7 镇坪路、3/4/13 金沙江路）时零长路径会丢失，退化为合并大圈。
       const pts = members.map((m) => m.ap.pointAt(m.st.t));
-      const chain = planGroupPillChain(pts);
-      const dstr = 'M' + chain.map((k) => `${pts[k][0].toFixed(2)},${pts[k][1].toFixed(2)}`).join('L');
-      const under = el('path', { d: dstr, class: 'grp-pill-under', fill: 'none', stroke: '#000',
-        'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, pillG);
-      const pill = el('path', { d: dstr, class: 'grp-pill', fill: 'none',
-        'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, pillG);
-      pill.dataset.grp = g.id;
-      const tp = el('title', {}, pill);
-      const nLinesP = logicalLineCount(members.map((m) => m.line), ctx.lineGroups, [...S.lines.values()]);   // 线数口径：支线算一条、联络线不算
-      tp.textContent = `${g.id} ${g.type === 'junction' ? '接轨站' : '同站换乘'}（${nLinesP} 线药丸）：${leafText}${kidNote}`;
-      return { isPill: true, sig, scale: NaN, pend: null, els: [under, pill] };
+      let cx = 0, cy = 0;
+      for (const p of pts) { cx += p[0]; cy += p[1]; }
+      cx /= pts.length; cy /= pts.length;
+      const hasSpread = pts.some((p) => Math.hypot(p[0] - cx, p[1] - cy) > 0.5);
+      if (hasSpread) {
+        // 胶囊沿成员站圈位置的贪心最近邻链（planGroupPillChain，n 点连线 n-1 次）
+        const chain = planGroupPillChain(pts);
+        const dstr = 'M' + chain.map((k) => `${pts[k][0].toFixed(2)},${pts[k][1].toFixed(2)}`).join('L');
+        const under = el('path', { d: dstr, class: 'grp-pill-under', fill: 'none', stroke: '#000',
+          'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, pillG);
+        const pill = el('path', { d: dstr, class: 'grp-pill', fill: 'none',
+          'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, pillG);
+        pill.dataset.grp = g.id;
+        const tp = el('title', {}, pill);
+        const nLinesP = logicalLineCount(members.map((m) => m.line), ctx.lineGroups, [...S.lines.values()]);   // 线数口径：支线算一条、联络线不算
+        tp.textContent = `${g.id} ${g.type === 'junction' ? '接轨站' : '同站换乘'}（${nLinesP} 线药丸）：${leafText}${kidNote}`;
+        return { isPill: true, sig, scale: NaN, pend: null, els: [under, pill] };
+      }
     }
     // 合并圈：位置取距所有成员线路最近点（投影质心迭代收敛）。
     // 接轨站（junction，支线/联络线接轨用）：尺寸与普通设站圆一致（不做换乘大圈）、
