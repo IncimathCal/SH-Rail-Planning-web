@@ -2422,7 +2422,8 @@
     const bar = $('netStatsBar');
     if (!bar || !S.linesMap.size) return;
     const net = V.computeNetworkMetrics(S.linesMap, S.stops, S.lineGroups, S.view,
-      { phases: S.phases, phaseActive: S.phaseActive });
+      { phases: S.phases, phaseActive: S.phaseActive }, S.timeline);
+    const kmEl = $('nsKm'), kmUnit = $('nsKmUnit'), kmLbl = $('nsKmLbl');
     const stEl = $('nsStations'), lnEl = $('nsLines');
     const stLbl = $('nsStationsLbl'), lnLbl = $('nsLinesLbl');
     if (stEl) stEl.textContent = String(S.phaseActive ? net.active.stations : net.total.stations);
@@ -2430,6 +2431,28 @@
     const prefix = S.phaseActive ? (PHASE_CYCLE_LABEL[S.phaseCycle] || '') : '';
     if (stLbl) stLbl.textContent = prefix ? (prefix + '车站') : '实体车站';
     if (lnLbl) lnLbl.textContent = prefix ? (prefix + '线路') : '线路';
+    const mil = net.mileage;
+    if (kmEl && mil) {
+      if (mil.active == null) {
+        kmEl.textContent = '待批复';
+        if (kmUnit) kmUnit.textContent = '';
+        if (kmLbl) kmLbl.textContent = '远期里程';
+      } else {
+        kmEl.textContent = V.formatKm(mil.active);
+        if (kmUnit) kmUnit.textContent = 'km';
+        if (kmLbl) {
+          kmLbl.textContent = !S.phaseActive ? '已通/近期里程'
+            : (S.phaseCycle === 'existing' ? '既有里程' : '在建/近期里程');
+        }
+      }
+      const tot = Math.max(0.1, mil.total);
+      const exEl = $('nsSegEx'), apEl = $('nsSegAp');
+      if (exEl) exEl.style.width = ((mil.existing / tot) * 100).toFixed(2) + '%';
+      if (apEl) apEl.style.width = ((mil.approved / tot) * 100).toFixed(2) + '%';
+      const legEx = $('nsLegEx'), legAp = $('nsLegAp');
+      if (legEx) legEx.textContent = V.formatKm(mil.existing) + 'km';
+      if (legAp) legAp.textContent = V.formatKm(mil.approved) + 'km';
+    }
   }
   function buildLineList() {
     const host = $('lineList');
@@ -2456,7 +2479,10 @@
       const m = getLineMetrics(line.lineId);
       const meta = document.createElement('span');
       meta.className = 'line-meta';
-      meta.textContent = (m && m.stopCount > 0) ? (m.stopCount + '站') : '';
+      const metaParts = [];
+      if (m && Number.isFinite(m.officialKm) && m.officialKm > 0) metaParts.push(V.formatKm(m.officialKm) + 'km');
+      if (m && m.stopCount > 0) metaParts.push(m.stopCount + '站');
+      meta.textContent = metaParts.join(' / ');
       item.append(sw, nm, meta);
       if (!phaseOut) {
         item.addEventListener('click', () => {
@@ -2565,7 +2591,7 @@
       head.appendChild(chip);
     }
     body.appendChild(head);
-    // 线路站点与开通时间数据卡（2026-11-28 增，2026-11-29 移除估算里程展示）
+    // 线路权威里程、设站与开通时间数据卡
     const lm = getLineMetrics(lineId);
     if (lm) {
       const mCard = document.createElement('div');
@@ -2588,9 +2614,29 @@
         c.append(vEl, kEl);
         grid.appendChild(c);
       };
+      if (Number.isFinite(lm.officialKm) && lm.officialKm > 0) {
+        addMetric(V.formatKm(lm.officialKm), 'km', '权威总里程');
+      } else {
+        addMetric('规划待定', '', '规划里程');
+      }
       addMetric(lm.stopCount > 0 ? String(lm.stopCount) : '—', lm.stopCount > 0 ? '站' : '', '设站数量');
       addMetric(lm.firstOpen || '—', '', '首通 / 规划时间');
+      if (lm.existingKm > 0 && lm.approvedKm > 0) {
+        addMetric(V.formatKm(lm.existingKm) + ' / +' + V.formatKm(lm.approvedKm), 'km', '既有 / 近期');
+      } else if (lm.existingKm > 0) {
+        addMetric(V.formatKm(lm.existingKm), 'km', '既有运营');
+      } else if (lm.approvedKm > 0) {
+        addMetric(V.formatKm(lm.approvedKm), 'km', '在建 / 近期');
+      } else {
+        addMetric(layer || '远期', '', '建设阶段');
+      }
       mCard.appendChild(grid);
+      if (lm.kmNote) {
+        const noteEl = document.createElement('div');
+        noteEl.className = 'lp-mphase';
+        noteEl.textContent = lm.kmNote;
+        mCard.appendChild(noteEl);
+      }
       body.appendChild(mCard);
 
       if (lm.summary || (lm.stages && lm.stages.length)) {
@@ -2616,6 +2662,12 @@
           lbl.className = 'lp-tl-lbl';
           lbl.textContent = stg.label || (V.TIMELINE_STAGE_ZH[stg.stage] || '');
           row.append(dt, lbl);
+          if (Number.isFinite(stg.km) && stg.km > 0) {
+            const kmTag = document.createElement('span');
+            kmTag.className = 'lp-tl-km';
+            kmTag.textContent = V.formatKm(stg.km) + ' km';
+            row.appendChild(kmTag);
+          }
           tBox.appendChild(row);
         }
         body.appendChild(tBox);
@@ -3835,6 +3887,20 @@
       const dash = V.lineDashed(line);
       const segList = line.segments;
       const metas = segList.map((sg) => V.segmentOpenMeta(S.timeline, line.lineId, sg.segIndex, sg.segStatus));
+      const stageChordSum = new Map();
+      const segChordLen = new Array(segList.length);
+      for (let si = 0; si < segList.length; si++) {
+        const rawC = [];
+        for (const pt of segList[si].coords) {
+          if (pt && Number.isFinite(pt[0]) && Number.isFinite(pt[1])) rawC.push(dc(pt[0], pt[1]));
+        }
+        const len = rawC.length >= 2 ? Math.max(0.05, V.polylineLengthKm(rawC)) : 0;
+        segChordLen[si] = len;
+        if (len > 0) {
+          const sk = metas[si].stageFrom + '-' + metas[si].stageTo;
+          stageChordSum.set(sk, (stageChordSum.get(sk) || 0) + len);
+        }
+      }
 
       let i = 0;
       while (i < segList.length) {
@@ -3871,8 +3937,13 @@
           const coords = reverseGrow ? rawCoords.slice().reverse() : rawCoords;
           const cumDist = V.polylineCumDistKm(coords);
           const totalKm = cumDist[cumDist.length - 1] || 0;
-          batchTotalKm += Math.max(0.05, totalKm);
-          items.push({ idx, sg, meta, coords, cumDist, totalKm });
+          const wLen = Math.max(0.05, totalKm);
+          const sk = meta.stageFrom + '-' + meta.stageTo;
+          const stSum = stageChordSum.get(sk) || 0;
+          const officialNetKm = (isLocal && Number.isFinite(meta.netKm) && meta.netKm > 0 && stSum > 0)
+            ? (meta.netKm * (wLen / stSum)) : 0;
+          batchTotalKm += wLen;
+          items.push({ idx, sg, meta, coords, cumDist, totalKm, officialNetKm });
         }
         if (items.length) {
           rawBatches.push({
@@ -4002,6 +4073,7 @@
             coords: item.coords,
             cumDist: item.cumDist,
             totalKm: item.totalKm,
+            officialNetKm: item.officialNetKm || 0,
           });
         }
         if (b.isLocal && b.bbox) {
@@ -4130,6 +4202,7 @@
             coords,
             cumDist,
             totalKm,
+            officialNetKm: 0,
           });
         }
       }
@@ -5065,6 +5138,7 @@
     const shHiType = shHi ? shHi.type : '';
     const shHiTime = (shHi && Number.isFinite(shHi.time)) ? shHi.time : null;
     const liveLines = new Set();
+    let liveKm = 0;
     let doneCount = 0;
     let handoverSwitched = 0;
     let approveCount = 0;
@@ -5119,7 +5193,10 @@
       if (sg.endTime <= t) {
         doneCount++;
         handoverSwitched += eff.switched;
-        if (sg.isLocal && !sg.isConnector) liveLines.add(eff.mainId);
+        if (sg.isLocal && !sg.isConnector) {
+          liveLines.add(eff.mainId);
+          liveKm += (sg.officialNetKm || 0);
+        }
         doneFeats.push({
           type: 'Feature',
           geometry: { type: 'LineString', coordinates: sg.coords },
@@ -5133,7 +5210,10 @@
           activeTipCoord = (sliced && sliced.tip) ? sliced.tip : sg.coords[0];
         }
         if (sliced && sliced.coords.length >= 2) {
-          if (sg.isLocal && !sg.isConnector) liveLines.add(eff.mainId);
+          if (sg.isLocal && !sg.isConnector) {
+            liveLines.add(eff.mainId);
+            liveKm += (sg.officialNetKm || 0) * rawP;
+          }
           activeFeats.push({
             type: 'Feature',
             geometry: { type: 'LineString', coordinates: sliced.coords },
@@ -5256,6 +5336,8 @@
         dtEl.textContent = V.formatDecimalYear(displayT);
       }
     }
+    const kmEl = $('tlKm');
+    if (kmEl) kmEl.textContent = V.formatKm(liveKm);
     const stEl = $('tlStations');
     if (stEl) stEl.textContent = String(liveStations);
     const lnEl = $('tlLines');

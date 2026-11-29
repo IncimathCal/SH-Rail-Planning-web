@@ -210,14 +210,13 @@ LINE_RULES = {
 
     # ---------- 市区线（在建线路，按图精准分段 + 真实开工时间） ----------
     "l0034": {
-        "firstOpen": "预计2027-07",
-        "summary": "新一代南北换乘王，2023年11月实质开工；北段江杨南路—上海宝山站预计2027-07先行通车（中间站暂缓），其余北段与南段2028-12、中段2031-12",
+        "firstOpen": "预计2027-12",
+        "summary": "新一代南北换乘王，2023年11月实质开工；北段（一二八纪念路—上海宝山站）预计2027-12通车，南段2028-12，中段2031-12",
         "rules": [
             (0, 1, "远期规划", 2035.00, "远期南延伸（塘湾—虹建路）", "future"),
             (2, 10, "预计2028-12", 2028.95, "19南段（虹建路—世博大道）", "approved", "2023-11", 2023.88),
             (11, 27, "预计2031-12", 2031.95, "19中段（世博大道—一二八纪念路）", "approved", "2024-06", 2024.45),
-            (28, 29, "预计2028-12", 2028.95, "19北段其余段（一二八纪念路—江杨南路）", "approved", "2023-11", 2023.88),
-            (30, 34, "预计2027-07", 2027.54, "19北段先行段（江杨南路—上海宝山站，中间站暂缓）", "approved", "2023-11", 2023.88),
+            (28, 34, "预计2027-12", 2027.95, "19北段（一二八纪念路—上海宝山站）", "approved", "2023-11", 2023.88),
             (35, 41, "远期规划", 2035.00, "远期北延伸（上海宝山站—罗南新村）", "future"),
         ],
     },
@@ -335,27 +334,27 @@ LINE_RULES = {
         ],
     },
     "l0067": {
-        "firstOpen": "预计2028-06",
-        "summary": "示范区线市域线（水乡客厅—虹桥2号航站楼），2022年7月开工，预计2028年6月通车",
-        "rules": [(0, 99, "预计2028-06", 2028.45, "示范区线正线（前湾公园—水乡客厅）", "approved", "2022-07", 2022.53)],
+        "firstOpen": "预计2029-12",
+        "summary": "示范区线市域线（虹桥2号航站楼—水乡客厅），2022年7月开工，预计2029年12月全线通车",
+        "rules": [(0, 99, "预计2029-12", 2029.95, "示范区线全线（虹桥2号航站楼—水乡客厅）", "approved", "2022-07", 2022.53)],
     },
     "l0068": {
-        "firstOpen": "预计2028-06",
-        "summary": "示范区线进虹桥枢纽连接段，2022年7月开工，预计2028年6月同步通车",
-        "rules": [(0, 99, "预计2028-06", 2028.45, "进虹桥段（虹桥2号航站楼）", "approved", "2022-07", 2022.53)],
+        "firstOpen": "预计2029-12",
+        "summary": "示范区线进虹桥枢纽连接段，2022年7月开工，预计2029年12月随全线同步通车",
+        "rules": [(0, 99, "预计2029-12", 2029.95, "进虹桥段（虹桥2号航站楼）", "approved", "2022-07", 2022.53)],
     },
     "l0069": {
-        "firstOpen": "预计2028-06",
-        "summary": "示范区线出省衔接苏浙城际段，2022年7月开工，预计2028年6月同步建成",
-        "rules": [(0, 99, "预计2028-06", 2028.45, "省界衔接段", "approved", "2022-07", 2022.53)],
+        "firstOpen": "预计2029-12",
+        "summary": "示范区线出省衔接苏浙城际段，2022年7月开工，预计2029年12月同步建成",
+        "rules": [(0, 99, "预计2029-12", 2029.95, "省界衔接段", "approved", "2022-07", 2022.53)],
     },
     "l0070": {"firstOpen": "远期规划", "summary": "示范区线东延伸（北翟路—中山公园，远期规划）", "rules": [(0, 99, "远期规划", 2035.00, "远期东延伸（中山公园—北翟路）", "future")]},
     "l0062": {
-        "firstOpen": "近期规划",
-        "summary": "南部东西向市域快线，分亭林—四团段、四团—滴水湖北段与亭林—省界段实施（纳入无明确开通时间表近期规划）",
+        "firstOpen": "预计2031-12",
+        "summary": "南部东西向市域快线：金山段（亭林—枫泾—省界）预计2027年开工、2031年通车；亭林—四团段与四团—滴水湖北段纳入无明确开通时间表近期规划",
         "rules": [
             (0, 6, "近期规划", 2033.30, "亭林—四团段（四团站—亭林）", "near_term", "2023-12", 2023.99),
-            (7, 11, "近期规划", 2033.30, "亭林—省界段（亭林—枫泾—省界）", "near_term"),
+            (7, 11, "预计2031-12", 2031.95, "金山段（亭林—枫泾—省界）", "approved", "2027-01", 2027.05),
         ],
     },
     "l0054": {
@@ -457,16 +456,16 @@ MILESTONES = [
     {"time": 2024.99, "date": "2024年11–12月", "title": "机场联络线首通与17号线西延西岑", "detail": "虹桥至浦东40分钟直达，迈入市域快轨新纪元", "stage": "opened"},
     {"time": 2025.99, "date": "2025年11–12月", "title": "2号线西延蟠祥路与18号线二期开通", "detail": "服务虹桥进博板块与宝山淞南张庙", "stage": "opened"},
     {"time": 2027.20, "date": "预计2027年3月", "title": "22号线（崇明线）开通", "detail": "金吉路—裕安，上海首条越江入崇明岛轨道交通", "stage": "approved"},
-    {"time": 2027.54, "date": "预计2027年7月", "title": "21号线、机场联络线后通段、南汇线与19北段先行段", "detail": "21号线与机场联络线/南汇线直通东方枢纽，19北段江杨南路—上海宝山站先行通车（中间站暂缓）", "stage": "approved"},
+    {"time": 2027.54, "date": "预计2027年7月", "title": "21号线、机场联络线后通段与南汇线", "detail": "21号线与机场联络线后通段、南汇线直通东方枢纽与上海东站", "stage": "approved"},
     {"time": 2027.79, "date": "预计2027年10月", "title": "13号线西延伸与东延伸开通", "detail": "金运路先延伸至诸光路（国家会展中心），张江路东延至丹桂路", "stage": "approved"},
-    {"time": 2027.95, "date": "预计2027年12月", "title": "15号线南延伸开通", "detail": "望园路—紫竹高新区跨江入奉贤", "stage": "approved"},
-    {"time": 2028.45, "date": "预计2028年6月", "title": "12号线西延伸与示范区线市域线", "detail": "洞泾—七莘路接入松江，水乡客厅—虹桥2号航站楼贯通长三角示范区", "stage": "approved"},
-    {"time": 2028.95, "date": "预计2028年12月", "title": "19南北段全通、21剩余段、23号线与嘉闵线北段", "detail": "19北段其余区间及中间站全面投运，23号线贯通并接管原5号线支线，嘉闵线北段通车", "stage": "approved"},
-    {"time": 2029.95, "date": "预计2029年12月", "title": "嘉闵线南段贯通", "detail": "嘉闵线银都路—虹桥2号航站楼贯通，西上海南北快线主体成网", "stage": "approved"},
+    {"time": 2027.95, "date": "预计2027年12月", "title": "15号线南延伸与19号线北段通车", "detail": "15号线望园路—紫竹高新区跨江入奉贤，19号线北段一二八纪念路—上海宝山站通车", "stage": "approved"},
+    {"time": 2028.45, "date": "预计2028年6月", "title": "12号线西延伸开通", "detail": "洞泾—七莘路接入松江，服务G60科创走廊", "stage": "approved"},
+    {"time": 2028.95, "date": "预计2028年12月", "title": "19号线南段、21剩余段、23号线与嘉闵线北段", "detail": "19号线南段通车，23号线建成并接管原5号线支线，嘉闵线北段与21号线浦东T3段投运", "stage": "approved"},
+    {"time": 2029.95, "date": "预计2029年12月", "title": "示范区线全线通车与嘉闵线南段贯通", "detail": "示范区线从虹桥一直通到水乡客厅，嘉闵线银都路—虹桥2号航站楼贯通", "stage": "approved"},
     {"time": 2030.95, "date": "预计2030年12月", "title": "20号线西段东段与嘉闵线北延", "detail": "20西段（交通路—上海马戏城）、20东段（江湾镇—北新园路）及嘉闵线城北路—省界通车", "stage": "approved"},
-    {"time": 2031.95, "date": "预计2031年12月", "title": "19号线中段全线贯通", "detail": "世博大道—一二八纪念路核心越江段拉通，南北换乘王全线成网", "stage": "approved"},
+    {"time": 2031.95, "date": "预计2031年12月", "title": "19号线中段贯通与南枫线金山段通车", "detail": "19号线世博大道—一二八纪念路核心越江段拉通，南枫线金山段（亭林—枫泾—省界）建成通车", "stage": "approved"},
     {"time": 2032.95, "date": "预计2032年12月", "title": "20号线中段贯通（有明确排期线路收官）", "detail": "上海马戏城—江湾镇合龙，有明确开通排期的在建线路全面建成投运", "stage": "approved"},
-    {"time": 2033.30, "date": "近期规划", "title": "无明确开通时间表的近期规划线路", "detail": "含三期再调整（2号线南延伸、嘉闵线南延伸、浦南线）、机场联络线南站支线、奉贤线与南枫线（亭林—四团、四团—滴水湖北、亭林—省界）", "stage": "near_term"},
+    {"time": 2033.30, "date": "近期规划", "title": "无明确开通时间表的近期规划线路", "detail": "含三期再调整（2号线南延伸、嘉闵线南延伸、浦南线）、机场联络线南站支线、奉贤线与南枫线（亭林—四团、四团—滴水湖北）", "stage": "near_term"},
     {"time": 2035.00, "date": "远期规划", "title": "未批复远期规划线网（按线序逐一展示）", "detail": "各线远期延伸、24–31号线（含26号线超级环线）与远期市域快线，尚无确切完工年份", "stage": "future"},
     {"time": 2038.50, "date": "远景预控", "title": "远景预控通道（按线序逐一展示）", "detail": "大叶公路线、隆昌路线、胜竹路线等长远空间控制廊道", "stage": "corridor"},
 ]
@@ -565,6 +564,184 @@ STATION_RENAMES = {
 }
 
 
+# 各期段权威考据里程表（单位：km）
+# 键值：(lineId, rule_from) -> km（标量）或 (line_km, net_km)（共线扣重用）
+# 资料来源：申通地铁/久事集团运营公报、本地权威库《地铁11.xlsx》及国家发改委/上海市批复文件；
+# 未批复远期规划与远景预控线路不列入此表（km=null，不在界面展示估算折线距离）。
+STAGE_KM = {
+    # 1号线（既有 36.9 km）
+    ("l0015", 20): 6.6,
+    ("l0015", 12): 9.5,
+    ("l0015", 24): 5.3,
+    ("l0015", 3): 11.2,
+    ("l0015", 0): 4.3,
+    # 2号线（既有 65.5 km + 近期南延 T3 3.6 km = 69.1 km）
+    ("l0016", 8): 16.4,
+    ("l0016", 19): 2.8,
+    ("l0016", 4): 6.2,
+    ("l0016", 20): 3.4,
+    ("l0016", 1): 8.0,
+    ("l0016", 22): 27.0,
+    ("l0016", 0): 1.7,
+    ("l0016", 30): 3.6,
+    # 3号线（既有 40.3 km）
+    ("l0017", 10): 25.0,
+    ("l0017", 0): 15.3,
+    # 4号线（环线运营 33.7 km；含与3号线共线 11.7 km，全网净增 22.0 km）
+    ("l0018", 0): (9.7, 9.7),
+    ("l0018", 8): (6.1, 6.1),
+    ("l0018", 13): (17.9, 6.2),
+    # 5号线主线（31.6 km；支线 5.8 km 见 l0038 seg 17..20，现状合计 37.4 km）
+    ("l0019", 0): 11.4,
+    ("l0019", 6): 20.2,
+    # 6号线（既有 33.1 km）
+    ("l0020", 0): 31.1,
+    ("l0020", 26): 2.0,
+    # 7号线（既有 44.4 km）
+    ("l0021", 6): 34.4,
+    ("l0021", 0): 10.0,
+    # 8号线（既有 37.5 km）
+    ("l0022", 0): 23.3,
+    ("l0022", 20): 14.2,
+    # 9号线（既有 64.4 km）
+    ("l0023", 3): 29.1,
+    ("l0023", 14): 1.7,
+    ("l0023", 15): 14.5,
+    ("l0023", 0): 5.4,
+    ("l0023", 25): 13.7,
+    # 10号线（主线+支线 既有 46.0 km）
+    ("l0024", 0): 5.0,
+    ("l0025", 6): 24.6,
+    ("l0025", 29): 6.3,
+    ("l0025", 0): 10.1,
+    # 11号线（主线+支线+花桥段 既有 82.4 km）
+    ("l0026", 0): 33.2,
+    ("l0026", 16): 21.5,
+    ("l0026", 29): 7.3,
+    ("l0026", 31): 1.8,
+    ("l0027", 0): 12.6,
+    ("l0027", 4): 6.0,
+    # 12号线（既有 40.4 km + 在建西延 17.3 km = 57.7 km）
+    ("l0028", 0): 19.0,
+    ("l0028", 14): 1.1,
+    ("l0028", 15): 20.3,
+    ("l0028", 31): 17.3,
+    # 13号线（既有 38.8 km + 西延 9.5 km [含 l0044 (8,10) 3.8 km] + 东延 4.5 km = 52.8 km）
+    ("l0029", 26): 9.9,
+    ("l0029", 23): 3.2,
+    ("l0029", 14): 9.4,
+    ("l0029", 2): 16.3,
+    ("l0029", 32): 5.7,
+    ("l0029", 0): 4.5,
+    ("l0044", 8): 3.8,
+    # 14号线（既有 38.5 km）
+    ("l0030", 0): 38.5,
+    # 15号线（既有 42.3 km + 在建南延 10.3 km = 52.6 km）
+    ("l0013", 0): 42.3,
+    ("l0013", 29): 10.3,
+    # 16号线（既有 59.0 km）
+    ("l0031", 2): 52.0,
+    ("l0031", 0): 7.0,
+    # 17号线（既有 41.9 km）
+    ("l0032", 0): 35.3,
+    ("l0032", 12): 6.6,
+    # 18号线（既有 44.9 km）
+    ("l0033", 0): 14.5,
+    ("l0033", 7): 22.3,
+    ("l0033", 25): 8.1,
+    # 19号线（在建 46.2 km）
+    ("l0034", 28): 9.2,
+    ("l0034", 2): 14.5,
+    ("l0034", 11): 22.5,
+    # 20号线（在建 28.4 km）
+    ("l0035", 2): 7.2,
+    ("l0035", 8): 7.8,
+    ("l0035", 13): 13.4,
+    # 21号线（在建 42.0 km：一期 28.0 + 东延 10.6 + T3剩余段 3.4）
+    ("l0036", 6): 28.0,
+    ("l0036", 2): 10.6,
+    ("l0036", 1): 3.4,
+    # 22号线（崇明线一期 在建 42.8 km）
+    ("l0037", 1): 42.8,
+    # 23号线（一期新建 22.8 km + 接管原5号线支线 5.8 km = 28.6 km）
+    ("l0038", 0): 22.8,
+    ("l0038", 17): 5.8,
+    # 机场联络线（首通段 59.0 + 后通段 9.6 = 正线 68.6 km；南站支线 8.2 km，合计 76.8 km）
+    ("l0011", 0): 59.0,
+    ("l0011", 6): 9.6,
+    ("l0012", 0): 8.2,
+    # 南汇线（一期主线 28.0 + 东站支线 6.9 = 34.9 km；l0065 (5,8) 21.0 km 属南枫线四团—滴水湖北段）
+    ("l0065", 0): 28.0,
+    ("l0066", 0): 6.9,
+    ("l0065", 5): 21.0,
+    # 嘉闵线（在建正线 44.0 [北26.5+南17.5] + 北延上海段 9.8 + 近期南延 11.5 = 65.3 km）
+    ("l0056", 7): 26.5,
+    ("l0056", 16): 17.5,
+    ("l0056", 1): 9.8,
+    ("l0056", 22): 11.5,
+    # 示范区线（全线 52.4 km：主线 46.8 + 进虹桥 4.6 + 省界衔接 1.0）
+    ("l0067", 0): 46.8,
+    ("l0068", 0): 4.6,
+    ("l0069", 0): 1.0,
+    # 南枫线（全线 95.6 km：金山段 32.0 + 亭林—四团 42.6 + 四团—滴水湖北 21.0）
+    ("l0062", 7): 32.0,
+    ("l0062", 0): 42.6,
+    # 奉贤线（近期一期 37.0 km）
+    ("l0051", 4): 37.0,
+    # 浦南线（近期一期 69.0 km）
+    ("l0064", 2): 69.0,
+    # 磁浮示范运营线（既有 30.5 km）
+    ("l0054", 3): 30.5,
+    # 金山铁路（既有 56.4 km）
+    ("l0009", 0): 56.4,
+}
+
+# 单线口径覆写与说明（解决 3/4 共线、5→23 移交、13→29 共用段、南汇/南枫跨线归属）
+LINE_KM_META = {
+    "l0018": {
+        "note": "环线运营 33.7 km（含与3号线共线 11.7 km，独立新建 22.0 km；全网汇总已扣重）",
+    },
+    "l0019": {
+        "existingKm": 37.4,
+        "approvedKm": 0.0,
+        "officialKm": 37.4,
+        "note": "现状运营 37.4 km（主线 31.6 km + 支线 5.8 km；支线预计2028年底移交23号线）",
+    },
+    "l0038": {
+        "existingKm": 5.8,
+        "approvedKm": 22.8,
+        "officialKm": 28.6,
+        "note": "建成运营 28.6 km（一期新建 22.8 km + 接管原5号线支线 5.8 km）",
+    },
+    "l0029": {
+        "existingKm": 38.8,
+        "approvedKm": 14.0,
+        "officialKm": 52.8,
+        "note": "既有 38.8 km + 西延 9.5 km（含前湾公园—国家会展中心 3.8 km 远期移交29号线）+ 东延 4.5 km",
+    },
+    "l0044": {
+        "existingKm": 0.0,
+        "approvedKm": 0.0,
+        "officialKm": None,
+        "note": "整线为远期规划待定（前湾公园—国家会展中心 3.8 km 先随13号线西延伸建设）",
+    },
+    "l0065": {
+        "existingKm": 0.0,
+        "approvedKm": 34.9,
+        "officialKm": 34.9,
+        "note": "一期及东站支线 34.9 km（滴水湖北—四团 21.0 km 归入南枫线统计）",
+    },
+    "l0062": {
+        "existingKm": 0.0,
+        "approvedKm": 95.6,
+        "officialKm": 95.6,
+        "note": "全线 95.6 km（金山段 32.0 km + 亭林—四团 42.6 km + 四团—滴水湖北 21.0 km）",
+    },
+    "l0011": {
+        "note": "正线 68.6 km（首通 59.0 + 后通 9.6）+ 近期南站支线 8.2 km = 76.8 km",
+    },
+}
+
 # 各线路/区段真实国家发改委/国务院批复时间表：(lineId, seg_from) -> (approve_text, approve_time)
 # 未批复的远期规划与远景预控线路不列入此表（approveTime 为 null），动画中未到远期展示阶段绝不提前展现。
 APPROVE_MAP = {
@@ -640,7 +817,6 @@ APPROVE_MAP = {
     ("l0034", 2): ("2018-12", 2018.95),
     ("l0034", 11): ("2018-12", 2018.95),
     ("l0034", 28): ("2018-12", 2018.95),
-    ("l0034", 30): ("2018-12", 2018.95),
     ("l0035", 2): ("2018-12", 2018.95),
     ("l0035", 8): ("2018-12", 2018.95),
     ("l0035", 13): ("2018-12", 2018.95),
@@ -751,11 +927,7 @@ DEFERRED_STATIONS = {
     "l0029-s28": {"name": "大渡河路", "lineName": "13号线", "builtTime": 2012.99, "openTime": 2014.83, "openDate": "2014-11-01", "note": "13号线一期西段暂缓站点，2014年11月开通"},
     "l0013-s32": {"name": "桂林路", "lineName": "15号线", "builtTime": 2021.06, "openTime": 2021.49, "openDate": "2021-06-27", "note": "15号线开通5个月后启用，实现9/15号线换乘"},
     "l0030-s08": {"name": "龙居路", "lineName": "14号线", "builtTime": 2021.99, "openTime": 2028.45, "openDate": "暂缓开通", "note": "14号线已建暂缓开通，列车过站不停"},
-    "l0033-s29": {"name": "江杨南路", "lineName": "18号线", "builtTime": 2025.99, "openTime": 2027.54, "openDate": "预计2027-07", "note": "18号线二期主体已建暂缓开通，随19号线北段先行段同步启用"},
-    "l0034-s35": {"name": "泰和路", "lineName": "19号线", "builtTime": 2027.54, "openTime": 2028.95, "openDate": "预计2028-12", "note": "19北段先行段通车时暂缓，2028年底随北段其余区间同步开通"},
-    "l0034-s36": {"name": "兰岗路", "lineName": "19号线", "builtTime": 2027.54, "openTime": 2028.95, "openDate": "预计2028-12", "note": "19北段先行段通车时暂缓，2028年底随北段其余区间同步开通"},
-    "l0034-s37": {"name": "铁山路", "lineName": "19号线", "builtTime": 2027.54, "openTime": 2028.95, "openDate": "预计2028-12", "note": "19北段先行段通车时暂缓，2028年底随北段其余区间同步开通"},
-    "l0034-s38": {"name": "铁通路", "lineName": "19号线", "builtTime": 2027.54, "openTime": 2028.95, "openDate": "预计2028-12", "note": "19北段先行段通车时暂缓，2028年底随北段其余区间同步开通"},
+    "l0033-s29": {"name": "江杨南路", "lineName": "18号线", "builtTime": 2025.99, "openTime": 2027.95, "openDate": "预计2027-12", "note": "18号线二期主体已建暂缓开通，随19号线北段同步启用"},
 }
 
 # 重大线路开工关键事件（用于右上角事件列表及关键节点微停顿）
@@ -782,6 +954,7 @@ GROUNDBREAKING_EVENTS = [
     {"id": "gb-2022-l23l20", "time": 2022.71, "date": "2022年9–12月", "title": "23号线、20西段与12西延开工", "detail": "第三轮骨干地铁集中进入土建高峰", "pauseMs": 850},
     {"id": "gb-2023-l19nf", "time": 2023.88, "date": "2023年11–12月", "title": "19号线、15南延与南枫线开工", "detail": "新一代南北换乘王与南部95公里快线全面开工", "pauseMs": 850},
     {"id": "gb-2024-l20e", "time": 2024.98, "date": "2024年12月", "title": "20号线东中段开工", "detail": "20号线东段与中段全面转入实质施工阶段", "pauseMs": 800},
+    {"id": "gb-2027-nfjs", "time": 2027.05, "date": "2027年", "title": "南枫线金山段开工", "detail": "亭林—朱泾—金山北站—枫泾—省界段启动建设，预计2031年通车", "pauseMs": 800},
 ]
 
 
@@ -921,25 +1094,41 @@ def build_key_events(stops_fc):
 def main():
     lines_fc = json.loads((ROOT / "docs/net/lines.geojson").read_text(encoding="utf-8"))
     stops_fc = json.loads((ROOT / "docs/net/stops.geojson").read_text(encoding="utf-8"))
+    idx_data = json.loads((ROOT / "docs/net/index.json").read_text(encoding="utf-8"))
     segs_by_line = {}
     name_by_line = {}
+    layer_by_line = {}
     for f in lines_fc["features"]:
         p = f["properties"]
         lid = p["lineId"]
         segs_by_line.setdefault(lid, []).append(p["segIndex"])
         name_by_line[lid] = p.get("name", lid)
+        layer_by_line[lid] = p.get("layer", "")
 
     missing = [lid for lid in segs_by_line if lid not in LINE_RULES]
     if missing:
         raise SystemExit(f"Missing timeline rules for lines: {missing}")
 
+    group_members = {}
+    for lg in idx_data.get("lineGroups", []):
+        mid = lg.get("mainId")
+        if mid:
+            group_members[mid] = list(lg.get("members") or [mid])
+
+    used_km_keys = set()
     out_lines = {}
+    net_existing = 0.0
+    net_metro_existing = 0.0
+    net_approved_sched = 0.0
+    net_near_term = 0.0
+
     for lid, seg_indices in sorted(segs_by_line.items()):
         spec = LINE_RULES[lid]
         max_seg = max(seg_indices)
         min_seg = min(seg_indices)
         covered = set()
         segs_out = []
+        is_local = layer_by_line.get(lid, "") not in ("他省", "联络线")
         for rule in spec["rules"]:
             lo, hi, open_text, t, label, stage = rule[:6]
             build_text = rule[6] if len(rule) >= 8 else ""
@@ -967,6 +1156,24 @@ def main():
             if ap is not None:
                 rec["approve"] = ap[0]
                 rec["approveTime"] = ap[1]
+            km_spec = STAGE_KM.get((lid, lo))
+            if km_spec is not None:
+                used_km_keys.add((lid, lo))
+                if isinstance(km_spec, tuple):
+                    line_km, net_km = float(km_spec[0]), float(km_spec[1])
+                else:
+                    line_km = net_km = float(km_spec)
+                rec["km"] = round(line_km, 1)
+                rec["netKm"] = round(net_km, 1)
+                if is_local:
+                    if stage == "opened":
+                        net_existing += net_km
+                        if lid != "l0009":
+                            net_metro_existing += net_km
+                    elif stage == "approved":
+                        net_approved_sched += net_km
+                    elif stage == "near_term":
+                        net_near_term += net_km
             if extra:
                 rec.update(extra)
             segs_out.append(rec)
@@ -980,10 +1187,58 @@ def main():
             "segments": segs_out,
         }
 
+    unused_km = sorted(set(STAGE_KM.keys()) - used_km_keys)
+    if unused_km:
+        raise SystemExit(f"Unused STAGE_KM keys: {unused_km}")
+
+    # 计算各线路（含线组主线聚合）的权威已通/近期/总里程，应用跨线移交/共线口径覆写
+    for lid, rec in out_lines.items():
+        members = group_members.get(lid, [lid])
+        ex_km = 0.0
+        ap_km = 0.0
+        for mid in members:
+            mrec = out_lines.get(mid)
+            if not mrec:
+                continue
+            for sg in mrec["segments"]:
+                sk = sg.get("km")
+                if sk is None:
+                    continue
+                if sg["stage"] == "opened":
+                    ex_km += sk
+                elif sg["stage"] in ("approved", "near_term"):
+                    ap_km += sk
+        ex_km = round(ex_km, 1)
+        ap_km = round(ap_km, 1)
+        off_km = round(ex_km + ap_km, 1) if (ex_km + ap_km) > 0 else None
+        meta = LINE_KM_META.get(lid) or {}
+        if "existingKm" in meta:
+            ex_km = meta["existingKm"]
+        if "approvedKm" in meta:
+            ap_km = meta["approvedKm"]
+        if "officialKm" in meta:
+            off_km = meta["officialKm"]
+        rec["existingKm"] = ex_km
+        rec["approvedKm"] = ap_km
+        rec["officialKm"] = off_km
+        if meta.get("note"):
+            rec["kmNote"] = meta["note"]
+
+    network_mileage = {
+        "existingKm": round(net_existing, 1),
+        "metroOnlyExistingKm": round(net_metro_existing, 1),
+        "approvedScheduledKm": round(net_approved_sched, 1),
+        "nearTermKm": round(net_near_term, 1),
+        "approvedKm": round(net_approved_sched + net_near_term, 1),
+        "totalKm": round(net_existing + net_approved_sched + net_near_term, 1),
+        "note": "权威考据既有运营及已批复/近期规划里程（已扣除3/4号线共线11.7km与移交段重复；不含未批复远期规划及图外浦江线6.7km）",
+    }
+
     key_events = build_key_events(stops_fc)
     payload = {
         "fmt": "net-timeline@1",
         "range": {"min": 1990.0, "max": 2040.0},
+        "networkMileage": network_mileage,
         "milestones": MILESTONES,
         "planApprovals": PLAN_APPROVALS,
         "deferredStations": DEFERRED_STATIONS,
@@ -998,7 +1253,8 @@ def main():
     print(
         f"Generated timeline.json: {len(out_lines)} lines, {len(MILESTONES)} milestones, "
         f"{len(PLAN_APPROVALS)} plan approvals, {len(DEFERRED_STATIONS)} deferred stations, "
-        f"{len(key_events)} key events, {len(STATION_RENAMES)} renamed stations ({len(raw):,} bytes)"
+        f"{len(key_events)} key events, {len(STATION_RENAMES)} renamed stations, "
+        f"networkMileage={network_mileage['existingKm']}+{network_mileage['approvedKm']}={network_mileage['totalKm']}km ({len(raw):,} bytes)"
     )
 
 
