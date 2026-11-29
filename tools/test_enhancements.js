@@ -32,23 +32,59 @@ const lineGroups = V.buildLineGroups(linesMap, parsedIdx.lineGroups || []);
 const groupTree = V.buildGroupTree(parsedIdx.stationGroups, stops);
 const view = V.buildStopView(stops, { linesMap, lineGroups, tree: groupTree });
 
-// Line 1 metrics
+// Line 1 metrics (authoritative researched mileage, zero chord estimation)
 const m1 = V.computeLineMetrics('l0015', linesMap, stops, lineGroups, timeline);
-assert(m1.totalKm > 37 && m1.totalKm < 38.5, 'Line 1 totalKm expected ~37.7, got ' + m1.totalKm);
+assert.strictEqual(m1.totalKm, undefined, 'Raw chord totalKm field must stay removed');
+assert.strictEqual(m1.avgSpacingKm, undefined);
+assert.strictEqual(m1.officialKm, 36.9, 'Line 1 officialKm expected 36.9, got ' + m1.officialKm);
+assert.strictEqual(m1.existingKm, 36.9);
+assert.strictEqual(m1.approvedKm, 0);
 assert.strictEqual(m1.stopCount, 29, 'Line 1 stopCount expected 29, got ' + m1.stopCount);
 assert.strictEqual(m1.firstOpen, '1993-05-28');
 assert(m1.stages.length >= 5, 'Line 1 should have >=5 chronological stages');
-assert(m1.phaseKm.existing > 36 && m1.phaseKm.approved > 0.5);
+assert(m1.stages.filter((s) => s.stage === 'opened').every((s) => Number.isFinite(s.km) && s.km > 0), 'Opened stages must carry authoritative km');
+assert(m1.stages.filter((s) => s.stage === 'future').every((s) => s.km === null), 'Unapproved future stages must have km=null');
+
+// Authoritative cross-line / shared-track / handover mileage contracts
+const m2 = V.computeLineMetrics('l0016', linesMap, stops, lineGroups, timeline);
+assert.strictEqual(m2.existingKm, 65.5);
+assert.strictEqual(m2.approvedKm, 3.6);
+assert.strictEqual(m2.officialKm, 69.1);
+const m4 = V.computeLineMetrics('l0018', linesMap, stops, lineGroups, timeline);
+assert.strictEqual(m4.officialKm, 33.7, 'Line 4 loop operating mileage should be 33.7 km');
+assert(m4.kmNote.includes('22.0'), 'Line 4 kmNote should document 22.0 km independent track');
+const m5 = V.computeLineMetrics('l0019', linesMap, stops, lineGroups, timeline);
+assert.strictEqual(m5.officialKm, 37.4, 'Line 5 current operating mileage incl. branch should be 37.4 km');
+const m19 = V.computeLineMetrics('l0034', linesMap, stops, lineGroups, timeline);
+assert.strictEqual(m19.officialKm, 46.2);
+const m23 = V.computeLineMetrics('l0038', linesMap, stops, lineGroups, timeline);
+assert.strictEqual(m23.officialKm, 28.6);
+const mSfq = V.computeLineMetrics('l0067', linesMap, stops, lineGroups, timeline);
+assert.strictEqual(mSfq.officialKm, 52.4);
+const mNf = V.computeLineMetrics('l0062', linesMap, stops, lineGroups, timeline);
+assert.strictEqual(mNf.officialKm, 95.6);
+const mNh = V.computeLineMetrics('l0065', linesMap, stops, lineGroups, timeline);
+assert.strictEqual(mNh.officialKm, 34.9);
+const m26 = V.computeLineMetrics('l0001', linesMap, stops, lineGroups, timeline);
+assert.strictEqual(m26.officialKm, null, 'Unapproved future Line 26 must not fabricate mileage');
 
 // Grouped line (Line 10 = main + branch)
 const m10 = V.computeLineMetrics('l0025', linesMap, stops, lineGroups, timeline);
-assert(m10.mainKm > 40 && m10.branchKm > 4 && Math.abs(m10.totalKm - (m10.mainKm + m10.branchKm)) < 1e-6);
+assert(m10.memberIds.length === 2 && m10.stopCount > 30 && m10.officialKm === 46.0, 'Line 10 grouped metrics should aggregate main + branch stops and 46.0 km');
 
-// Network metrics
-const netAll = V.computeNetworkMetrics(linesMap, stops, lineGroups, view, { phaseActive: false });
-const netEx = V.computeNetworkMetrics(linesMap, stops, lineGroups, view, { phaseActive: true, phases: new Set(['existing']) });
-assert(netAll.total.km > 2500 && netAll.total.km < 3500, 'Total planning km unexpected: ' + netAll.total.km);
-assert(netEx.active.km > 850 && netEx.active.km < 1050, 'Existing km unexpected: ' + netEx.active.km);
+// Network metrics (authoritative deduplicated mileage + physical station & line counts)
+const netAll = V.computeNetworkMetrics(linesMap, stops, lineGroups, view, { phaseActive: false }, timeline);
+const netEx = V.computeNetworkMetrics(linesMap, stops, lineGroups, view, { phaseActive: true, phases: new Set(['existing']) }, timeline);
+const netAp = V.computeNetworkMetrics(linesMap, stops, lineGroups, view, { phaseActive: true, phases: new Set(['approved']) }, timeline);
+const netFut = V.computeNetworkMetrics(linesMap, stops, lineGroups, view, { phaseActive: true, phases: new Set(['future']) }, timeline);
+assert.strictEqual(netAll.total.km, undefined, 'Legacy chord total.km must stay absent');
+assert.strictEqual(netAll.mileage.existing, 961.6, 'Deduplicated existing network mileage must be 961.6 km');
+assert.strictEqual(netAll.mileage.metroOnlyExisting, 905.2, 'Metro-only (excl. Jinshan) existing mileage must be 905.2 km');
+assert.strictEqual(netAll.mileage.approved, 599.4, 'Approved + near-term mileage must be 599.4 km');
+assert.strictEqual(netAll.mileage.total, 1561.0, 'Total authoritative mileage must be 1561.0 km');
+assert.strictEqual(netEx.mileage.active, 961.6);
+assert.strictEqual(netAp.mileage.active, 599.4);
+assert.strictEqual(netFut.mileage.active, null, 'Unapproved future phase must not display fabricated km');
 assert(netAll.total.stations > 700, 'Physical stations expected >700, got ' + netAll.total.stations);
 assert(netEx.active.stations > 350 && netEx.active.stations < netAll.total.stations);
 
@@ -60,7 +96,19 @@ const stMetrics = V.computeStationMetrics(stFocus, peoplesSqPin, linesMap, stops
 assert(stMetrics.lineDetails.length >= 3, 'People Square should have >=3 lines');
 assert(stMetrics.transferLabel.includes('换乘站'));
 assert(stMetrics.earliestOpen.startsWith('1995'), 'People Square opened 1995, got ' + stMetrics.earliestOpen);
-assert(stMetrics.lineDetails.every((d) => Number.isFinite(d.cumKm) && d.prev && d.next));
+assert(stMetrics.lineDetails.every((d) => d.cumKm === undefined && d.totalKm === undefined && d.prev && d.next && d.prev.km === undefined && d.next.km === undefined));
+
+// UI cutover contract: authoritative #nsKm & #tlKm restored, while chord inter-station distances & cluttered build/approve km remain absent
+const htmlSrc = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const viewerSrc = fs.readFileSync(path.join(ROOT, 'src/viewer.js'), 'utf8');
+assert.strictEqual(typeof V.formatKm, 'function', 'formatKm must be exported from viewer_core');
+assert.strictEqual(V.formatKm(961.6), '961.6');
+assert.strictEqual(V.formatKm(null), '—');
+assert(htmlSrc.includes('id="nsKm"') && htmlSrc.includes('id="tlKm"'), 'Authoritative mileage elements #nsKm and #tlKm must exist in index.html');
+for (const forbidden of ['id="tlApproveKm"', 'id="tlBuildKm"', 'lp-seg-dist']) {
+  assert(!htmlSrc.includes(forbidden), 'index.html must not contain removed chord/clutter token: ' + forbidden);
+  assert(!viewerSrc.includes(forbidden), 'src/viewer.js must not contain removed chord/clutter token: ' + forbidden);
+}
 
 // Timeline milestone resolution
 assert.strictEqual(V.timelineMilestoneAt(timeline, 1993.41).title, '1号线南段通车');
@@ -114,9 +162,9 @@ for (const [lid, si, desc] of [
   ['l0016', 30, '2号线南延伸（T1/T2—T3）'],
   ['l0056', 22, '嘉闵线南延伸（银都路—旗忠网球中心）'],
   ['l0064', 2, '浦南线（上海科技馆—国际创新协同区）'],
+  ['l0012', 0, '机场联络线南站支线（三林南—上海南站）'],
   ['l0051', 4, '奉贤线一期'],
   ['l0062', 0, '南枫线 亭林—四团段'],
-  ['l0062', 7, '南枫线 亭林—省界段'],
   ['l0065', 5, '南枫线 四团—滴水湖北段'],
 ]) {
   const sm = V.segmentOpenMeta(timeline, lid, si);
@@ -124,16 +172,56 @@ for (const [lid, si, desc] of [
   assert.strictEqual(sm.open, '近期规划', `${desc} should display 近期规划`);
   assert(sm.time > seg20Mid.time && sm.time < seg26.time, `${desc} (${sm.time}) must be strictly between 2032-12 and 远期规划`);
 }
+// Updated A68 schedules: 南枫线金山段 (2027开工, 2031通车), 示范区线全线 (2029-12), 19号线 (北2027-12 / 南2028-12 / 中2031-12), 20号线 (西东2030-12 / 中2032-12), 23号线 (2028-12)
+const segNfJs = V.segmentOpenMeta(timeline, 'l0062', 7);
+assert.strictEqual(segNfJs.stage, 'approved');
+assert.strictEqual(segNfJs.buildTime, 2027.05, '南枫线金山段 buildTime should be 2027.05');
+assert.strictEqual(segNfJs.open, '预计2031-12', '南枫线金山段 open should be 预计2031-12');
+assert(timeline.keyEvents.some((e) => e.id === 'gb-2027-nfjs' && e.time === 2027.05), 'Should emit gb-2027-nfjs groundbreaking event');
+for (const sfqId of ['l0067', 'l0068', 'l0069']) {
+  const sfqMeta = V.segmentOpenMeta(timeline, sfqId, 0);
+  assert.strictEqual(sfqMeta.open, '预计2029-12', `${sfqId} should open 预计2029-12`);
+  assert.strictEqual(sfqMeta.stage, 'approved');
+}
+const l67 = linesMap.get('l0067');
+assert(l67 && l67.segments.every((s) => s.segStatus === 'approved'), 'All segments of l0067 (示范区线) must be segStatus=approved');
+assert.strictEqual(V.segmentOpenMeta(timeline, 'l0035', 2).open, '预计2030-12');
+assert.strictEqual(V.segmentOpenMeta(timeline, 'l0035', 13).open, '预计2030-12');
+assert.strictEqual(V.segmentOpenMeta(timeline, 'l0035', 8).open, '预计2032-12');
+assert.strictEqual(V.segmentOpenMeta(timeline, 'l0038', 0).open, '预计2028-12');
+// Airport Link South Station branch (l0012) must be segStatus=approved and approved in 2018-12
+const l12 = linesMap.get('l0012');
+assert(l12 && l12.segments.length === 1 && l12.segments[0].segStatus === 'approved', 'l0012 segStatus must be approved');
+assert.strictEqual(V.segmentOpenMeta(timeline, 'l0012', 0).approveTime, 2018.95);
+
+// Coincident 3-line stations 镇坪路 (g0052) and 金沙江路 (g0095) must render as big circle pins (not dropped into degenerate zero-length pills)
+for (const [gid, nm] of [['g0052', '镇坪路'], ['g0095', '金沙江路']]) {
+  const pin = view.pins.find((p) => p.groupId === gid);
+  assert(pin && pin.big === true && pin.groupType === 'same-station' && pin.name === nm,
+    `${nm} (${gid}) must exist in view.pins as a clickable big transfer circle`);
+  assert(!view.pills.some((p) => p.groupId === gid), `${nm} (${gid}) must not emit a zero-length pill`);
+}
+
+// 潘广路 (g0343) must be a 2-line same-station transfer between 7号线 (l0021) and future 宝嘉线 (l0047)
+const pgPin = view.pins.find((p) => p.name === '潘广路' && p.groupType === 'same-station');
+assert(pgPin && pgPin.groupId === 'g0343' && pgPin.big === true, '潘广路 must be a same-station transfer pin (g0343)');
+assert(pgPin.lineIds.includes('l0021') && pgPin.lineIds.includes('l0047'), '潘广路 must link 7号线 (l0021) and 宝嘉线 (l0047)');
+const pgFocus = V.stationFocusOf(pgPin, linesMap, lineGroups, groupTree, parsedIdx.indexOrder);
+const pgMetrics = V.computeStationMetrics(pgFocus, pgPin, linesMap, stops, lineGroups, groupTree, timeline);
+assert.strictEqual(pgMetrics.lineDetails.length, 2, '潘广路 station page must list 2 lines');
+assert(pgMetrics.lineDetails.some((d) => d.name === '7号线') && pgMetrics.lineDetails.some((d) => d.name === '宝嘉线'),
+  '潘广路 station page must list both 7号线 and 宝嘉线');
+assert.strictEqual(pgMetrics.earliestOpen, '2010-12-28');
 assert(timeline.deferredStations && timeline.deferredStations['l0030-s08'] && timeline.deferredStations['l0026-s06'] && timeline.deferredStations['l0013-s32'],
   'Should include real deferred stations (14号线龙居路, 11号线陈翔公路, 15号线桂林路)');
-// Line 19 north先行段 (2027-07) with 4 deferred intermediate stations (泰和路/兰岗路/铁山路/铁通路)
-const seg19Early = V.segmentOpenMeta(timeline, 'l0034', 30);
-const seg19Rest = V.segmentOpenMeta(timeline, 'l0034', 28);
-assert.strictEqual(seg19Early.open, '预计2027-07', 'Line 19 江杨南路—上海宝山站 should open 2027-07');
-assert.strictEqual(seg19Rest.open, '预计2028-12', 'Line 19 一二八纪念路—江杨南路 should open 2028-12');
+// Line 19 updated schedule: 北段 2027-12, 南段 2028-12, 中段 2031-12; 18号线江杨南路同步 2027-12
+assert.strictEqual(V.segmentOpenMeta(timeline, 'l0034', 28).open, '预计2027-12', 'Line 19 北段 should open 预计2027-12');
+assert.strictEqual(V.segmentOpenMeta(timeline, 'l0034', 34).open, '预计2027-12', 'Line 19 北段 end should open 预计2027-12');
+assert.strictEqual(V.segmentOpenMeta(timeline, 'l0034', 2).open, '预计2028-12', 'Line 19 南段 should open 预计2028-12');
+assert.strictEqual(V.segmentOpenMeta(timeline, 'l0034', 15).open, '预计2031-12', 'Line 19 中段 should open 预计2031-12');
+assert.strictEqual(timeline.deferredStations['l0033-s29'].openTime, 2027.95, '18号线江杨南路 should open 2027.95 with 19北段');
 for (const sid of ['l0034-s35', 'l0034-s36', 'l0034-s37', 'l0034-s38']) {
-  const dr = timeline.deferredStations[sid];
-  assert(dr && dr.builtTime === 2027.54 && dr.openTime === 2028.95, `Line 19 intermediate station ${sid} must be deferred 2027.54 -> 2028.95`);
+  assert(!timeline.deferredStations[sid], `Obsolete deferred station ${sid} must be removed`);
 }
 // Line 13 West -> Line 29 handover on l0044 seg 8..10
 const seg13West = V.segmentOpenMeta(timeline, 'l0044', 8);
@@ -171,11 +259,8 @@ assert(!cleanedTl.includes('·'), 'timeline.json must not contain any non-statio
 
 console.log('ALL ENHANCEMENT TESTS PASSED!');
 console.log(JSON.stringify({
-  totalKm: Number(netAll.total.km.toFixed(1)),
-  existingKm: Number(netAll.byPhase.existing.toFixed(1)),
-  approvedKm: Number(netAll.byPhase.approved.toFixed(1)),
-  futureKm: Number(netAll.byPhase.future.toFixed(1)),
   physicalStations: netAll.total.stations,
   existingStations: netEx.active.stations,
   totalLines: netAll.total.lines,
+  existingLines: netEx.active.lines,
 }, null, 2));
