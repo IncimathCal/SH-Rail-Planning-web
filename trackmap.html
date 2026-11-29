@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>上海轨道交通真实路轨配置与施工演化图</title>
+  <meta name="description" content="基于《上海路轨配置图V1.0b-zh》完整提取并精确对齐真实 WGS84 地理坐标的上海轨道交通 1:1 真实配线、车辆段股道、线路开通演化与真尺寸在建施工进度演进图。">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="assets/vendor/maplibre-gl.css">
+  <style>
+    :root {
+      color-scheme: only light;
+      --bg: #f8fafc;
+      --panel-bg: rgba(255, 255, 255, 0.94);
+      --panel-border: rgba(15, 23, 42, 0.11);
+      --control-border: rgba(15, 23, 42, 0.18);
+      --hover: rgba(15, 23, 42, 0.05);
+      --active-bg: rgba(15, 23, 42, 0.09);
+      --text: #0f172a;
+      --muted: #475569;
+      --font-stack: "PingFang SC", "PingFang Web", "SHMetro Web", system-ui, "Microsoft YaHei", sans-serif;
+    }
+    @font-face {
+      font-family: "PingFang Web";
+      src: url("assets/fonts/subset-pingfang-regular.woff2") format("woff2");
+      font-weight: 400; font-display: swap;
+    }
+    @font-face {
+      font-family: "PingFang Web";
+      src: url("assets/fonts/subset-pingfang-semibold.woff2") format("woff2");
+      font-weight: 600; font-display: swap;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
+    body { font-family: var(--font-stack); font-size: 13px; line-height: 1.45; color: var(--text); }
+
+    #map { position: absolute; inset: 0; }
+    #labelLayer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; }
+
+    .surface {
+      background: var(--panel-bg);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--panel-border);
+      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.10);
+    }
+
+    /* 地图站名与枢纽标注 */
+    .tm-label {
+      position: absolute; left: 0; top: 0; z-index: 1;
+      font-size: 11px; line-height: 1.15; color: #0f172a;
+      white-space: nowrap; pointer-events: none;
+      transform: translate(-50%, -115%);
+      text-shadow:
+        -1.5px -1.5px 0 #fff, 1.5px -1.5px 0 #fff,
+        -1.5px  1.5px 0 #fff, 1.5px  1.5px 0 #fff,
+         0px   -1.5px 0 #fff, 0px    1.5px 0 #fff,
+        -1.5px  0px   0 #fff, 1.5px  0px   0 #fff;
+    }
+    .tm-label.is-rail { color: #334155; font-weight: 600; font-size: 11.5px; }
+    .tm-label.is-con {
+      font-weight: 600; font-size: 11px; color: #0f172a;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(15, 23, 42, 0.22);
+      border-radius: 4px; padding: 1px 4px;
+      text-shadow: none;
+    }
+    .tm-label.is-changed { border-color: #e11d48; color: #be123c; background: #fff1f2; }
+
+    /* 左侧主面板 */
+    #panel {
+      position: absolute;
+      top: calc(12px + env(safe-area-inset-top, 0px));
+      left: calc(12px + env(safe-area-inset-left, 0px));
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      width: 332px; z-index: 12;
+      border-radius: 14px;
+      display: flex; flex-direction: column; overflow: hidden;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+    }
+    #panel.collapsed { transform: translateX(calc(-100% - 16px)); opacity: 0; pointer-events: none; }
+
+    #panelToggle {
+      position: absolute;
+      left: calc(344px + env(safe-area-inset-left, 0px));
+      top: calc(12px + env(safe-area-inset-top, 0px));
+      height: 36px; width: 22px; z-index: 12;
+      border-radius: 0 8px 8px 0; border-left: none;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      font-size: 13px; color: var(--text); padding: 0;
+      transition: left 0.28s ease;
+    }
+    #panelToggle.stowed { left: env(safe-area-inset-left, 0px); }
+
+    /* 三页并列导航条 */
+    .page-nav {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+      padding: 8px 10px; border-bottom: 1px solid var(--panel-border);
+      background: rgba(241, 245, 249, 0.85); flex: none;
+    }
+    .page-nav a {
+      text-align: center; padding: 5px 4px; border-radius: 8px;
+      font-size: 11.5px; font-weight: 600; color: var(--muted);
+      text-decoration: none; border: 1px solid transparent;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .page-nav a:hover { background: rgba(255,255,255,0.85); color: var(--text); }
+    .page-nav a.active {
+      background: #0f172a; color: #fff; border-color: #0f172a;
+    }
+
+    .p-head {
+      padding: 10px 12px 8px; border-bottom: 1px solid var(--panel-border); flex: none;
+    }
+    .p-title { font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.3; }
+    .p-sub { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+
+    /* 双模式切换：线路演化 vs 施工进度演进 */
+    .mode-switch {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
+      padding: 8px 10px; border-bottom: 1px solid var(--panel-border); flex: none;
+    }
+    .mode-btn {
+      padding: 7px 6px; border-radius: 9px; cursor: pointer;
+      border: 1px solid var(--control-border); background: #fff;
+      font-family: inherit; font-size: 12px; font-weight: 600; color: var(--text);
+      transition: all 0.15s;
+    }
+    .mode-btn:hover { border-color: #0f172a; }
+    .mode-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+
+    /* 搜索与枢纽快捷视角 */
+    .p-search {
+      padding: 7px 10px; border-bottom: 1px solid var(--panel-border); flex: none;
+    }
+    #searchInput {
+      width: 100%; height: 30px; padding: 0 9px;
+      border: 1px solid var(--control-border); border-radius: 8px;
+      background: #fff; color: var(--text); font-family: inherit; font-size: 12px; outline: none;
+    }
+    #searchInput:focus { border-color: #0f172a; }
+
+    .hub-bar {
+      padding: 6px 10px; border-bottom: 1px solid var(--panel-border); flex: none;
+      display: flex; flex-wrap: wrap; gap: 4px; align-items: center;
+    }
+    .hub-cap { font-size: 10.5px; color: var(--muted); margin-right: 2px; }
+    .hub-chip {
+      padding: 2px 7px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--control-border); background: #fff;
+      font-family: inherit; font-size: 10.5px; color: var(--text);
+    }
+    .hub-chip:hover { background: #0f172a; color: #fff; border-color: #0f172a; }
+
+    /* 线路/进度列表滚区 */
+    #sideList {
+      flex: 1; min-height: 0; overflow-y: auto; padding: 6px 10px 10px;
+      scrollbar-width: thin;
+    }
+    .sec-cap {
+      font-size: 11px; font-weight: 600; color: var(--muted);
+      padding: 6px 2px 4px; display: flex; justify-content: space-between;
+    }
+    .line-row {
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 8px; border-radius: 8px; cursor: pointer;
+      border: 1px solid transparent; margin-bottom: 3px;
+    }
+    .line-row:hover { background: var(--hover); }
+    .line-row.focused { background: #fff; border-color: #0f172a; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .lr-sw { width: 16px; height: 5px; border-radius: 2.5px; flex: none; }
+    .lr-name { font-size: 12.5px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lr-badge {
+      font-size: 10px; padding: 1px 5px; border-radius: 4px; flex: none;
+      border: 1px solid rgba(15,23,42,0.14); background: #f8fafc; color: #334155;
+    }
+    .lr-badge.is-pdf { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+    .lr-badge.is-fb { background: #f1f5f9; border-color: #cbd5e1; color: #475569; }
+    .lr-meta { margin-left: auto; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .con-card {
+      background: #fff; border: 1px solid var(--panel-border); border-radius: 9px;
+      padding: 8px 9px; margin-bottom: 6px; cursor: pointer;
+    }
+    .con-card:hover { border-color: rgba(15,23,42,0.3); }
+    .con-card.focused { border-color: #0f172a; box-shadow: 0 0 0 1.2px #0f172a; }
+    .cc-top { display: flex; align-items: center; gap: 6px; }
+    .cc-bar { width: 8px; height: 18px; border-radius: 3px; flex: none; }
+    .cc-title { font-size: 12.5px; font-weight: 700; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cc-open { font-size: 10.5px; padding: 1px 5px; border-radius: 4px; background: #f1f5f9; color: #0f172a; }
+    .cc-stat { margin-top: 5px; display: flex; gap: 10px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .cc-stat b { color: var(--text); }
+
+    /* 面板底部图层开关与不透明底图菜单 */
+    .p-foot {
+      border-top: 1px solid var(--panel-border); padding: 8px 10px;
+      background: rgba(248, 250, 252, 0.96); flex: none;
+    }
+    .layer-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 7px; }
+    .lp-btn {
+      font-family: inherit; font-size: 11px; padding: 3px 7px; border-radius: 6px;
+      border: 1px solid var(--control-border); background: #fff; color: var(--muted); cursor: pointer;
+    }
+    .lp-btn[hidden] { display: none; }
+    .lp-btn.on { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .foot-actions { display: flex; gap: 6px; align-items: center; }
+    .foot-btn {
+      flex: 1; height: 29px; font-family: inherit; font-size: 11.5px; font-weight: 600;
+      border: 1px solid var(--control-border); border-radius: 8px;
+      background: #fff; color: var(--text); cursor: pointer;
+    }
+    .foot-btn:hover { border-color: #0f172a; }
+    .bm-wrap { position: relative; flex: 1; }
+    #basemapMenu {
+      position: absolute; bottom: calc(100% + 8px); left: 0;
+      min-width: 146px; padding: 5px; z-index: 40;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.16); border-radius: 11px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.20);
+      opacity: 0; transform: translateY(4px); pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    #basemapMenu.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    #basemapMenu button {
+      display: flex; align-items: center; gap: 8px; width: 100%;
+      padding: 6px 9px; border: none; border-radius: 7px; background: transparent;
+      font-family: inherit; font-size: 12.5px; color: var(--text); cursor: pointer; text-align: left;
+    }
+    #basemapMenu button:hover { background: var(--hover); }
+    #basemapMenu button.active { background: var(--active-bg); font-weight: 600; }
+    .bm-sw { width: 18px; height: 12px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.18); flex: none; }
+
+    /* 右上角图例卡（纯白高不透明，绝不透字） */
+    #legendCard {
+      position: absolute;
+      top: calc(12px + env(safe-area-inset-top, 0px));
+      right: calc(12px + env(safe-area-inset-right, 0px));
+      width: 248px; z-index: 11; border-radius: 12px; overflow: hidden;
+      background: rgba(255, 255, 255, 0.96);
+    }
+    .leg-head {
+      padding: 7px 11px; font-size: 12px; font-weight: 700;
+      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; border-bottom: 1px solid var(--panel-border);
+    }
+    #legendCard.collapsed .leg-body { display: none; }
+    #legendCard.collapsed .leg-head { border-bottom: none; }
+    .leg-body { padding: 8px 11px; font-size: 11px; color: var(--muted); }
+    .leg-row { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; }
+    .leg-row:last-child { margin-bottom: 0; }
+    .leg-sample { width: 26px; height: 6px; flex: none; display: flex; flex-direction: column; justify-content: space-between; }
+    .leg-rail { height: 2px; border-radius: 1px; background: #E4002B; }
+    .leg-ug { height: 2px; border-top: 2px dashed #007B5F; }
+    .leg-fb { height: 3px; border-radius: 2px; background: #64748B; opacity: 0.72; }
+    .leg-plat { width: 22px; height: 6px; border-radius: 1px; background: #97D700; flex: none; }
+    .leg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--panel-border); }
+    .leg-grid[hidden] { display: none; }
+    .leg-dot-item { display: flex; align-items: center; gap: 4px; font-size: 10.5px; color: var(--text); }
+    .leg-box { width: 9px; height: 9px; border-radius: 2px; border: 1px solid rgba(0,0,0,0.22); flex: none; }
+
+    /* 施工进度模式顶端统计看板（在建里程市内/市外 + 盾构掘进条数） */
+    #conTopHud {
+      position: absolute;
+      top: calc(12px + env(safe-area-inset-top, 0px));
+      left: calc(374px + env(safe-area-inset-left, 0px));
+      right: calc(272px + env(safe-area-inset-right, 0px));
+      z-index: 11; border-radius: 12px; padding: 7px 12px;
+      background: rgba(255, 255, 255, 0.96);
+      display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+      transition: left 0.28s ease;
+    }
+    #conTopHud.panel-stowed { left: calc(36px + env(safe-area-inset-left, 0px)); }
+    #conTopHud[hidden] { display: none; }
+    .cth-km { display: inline-flex; align-items: baseline; gap: 3px; white-space: nowrap; }
+    .cth-lbl { font-size: 11px; font-weight: 600; color: var(--muted); }
+    .cth-val { font-size: 17px; font-weight: 800; color: #0f172a; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .cth-unit { font-size: 11px; font-weight: 700; color: #475569; }
+    .cth-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 6px;
+      white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    .cth-pill.is-sh { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .cth-pill.is-sh b { color: #1e3a8a; }
+    .cth-pill.is-out { background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; }
+    .cth-pill.is-out b { color: #4c1d95; }
+    .cth-pill.is-tbm { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; border-radius: 999px; }
+    .cth-pill.is-tbm b { color: #b45309; font-weight: 800; }
+    .cth-pill.is-zero { opacity: 0.52; }
+    .cth-dot { width: 6px; height: 6px; border-radius: 50%; background: #f59e0b; flex: none; }
+    .cth-pill.is-zero .cth-dot { background: #94a3b8; }
+
+    /* 详情浮卡 */
+    #detailCard {
+      position: absolute;
+      top: calc(12px + env(safe-area-inset-top, 0px));
+      left: calc(374px + env(safe-area-inset-left, 0px));
+      width: 300px; max-height: 55vh; overflow-y: auto;
+      z-index: 16; border-radius: 12px; padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.98);
+    }
+    #detailCard.below-hud { top: calc(64px + env(safe-area-inset-top, 0px)); }
+    #detailCard[hidden] { display: none; }
+    .dc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .dc-title { font-size: 14px; font-weight: 700; }
+    .dc-close {
+      border: 1px solid var(--control-border); background: #fff; border-radius: 6px;
+      padding: 2px 7px; font-size: 11px; cursor: pointer;
+    }
+    .dc-kv { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; font-size: 11.5px; border-top: 1px dashed rgba(0,0,0,0.08); }
+    .dc-k { color: var(--muted); flex: none; }
+    .dc-v { color: var(--text); text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* 底部演进控制台（线路演化 & 施工进度共享位置） */
+    .bottom-dock {
+      position: absolute;
+      left: calc(360px + env(safe-area-inset-left, 0px));
+      right: calc(56px + env(safe-area-inset-right, 0px));
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      max-width: 860px; margin: 0 auto; z-index: 15;
+      border-radius: 14px; padding: 10px 14px 9px;
+      background: rgba(255, 255, 255, 0.96);
+      transition: left 0.28s ease;
+    }
+    .bottom-dock.panel-stowed { left: calc(36px + env(safe-area-inset-left, 0px)); }
+    .bottom-dock[hidden] { display: none; }
+
+    .dk-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .dk-date { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 96px; }
+    .dk-badge {
+      font-size: 11px; padding: 2px 8px; border-radius: 999px;
+      background: #0f172a; color: #fff; white-space: nowrap;
+    }
+    .dk-badge.st-approved { background: #334155; }
+    .dk-badge.st-near_term { background: #0369a1; }
+    .dk-kpis { margin-left: auto; display: flex; gap: 12px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .dk-kpis b { font-size: 14px; color: var(--text); margin-right: 2px; }
+    .dk-msg {
+      margin-top: 3px; font-size: 12px; color: #334155;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .dk-msg b { color: var(--text); margin-right: 6px; }
+    .dk-ctrl { margin-top: 6px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .dk-btn {
+      height: 28px; padding: 0 9px; border-radius: 8px; cursor: pointer;
+      border: 1px solid var(--control-border); background: #fff; color: var(--text);
+      font-family: inherit; font-size: 12px; font-weight: 600; white-space: nowrap;
+    }
+    .dk-btn:hover { border-color: #0f172a; }
+    .dk-btn.primary, .dk-btn.on { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .dk-slider { flex: 1; min-width: 140px; accent-color: #0f172a; cursor: pointer; }
+    .dk-eras { margin-top: 6px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+    .dk-eras::-webkit-scrollbar { display: none; }
+    .era-btn {
+      flex: none; padding: 2px 7px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--panel-border); background: #f8fafc; color: #334155;
+      font-family: inherit; font-size: 10.5px; font-variant-numeric: tabular-nums;
+    }
+    .era-btn:hover { border-color: #0f172a; color: #0f172a; }
+    .era-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+
+    #loadingBanner {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      z-index: 30; padding: 14px 22px; border-radius: 12px; font-size: 13.5px; font-weight: 600;
+      background: rgba(255, 255, 255, 0.98);
+    }
+    #loadingBanner[hidden] { display: none; }
+
+    @media (max-width: 900px) {
+      #panel { width: calc(100% - 20px); left: 10px; top: 10px; bottom: auto; height: 42vh; }
+      #panelToggle { left: 10px; top: calc(42vh + 14px); border-radius: 8px; width: 32px; height: 26px; }
+      #panelToggle.stowed { left: 10px; top: 10px; }
+      #legendCard { display: none; }
+      #detailCard { left: 10px; right: 10px; width: auto; top: auto; bottom: 138px; }
+      .bottom-dock, .bottom-dock.panel-stowed { left: 10px; right: 10px; bottom: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div id="labelLayer"></div>
+  <div id="loadingBanner" class="surface">正在加载 1:1 真实路轨矢量与地理对齐数据…</div>
+
+  <aside id="panel" class="surface">
+    <nav class="page-nav" aria-label="视图切换">
+      <a href="index.html">规划开通图</a>
+      <a href="construction.html">在建进度图</a>
+      <a href="trackmap.html" class="active">真实路轨图</a>
+    </nav>
+    <div class="p-head">
+      <div class="p-title">上海真实路轨配置与演化图</div>
+      <div class="p-sub" id="calibSubtitle">V1.0b 完整版 1:1 真实轨线 / WGS84 对齐 / 在建车站真尺寸</div>
+    </div>
+    <div class="mode-switch" role="tablist">
+      <button type="button" class="mode-btn active" id="btnModeEvo" data-mode="evolution">线路演化 (1990–2033)</button>
+      <button type="button" class="mode-btn" id="btnModeCon" data-mode="construction">施工进度演进 (2021–2026)</button>
+    </div>
+    <div class="p-search">
+      <input id="searchInput" type="text" placeholder="搜索线路 / 车站 / 车辆段…" autocomplete="off">
+    </div>
+    <div class="hub-bar">
+      <span class="hub-cap">配线特写:</span>
+      <button type="button" class="hub-chip" data-hub="121.5578,31.2030,14.8">龙阳路</button>
+      <button type="button" class="hub-chip" data-hub="121.4124,31.2209,15.0">中山公园</button>
+      <button type="button" class="hub-chip" data-hub="121.4775,31.1830,15.4">世博大道</button>
+      <button type="button" class="hub-chip" data-hub="121.4748,31.2308,14.6">人民广场</button>
+      <button type="button" class="hub-chip" data-hub="121.3180,31.1960,14.2">虹桥枢纽</button>
+      <button type="button" class="hub-chip" data-hub="121.4280,31.1535,14.6">上海南站</button>
+      <button type="button" class="hub-chip" data-hub="121.8015,31.1510,14.2">浦东机场</button>
+    </div>
+    <div id="sideList"></div>
+    <div class="p-foot">
+      <div class="layer-pills">
+        <button type="button" class="lp-btn on" id="togPdf">真实路轨</button>
+        <button type="button" class="lp-btn on" id="togPlat">真实站台</button>
+        <button type="button" class="lp-btn on" id="togFallback">现有配置补全</button>
+        <button type="button" class="lp-btn on" id="togRail">国铁干线</button>
+        <button type="button" class="lp-btn on" id="togUgDash">地下虚线</button>
+        <button type="button" class="lp-btn on" id="togConStations" hidden>在建车站(真尺寸)</button>
+        <button type="button" class="lp-btn on" id="togConIntervals" hidden>在建区间双轨</button>
+        <button type="button" class="lp-btn on" id="togLabels">站名</button>
+      </div>
+      <div class="foot-actions">
+        <div class="bm-wrap">
+          <button type="button" class="foot-btn" id="btnBasemap" style="width:100%">底图：白板</button>
+          <div id="basemapMenu">
+            <button type="button" data-bm="white" class="active"><span class="bm-sw" style="background:#f8fafc"></span>纯净白板</button>
+            <button type="button" data-bm="gaode"><span class="bm-sw" style="background:#EDE4CE"></span>高德</button>
+            <button type="button" data-bm="gaode-plain"><span class="bm-sw" style="background:#F7F4EC"></span>高德无字</button>
+            <button type="button" data-bm="gaode-sat"><span class="bm-sw" style="background:#364935"></span>高德卫星</button>
+            <button type="button" data-bm="ofm-labeled"><span class="bm-sw" style="background:#EEF2EA"></span>纯净矢量</button>
+            <button type="button" data-bm="ofm-plain"><span class="bm-sw" style="background:#F4F6F2"></span>纯净无字</button>
+            <button type="button" data-bm="osm"><span class="bm-sw" style="background:#E8E8E6"></span>OpenStreetMap</button>
+          </div>
+        </div>
+        <button type="button" class="foot-btn" id="btnReset">全网视野</button>
+      </div>
+    </div>
+  </aside>
+
+  <button type="button" id="panelToggle" class="surface" title="收起/展开侧边栏">‹</button>
+
+  <section id="legendCard" class="surface">
+    <div class="leg-head" id="legendToggle">
+      <span>真实路轨与施工图例</span>
+      <span id="legendArrow">▾</span>
+    </div>
+    <div class="leg-body">
+      <div class="leg-row">
+        <span class="leg-sample"><i class="leg-rail"></i><i class="leg-rail"></i></span>
+        <span>PDF 1:1 地面/高架真实双轨与道岔</span>
+      </div>
+      <div class="leg-row">
+        <span class="leg-sample"><i class="leg-ug"></i><i class="leg-ug"></i></span>
+        <span>PDF 1:1 地下隧道双轨（虚线区分）</span>
+      </div>
+      <div class="leg-row">
+        <span class="leg-plat"></span>
+        <span>PDF 真实尺寸岛式/侧式站台</span>
+      </div>
+      <div class="leg-row">
+        <span class="leg-sample" style="justify-content:center"><i class="leg-fb"></i></span>
+        <span>未绘新线/延伸段（沿用现有配置）</span>
+      </div>
+      <div class="leg-grid" id="conLegendGrid" hidden>
+        <div class="leg-dot-item"><i class="leg-box" style="background:#FFFFFF"></i>未进场</div>
+        <div class="leg-dot-item"><i class="leg-box" style="background:#93C5FD"></i>进场/下井</div>
+        <div class="leg-dot-item"><i class="leg-box" style="background:#EF4444"></i>围护</div>
+        <div class="leg-dot-item"><i class="leg-box" style="background:#FACC15"></i>开挖/掘进</div>
+        <div class="leg-dot-item"><i class="leg-box" style="background:#F97316"></i>回筑</div>
+        <div class="leg-dot-item"><i class="leg-box" style="background:#84CC16"></i>封顶/贯通</div>
+        <div class="leg-dot-item"><i class="leg-box" style="background:#22C55E"></i>装修/轨通</div>
+        <div class="leg-dot-item"><i class="leg-box" style="background:#0D9488"></i>联调/热滑</div>
+        <div class="leg-dot-item"><i class="leg-box" style="background:#64748B"></i>既有/投运</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="conTopHud" class="surface" hidden aria-label="施工进度顶端统计看板">
+    <div class="cth-km">
+      <span class="cth-lbl">当前在建</span>
+      <span class="cth-val" id="conHudTotalKm">—</span>
+      <span class="cth-unit">km</span>
+    </div>
+    <span class="cth-pill is-sh" id="conHudShPill">上海市内 <b id="conHudShKm">—</b>km</span>
+    <span class="cth-pill is-out" id="conHudOutPill">市外 <b id="conHudOutKm">—</b>km</span>
+    <span class="cth-pill is-tbm" id="conHudTbmPill"><span class="cth-dot" aria-hidden="true"></span>盾构掘进 <b id="conHudTbmCount">—</b> 条</span>
+  </section>
+
+  <section id="detailCard" class="surface" hidden></section>
+
+  <!-- 模式一：1990-2033 真实路轨线路演化控制台 -->
+  <section id="evoDock" class="bottom-dock surface" aria-label="真实路轨线路演化控制台">
+    <div class="dk-top">
+      <span class="dk-date" id="evoDate">2025年12月</span>
+      <span class="dk-badge" id="evoStage">已开通</span>
+      <div class="dk-kpis">
+        <span><b id="evoKm">961.6</b>km</span>
+        <span><b id="evoLines">22</b>线</span>
+        <span><b id="evoTracks">0</b>股真实轨</span>
+      </div>
+    </div>
+    <div class="dk-msg" id="evoMilestone"><b>2025年12月</b>2号线西延蟠祥路与18号线二期开通</div>
+    <div class="dk-ctrl">
+      <button type="button" class="dk-btn primary" id="evoPlay">▶ 播放</button>
+      <button type="button" class="dk-btn" id="evoReplay">↺ 重播</button>
+      <input type="range" id="evoSlider" class="dk-slider" min="1990" max="2033.6" step="0.05" value="2025.99" aria-label="线路演化年份">
+      <button type="button" class="dk-btn" id="evoSpeed">1×</button>
+      <button type="button" class="dk-btn on" id="evoShowBuild">在建虚线</button>
+    </div>
+    <div class="dk-eras" id="evoEras">
+      <button type="button" class="era-btn" data-t="1993.45">1993 起步</button>
+      <button type="button" class="era-btn" data-t="2000.99">2000 越江</button>
+      <button type="button" class="era-btn" data-t="2007.99">2007 成环</button>
+      <button type="button" class="era-btn" data-t="2010.99">2010 世博</button>
+      <button type="button" class="era-btn" data-t="2015.99">2015 扩网</button>
+      <button type="button" class="era-btn" data-t="2018.99">2018 浦江/5南</button>
+      <button type="button" class="era-btn" data-t="2021.99">2021 破800</button>
+      <button type="button" class="era-btn active" data-t="2025.99">2025 现状</button>
+      <button type="button" class="era-btn" data-t="2028.99">2028 在建</button>
+      <button type="button" class="era-btn" data-t="2032.99">2032 收官</button>
+      <button type="button" class="era-btn" data-t="2033.50">近期规划</button>
+    </div>
+  </section>
+
+  <!-- 模式二：2021-2026.11 真实路轨施工进度演进控制台 -->
+  <section id="conDock" class="bottom-dock surface" hidden aria-label="真实路轨施工进度演进控制台">
+    <div class="dk-top">
+      <span class="dk-date" id="conDate">2026.11.28</span>
+      <span class="dk-badge" id="conBadge">施工进度</span>
+      <div class="dk-kpis">
+        <span>封顶 <b id="conCapped">0</b>站</span>
+        <span>贯通 <b id="conDone">0</b>单线</span>
+        <span>掘进 <b id="conBoring">0</b>单线</span>
+      </div>
+    </div>
+    <div class="dk-msg" id="conTicker"><b>2026.11.28</b>叠加 @J_C_Y114 施工进度至 1:1 真实路轨底网</div>
+    <div class="dk-ctrl">
+      <button type="button" class="dk-btn primary" id="conPlay">▶ 播放演进</button>
+      <button type="button" class="dk-btn" id="conPrev">◀ 上一事件</button>
+      <button type="button" class="dk-btn" id="conNext">下一事件 ▶</button>
+      <input type="range" id="conSlider" class="dk-slider" min="730" max="2523" step="1" value="2523" aria-label="施工进度时间">
+      <button type="button" class="dk-btn" id="conSpeed">1×</button>
+      <button type="button" class="dk-btn" id="conDiff">高亮变化</button>
+    </div>
+  </section>
+
+  <script src="assets/vendor/maplibre-gl.js"></script>
+  <script src="src/viewer_core.js?v=20261129f"></script>
+  <script src="src/construction_core.js?v=20261129f"></script>
+  <script src="src/trackmap.js?v=20261129f"></script>
+</body>
+</html>

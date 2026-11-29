@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>上海轨道交通在建与改造进度图</title>
+  <meta name="description" content="基于 @J_C_Y114 微博进度简报与维基百科整理的上海地铁及市域铁路在建进度、单双线区间、车辆基地、车辆采购及既有线改造地图可视化。">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="assets/vendor/maplibre-gl.css">
+  <style>
+    :root {
+      color-scheme: only light;
+      --bg: #f8fafc;
+      --panel-bg: rgba(255, 255, 255, 0.84);
+      --panel-border: rgba(15, 23, 42, 0.10);
+      --control-border: rgba(15, 23, 42, 0.18);
+      --hover: rgba(15, 23, 42, 0.05);
+      --active-bg: rgba(15, 23, 42, 0.09);
+      --text: #0f172a;
+      --muted: #475569;
+      /* 字体体系：标题=方正正粗黑简体(FZZCH Web 子集 51KB)；正文字体/站名/标段/图例=黑体(SimHei)；工程细注=宋体(SimSun) */
+      --font-title: "FZZhengHeiS-B-GB", "方正正粗黑简体", "FZZCHJW--GB1-0", "FZZCH Web", "Microsoft YaHei", sans-serif;
+      --font-stack: "SimHei", "黑体", "Heiti SC", "STHeiti", "Microsoft YaHei", sans-serif;
+      --font-note: "SimSun", "宋体", "Songti SC", "STSong", "NSimSun", serif;
+    }
+    @font-face {
+      font-family: "FZZCH Web";
+      src: url("assets/fonts/subset-fzzch.woff2") format("woff2");
+      font-weight: 400 700;
+      font-display: swap;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
+    body { font-family: var(--font-stack); font-size: 13px; line-height: 1.45; color: var(--text); }
+
+    #map { position: absolute; inset: 0; }
+    #labelLayer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; contain: layout style; }
+
+    .glass {
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.90);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 6px 22px rgba(15, 23, 42, 0.09);
+      border: 1px solid var(--panel-border);
+      contain: layout style;
+    }
+    body.is-moving .glass {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    /* ---- 地图 HTML 标签（单层 text-shadow 白描边，省去 219 个 ::before 伪元素与多余合成层） ---- */
+    .c-label {
+      position: absolute; left: 0; top: 0; z-index: 1;
+      font-size: 11.5px; line-height: 1.15; color: #0f172a;
+      white-space: nowrap; pointer-events: none;
+      transform-origin: 50% 100%;
+      text-shadow:
+        -1.5px -1.5px 0 #fff, 1.5px -1.5px 0 #fff,
+        -1.5px  1.5px 0 #fff, 1.5px  1.5px 0 #fff,
+         0px   -1.5px 0 #fff, 0px    1.5px 0 #fff,
+        -1.5px  0px   0 #fff, 1.5px  0px   0 #fff;
+    }
+    .c-label.is-depot {
+      font-weight: 600; font-size: 11px; color: #1e293b;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(15, 23, 42, 0.28);
+      border-radius: 4px; padding: 1px 5px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+      text-shadow: none;
+    }
+    .c-label.is-reno {
+      font-weight: 600; font-size: 10.5px; color: #7c2d12;
+      background: rgba(255, 247, 237, 0.94);
+      border: 1px solid rgba(217, 119, 6, 0.55);
+      border-radius: 4px; padding: 1px 5px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10);
+      text-shadow: none;
+    }
+    .c-label.is-tbm {
+      font-weight: 700; font-size: 10px; color: #78350f;
+      background: rgba(254, 249, 195, 0.96);
+      border: 1.2px solid #d97706;
+      border-radius: 4px; padding: 1px 5px;
+      box-shadow: 0 2px 6px rgba(180, 83, 9, 0.24);
+      text-shadow: none;
+    }
+    .c-label.is-tbm.is-ready {
+      background: rgba(219, 234, 254, 0.96); border-color: #1d4ed8; color: #1e3a8a;
+    }
+    .c-label.is-shaft { font-size: 10px; color: #475569; }
+    .c-label.is-dim { opacity: 0.22; }
+    .c-label.is-changed { color: #be123c; font-weight: 600; }
+
+    /* ---- 左侧主面板 ---- */
+    #panel {
+      position: absolute;
+      top: calc(12px + env(safe-area-inset-top, 0px));
+      left: calc(12px + env(safe-area-inset-left, 0px));
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      width: 348px; z-index: 12;
+      border-radius: 14px;
+      display: flex; flex-direction: column; overflow: hidden;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+    }
+    #panel.collapsed { transform: translateX(calc(-100% - 16px)); opacity: 0; pointer-events: none; }
+
+    #panelToggleBtn {
+      position: absolute;
+      left: calc(360px + env(safe-area-inset-left, 0px));
+      top: calc(12px + env(safe-area-inset-top, 0px));
+      height: 36px; width: 22px; z-index: 12;
+      border-radius: 0 8px 8px 0; border-left: none;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      font-size: 13px; color: var(--text); padding: 0;
+      transition: left 0.28s ease;
+    }
+    #panelToggleBtn.stowed { left: env(safe-area-inset-left, 0px); }
+
+    .p-head {
+      padding: 11px 13px 9px;
+      border-bottom: 1px solid var(--panel-border);
+      display: flex; align-items: center; gap: 8px; flex: none;
+    }
+    .p-back {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 8px; border-radius: 7px;
+      border: 1px solid var(--control-border);
+      background: rgba(255,255,255,0.75);
+      color: var(--text); text-decoration: none;
+      font-size: 12px; font-weight: 600; white-space: nowrap;
+    }
+    .p-back:hover { background: #fff; }
+    .p-title-wrap { min-width: 0; flex: 1; }
+    .p-title { font-family: var(--font-title); font-size: 14.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .p-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* 搜索与分类过滤 */
+    .p-search-bar {
+      padding: 8px 12px; border-bottom: 1px solid var(--panel-border);
+      display: flex; gap: 6px; align-items: center; flex: none;
+    }
+    #searchInput {
+      flex: 1; min-width: 0; height: 30px; padding: 0 9px;
+      border: 1px solid var(--control-border); border-radius: 7px;
+      background: rgba(255,255,255,0.85); color: var(--text);
+      font-family: inherit; font-size: 12.5px; outline: none;
+    }
+    #searchInput:focus { border-color: #0f172a; background: #fff; }
+    .cat-pills { display: flex; gap: 3px; }
+    .cat-pill {
+      height: 28px; padding: 0 7px; border-radius: 6px;
+      border: 1px solid var(--control-border); background: transparent;
+      font-family: inherit; font-size: 11.5px; cursor: pointer; color: var(--text);
+    }
+    .cat-pill.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+
+    /* 四选项卡 */
+    .p-tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--panel-border); flex: none;
+      background: rgba(255,255,255,0.35);
+    }
+    .p-tab {
+      border: none; background: transparent; padding: 8px 4px;
+      font-family: inherit; font-size: 12px; font-weight: 600;
+      color: var(--muted); cursor: pointer; position: relative;
+      border-bottom: 2px solid transparent; transition: color 0.15s;
+    }
+    .p-tab:hover { color: var(--text); background: var(--hover); }
+    .p-tab.active { color: var(--text); border-bottom-color: #0f172a; }
+
+    /* 内容滚动区 */
+    #tabContent {
+      flex: 1; min-height: 0; overflow-y: auto; padding: 8px 10px 12px;
+      scrollbar-width: thin;
+    }
+
+    /* 线路卡片 */
+    .line-card {
+      background: rgba(255,255,255,0.78);
+      border: 1px solid var(--panel-border); border-radius: 10px;
+      padding: 9px 10px; margin-bottom: 7px; cursor: pointer;
+      transition: transform 0.12s, border-color 0.12s, background 0.12s;
+    }
+    .line-card:hover { background: #fff; border-color: rgba(15,23,42,0.28); }
+    .line-card.selected { border-color: #2563eb; background: #eff6ff; box-shadow: 0 0 0 1px rgba(37,99,235,0.35); }
+    .line-card.focused { border-color: #0f172a; background: #fff; box-shadow: 0 0 0 1.5px #0f172a; }
+    .lc-top { display: flex; align-items: center; gap: 6px; }
+    .lc-check-wrap {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex: none; padding: 2px; cursor: pointer;
+    }
+    .lc-check {
+      width: 15px; height: 15px; margin: 0; accent-color: #2563eb; cursor: pointer;
+    }
+    .lc-swatch { width: 9px; height: 22px; border-radius: 3px; flex: none; }
+    .lc-name { font-family: var(--font-title); font-size: 13.2px; font-weight: 700; flex: 1; min-width: 0; }
+
+    /* 分线勾选演进控制栏 */
+    #selBar {
+      flex: none; display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+      padding: 6px 10px; background: #eff6ff; border-bottom: 1px solid #bfdbfe;
+      font-size: 11.2px; color: #1e3a8a;
+    }
+    #selBar[hidden] { display: none; }
+    .sel-count { font-weight: 700; flex: 1; white-space: nowrap; }
+    .sel-btn {
+      font-family: inherit; font-size: 10.8px; font-weight: 600;
+      padding: 2px 7px; border-radius: 6px; cursor: pointer;
+      border: 1px solid #93c5fd; background: #fff; color: #1d4ed8;
+    }
+    .sel-btn:hover { background: #dbeafe; }
+    .sel-btn.primary { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .sel-btn.primary:hover { background: #1e40af; }
+
+    /* ---- 顶端在建里程统计与线路关键节点看板 ---- */
+    #topHud {
+      position: absolute;
+      top: calc(12px + env(safe-area-inset-top, 0px));
+      left: 382px; right: 264px;
+      z-index: 11; border-radius: 13px; padding: 8px 12px;
+      transition: left 0.28s ease, right 0.2s ease;
+    }
+    #topHud.panel-stowed { left: 32px; }
+    #topHud.collapsed .hud-ms-wrap { display: none; }
+    .hud-top {
+      display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+    }
+    .hud-scope {
+      font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: #0f172a; color: #fff; white-space: nowrap;
+    }
+    .hud-scope.is-multi { background: #1d4ed8; }
+    .hud-km-main {
+      display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap;
+    }
+    .hud-km-lbl { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .hud-km-val {
+      font-family: var(--font-title); font-size: 18px; font-weight: 800; color: #0f172a;
+      font-variant-numeric: tabular-nums; line-height: 1.1;
+    }
+    .hud-km-unit { font-size: 11.5px; font-weight: 700; color: #475569; }
+    .hud-cats {
+      display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+      margin-top: 5px;
+    }
+    .hud-cats:empty { display: none; }
+    .hud-region-group {
+      display: inline-flex; align-items: center; gap: 4px; flex: none;
+    }
+    .hud-cat-pill {
+      font-size: 10.8px; padding: 1.5px 6px; border-radius: 5px;
+      background: rgba(15,23,42,0.055); color: #334155; white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .hud-cat-pill b { color: #0f172a; }
+    .hud-cat-pill.is-sh { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; font-weight: 600; }
+    .hud-cat-pill.is-sh b { color: #1e3a8a; }
+    .hud-cat-pill.is-out { background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; font-weight: 600; }
+    .hud-cat-pill.is-out b { color: #4c1d95; }
+    .hud-cat-pill.is-zero { opacity: 0.52; }
+    .hud-cat-pill.is-opened { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .hud-cat-pill.is-partial { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .hud-tbm-pill {
+      display: inline-flex; align-items: center; gap: 5px; flex: none;
+      font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+      background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
+      white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    .hud-tbm-pill b { font-size: 12.5px; font-weight: 800; color: #b45309; }
+    .hud-tbm-pill.is-zero {
+      background: rgba(15,23,42,0.055); color: #64748b; border-color: rgba(15,23,42,0.12);
+    }
+    .hud-tbm-pill.is-zero b { color: #475569; }
+    .hud-tbm-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #f59e0b; flex: none;
+      box-shadow: 0 0 0 2px rgba(245,158,11,0.25);
+    }
+    .hud-tbm-pill.is-zero .hud-tbm-dot { background: #94a3b8; box-shadow: none; }
+    .hud-toggle {
+      margin-left: auto;
+      border: 1px solid var(--control-border); background: rgba(255,255,255,0.8);
+      border-radius: 6px; padding: 1px 7px; font-size: 11px; cursor: pointer;
+      color: var(--muted); flex: none;
+    }
+    .hud-ms-wrap {
+      margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--panel-border);
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .hud-ms-row {
+      display: flex; align-items: center; gap: 6px; flex-wrap: nowrap;
+      overflow-x: auto; scrollbar-width: thin; padding-bottom: 1px;
+    }
+    .hud-ms-line {
+      display: inline-flex; align-items: center; gap: 4px; flex: none;
+      font-size: 11.2px; font-weight: 700; color: #0f172a; white-space: nowrap;
+      padding: 2px 7px; border-radius: 6px; background: rgba(15,23,42,0.06);
+      cursor: pointer; border: none; font-family: inherit;
+    }
+    .hud-ms-line:hover { background: rgba(15,23,42,0.12); }
+    .hud-ms-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .hud-ms-km { font-size: 10.2px; font-weight: 600; color: #475569; }
+    .hud-ms-chain { display: flex; align-items: center; gap: 3px; flex-wrap: nowrap; }
+    .ms-pill {
+      display: inline-flex; align-items: center; gap: 3px; flex: none;
+      font-family: inherit; font-size: 10.5px; line-height: 1.2;
+      padding: 2px 6px; border-radius: 5px; white-space: nowrap;
+      border: 1px solid #cbd5e1; background: rgba(255,255,255,0.65); color: #94a3b8;
+    }
+    .ms-pill.done {
+      border-color: #86efac; background: #f0fdf4; color: #166534; font-weight: 600; cursor: pointer;
+    }
+    .ms-pill.done:hover { background: #dcfce7; border-color: #22c55e; }
+    .ms-pill.recent {
+      border-color: #f59e0b; background: #fef3c7; color: #92400e; font-weight: 700; cursor: pointer;
+    }
+    .ms-pill.is-open-done {
+      border-color: #14b8a6; background: #ccfbf1; color: #0f766e; font-weight: 700; cursor: pointer;
+    }
+    .ms-pill .ms-dt { font-size: 9.8px; opacity: 0.88; font-variant-numeric: tabular-nums; }
+    .hud-recent-strip {
+      display: flex; align-items: center; gap: 5px; overflow-x: auto; scrollbar-width: thin;
+      padding-bottom: 1px;
+    }
+    .hud-recent-lbl { font-size: 10.5px; font-weight: 700; color: var(--muted); white-space: nowrap; flex: none; }
+    .hud-recent-chip {
+      display: inline-flex; align-items: center; gap: 4px; flex: none;
+      font-family: inherit; font-size: 10.8px; padding: 2px 7px; border-radius: 6px;
+      border: 1px solid rgba(15,23,42,0.14); background: rgba(255,255,255,0.88);
+      color: #1e293b; cursor: pointer; white-space: nowrap;
+    }
+    .hud-recent-chip:hover { background: #fff; border-color: #0f172a; }
+    .hud-recent-tag {
+      font-size: 9.8px; font-weight: 700; padding: 0.5px 4px; border-radius: 4px;
+      background: #dcfce7; color: #166534;
+    }
+    .hud-recent-tag.is-open { background: #ccfbf1; color: #0f766e; }
+    .hud-recent-tag.is-tender { background: #e0f2fe; color: #0369a1; }
+    @media (max-width: 1120px) {
+      #topHud { right: 12px; }
+      #legendCard { top: 108px; }
+    }
+    .lc-open {
+      font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 4px;
+      background: rgba(15,23,42,0.07); color: #0f172a; white-space: nowrap;
+    }
+    .lc-bars { margin-top: 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .lc-bar-item { font-size: 11px; color: var(--muted); }
+    .lc-bar-row { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 2px; }
+    .lc-bar-row b { color: var(--text); font-variant-numeric: tabular-nums; flex: none; white-space: nowrap; }
+    .mini-track { height: 5px; background: rgba(15,23,42,0.09); border-radius: 3px; overflow: hidden; display: flex; }
+    .mini-fill-done { background: #84cc16; height: 100%; }
+    .mini-fill-work { background: #facc15; height: 100%; }
+    .lc-note {
+      margin-top: 5px; font-size: 11.2px; line-height: 1.42; color: var(--muted);
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .lc-badges { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 4px; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 3px;
+      font-size: 10px; padding: 1px 5px; border-radius: 4px;
+      border: 1px solid rgba(15,23,42,0.14); background: rgba(255,255,255,0.9);
+      color: #334155;
+    }
+    .tag.is-sbd { border-color: #0284c7; color: #0369a1; background: #f0f9ff; }
+    .tag.is-diff { border-color: #e11d48; color: #be123c; background: #fff1f2; font-weight: 600; }
+
+    /* 车辆基地 & 既有线改造 & 车辆采购卡片 */
+    .item-card {
+      background: rgba(255,255,255,0.78);
+      border: 1px solid var(--panel-border); border-radius: 10px;
+      padding: 8px 10px; margin-bottom: 7px; cursor: pointer;
+    }
+    .item-card:hover { background: #fff; border-color: rgba(15,23,42,0.28); }
+    .ic-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .ic-title { font-size: 12.8px; font-weight: 600; }
+    .stage-pill {
+      font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 4px;
+      border: 1px solid rgba(0,0,0,0.15); white-space: nowrap;
+    }
+    .ic-meta { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .ic-desc { font-size: 11.2px; color: #334155; margin-top: 4px; }
+    .rs-bar-wrap { margin-top: 5px; }
+    .rs-bar { height: 7px; border-radius: 4px; background: rgba(15,23,42,0.09); overflow: hidden; }
+    .rs-bar-fill { height: 100%; border-radius: 4px; transition: width 0.25s ease; }
+
+    /* 面板底部控制条 */
+    .p-foot {
+      border-top: 1px solid var(--panel-border); padding: 8px 10px;
+      background: rgba(255,255,255,0.55); flex: none;
+    }
+    .layer-toggles { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 7px; }
+    .lt-btn {
+      font-family: inherit; font-size: 11px; padding: 3px 7px; border-radius: 6px;
+      border: 1px solid var(--control-border); background: rgba(255,255,255,0.5);
+      color: var(--muted); cursor: pointer;
+    }
+    .lt-btn.on { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .foot-row { display: flex; gap: 5px; align-items: center; }
+    .foot-btn {
+      flex: 1; height: 28px; font-family: inherit; font-size: 11.5px; font-weight: 600;
+      border: 1px solid var(--control-border); border-radius: 7px;
+      background: rgba(255,255,255,0.85); color: var(--text); cursor: pointer;
+    }
+    .foot-btn:hover { background: #fff; }
+
+    /* ---- 右上角图例卡（完全还原 J_C_Y114 图例语法） ---- */
+    #legendCard {
+      position: absolute;
+      top: calc(12px + env(safe-area-inset-top, 0px));
+      right: calc(12px + env(safe-area-inset-right, 0px));
+      width: 242px; z-index: 10; border-radius: 12px; padding: 9px 11px;
+      font-size: 11px;
+    }
+    #legendCard.collapsed .leg-body { display: none; }
+    .leg-head { display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-weight: 600; font-size: 12px; }
+    .leg-sec { margin-top: 7px; padding-top: 6px; border-top: 1px solid var(--panel-border); }
+    .leg-sec-title { font-size: 10.5px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .leg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px 5px; }
+    .leg-item { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .leg-box { width: 11px; height: 11px; border-radius: 2px; border: 1.5px solid #1e293b; flex: none; }
+    .leg-line-row { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .leg-twin { width: 26px; height: 10px; display: flex; flex-direction: column; justify-content: space-between; flex: none; }
+    .leg-twin i { display: block; height: 3.5px; border-radius: 2px; border: 1px solid #0f172a; }
+    .leg-sbd {
+      width: 26px; height: 7px; border-radius: 3px; flex: none;
+      border: 1.8px solid #0f172a; background: linear-gradient(90deg, #84cc16 0%, #84cc16 100%);
+      position: relative;
+    }
+    .leg-sbd::after { content: ''; position: absolute; left: 2px; right: 2px; top: 50%; border-top: 1.2px dashed #fff; transform: translateY(-50%); }
+    .leg-elev { width: 26px; height: 7px; border-radius: 3px; border: 2px solid #1d4ed8; background: #facc15; flex: none; }
+    .leg-oc { width: 26px; height: 7px; border-radius: 3px; border: 2px solid #92400e; background: #f97316; flex: none; }
+
+    /* ---- 底部历史快照与演进控制台 ---- */
+    #snapDock {
+      position: absolute;
+      left: 374px; right: 54px;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      z-index: 11; border-radius: 14px; padding: 9px 13px;
+      transition: left 0.28s ease;
+    }
+    #snapDock.panel-stowed { left: 32px; }
+    .sd-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .sd-snaps {
+      display: flex; gap: 4px; align-items: center; flex-wrap: wrap;
+      max-width: 100%;
+    }
+    .snap-btn {
+      font-family: inherit; font-size: 11.5px; font-weight: 600;
+      padding: 3px 8px; border-radius: 7px;
+      border: 1px solid var(--control-border); background: rgba(255,255,255,0.75);
+      color: var(--text); cursor: pointer; white-space: nowrap;
+    }
+    .snap-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .sd-actions { display: flex; gap: 5px; align-items: center; }
+    .sd-act-btn {
+      font-family: inherit; font-size: 11.5px; font-weight: 600;
+      padding: 3px 8px; border-radius: 7px;
+      border: 1px solid var(--control-border); background: rgba(255,255,255,0.8);
+      color: var(--text); cursor: pointer; white-space: nowrap;
+    }
+    .sd-act-btn.on { background: #be123c; color: #fff; border-color: #be123c; }
+    .sd-kpis {
+      margin-left: auto; display: flex; gap: 10px; flex-wrap: wrap;
+      font-size: 11.2px; color: var(--muted); font-variant-numeric: tabular-nums;
+    }
+    .sd-kpis b { color: var(--text); font-size: 12.5px; }
+    .sd-date-badge {
+      font-family: var(--font-title); font-size: 14px; font-weight: 700;
+      color: #0f172a; background: #fef3c7; border: 1px solid #f59e0b;
+      padding: 2px 8px; border-radius: 7px; font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .sd-slider-row {
+      display: flex; align-items: center; gap: 8px; margin-top: 6px;
+    }
+    #timeSlider {
+      flex: 1; height: 6px; accent-color: #0f172a; cursor: pointer;
+    }
+    .sd-year-ticks { display: flex; gap: 3px; flex: none; }
+    .yr-tick {
+      font-family: inherit; font-size: 10.5px; font-weight: 600;
+      padding: 2px 6px; border-radius: 5px;
+      border: 1px solid var(--control-border); background: rgba(255,255,255,0.72);
+      color: #334155; cursor: pointer; white-space: nowrap;
+    }
+    .yr-tick:hover { background: #fff; border-color: #0f172a; }
+    .yr-tick.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .sd-ticker {
+      margin-top: 6px; display: flex; align-items: center; gap: 6px;
+      overflow-x: auto; scrollbar-width: none; min-height: 24px;
+    }
+    .sd-ticker::-webkit-scrollbar { display: none; }
+    .tk-chip {
+      display: inline-flex; align-items: center; gap: 5px; flex: none;
+      max-width: 380px; padding: 2px 8px; border-radius: 6px;
+      border: 1px solid rgba(15,23,42,0.14); background: rgba(255,255,255,0.92);
+      font-size: 11px; color: #1e293b; cursor: pointer; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis;
+    }
+    .tk-chip:hover { background: #eff6ff; border-color: #2563eb; }
+    .tk-chip.is-active { background: #fefce8; border-color: #eab308; }
+    .tk-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+    .tk-date { font-weight: 700; color: #0f172a; font-variant-numeric: tabular-nums; }
+    .tk-badge {
+      font-size: 10px; font-weight: 600; padding: 0 4px; border-radius: 3px;
+      background: rgba(15,23,42,0.08); color: #0f172a;
+    }
+    .sd-note { margin-top: 4px; font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+    .str-gap {
+      width: 44px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 9.5px; color: #64748b; gap: 2px;
+    }
+    .str-gap i { display: block; width: 100%; border-top: 1.5px dashed #94a3b8; }
+
+    /* ---- 聚焦线路 JCY 风格横向进度条抽屉（浮在 snapDock 上方） ---- */
+    #stripDrawer {
+      position: absolute;
+      left: 374px; right: 54px;
+      bottom: calc(162px + env(safe-area-inset-bottom, 0px));
+      z-index: 11; border-radius: 14px; padding: 10px 13px;
+      max-height: 250px; display: flex; flex-direction: column;
+      transition: left 0.28s ease;
+    }
+    #stripDrawer.panel-stowed { left: 32px; }
+    #stripDrawer[hidden] { display: none; }
+    .str-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .str-title { font-family: var(--font-title); font-size: 14px; font-weight: 700; }
+    .str-meta { font-size: 11.5px; color: var(--muted); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .str-close {
+      border: 1px solid var(--control-border); background: rgba(255,255,255,0.8);
+      border-radius: 6px; padding: 2px 8px; cursor: pointer; font-family: inherit; font-size: 12px;
+    }
+    .str-scroll {
+      overflow-x: auto; overflow-y: hidden; padding: 6px 2px 8px;
+      display: flex; align-items: center; gap: 0;
+      scrollbar-width: thin;
+    }
+    .str-node {
+      flex: none; min-width: 66px; max-width: 96px;
+      border: 2px solid #1e293b; border-radius: 6px; padding: 4px 6px;
+      text-align: center; cursor: pointer; transition: transform 0.12s;
+    }
+    .str-node:hover { transform: translateY(-2px); }
+    .str-node.is-elev { border-color: #1d4ed8; }
+    .str-node.is-shaft { min-width: 52px; border-radius: 12px; font-size: 10px; }
+    .str-node.is-changed { box-shadow: 0 0 0 2.5px #e11d48; }
+    .str-node-name { font-size: 11px; font-weight: 600; line-height: 1.2; word-break: keep-all; }
+    .str-node-st { font-size: 9.5px; opacity: 0.9; margin-top: 2px; }
+    .str-iv {
+      flex: none; width: 44px; cursor: pointer; padding: 4px 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 3px;
+    }
+    .str-iv:hover { opacity: 0.8; }
+    .str-track {
+      height: 7px; border-top: 1.5px solid #0f172a; border-bottom: 1.5px solid #0f172a;
+      position: relative;
+    }
+    .str-track.is-sbd { height: 13px; border-width: 2px; }
+    .str-track.is-elev { height: 11px; border-color: #1d4ed8; border-width: 2px; }
+    .str-track.is-oc { height: 11px; border-color: #92400e; border-width: 2px; }
+    .str-track.is-changed { box-shadow: 0 0 0 2px #e11d48; }
+    .str-sub-tabs {
+      margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--panel-border);
+      font-size: 11.2px; color: #334155; display: flex; flex-wrap: wrap; gap: 6px 14px;
+      overflow-y: auto; max-height: 82px;
+    }
+    .ops-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 6px; border-radius: 5px; background: rgba(15,23,42,0.06); font-size: 10.8px;
+    }
+
+    /* ---- 右侧要素详情浮卡（点击车站/区间/车辆基地/改造时弹出） ---- */
+    #detailCard {
+      position: absolute;
+      right: calc(12px + env(safe-area-inset-right, 0px));
+      top: 235px;
+      width: 310px; max-height: calc(100vh - 415px);
+      z-index: 12; border-radius: 13px; padding: 11px 13px;
+      overflow-y: auto;
+    }
+    #detailCard[hidden] { display: none; }
+    .dc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .dc-title { font-family: var(--font-title); font-size: 14px; font-weight: 700; }
+    .dc-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .dc-sec { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--panel-border); }
+    .dc-row { display: flex; justify-content: space-between; gap: 8px; font-size: 11.8px; margin-bottom: 4px; }
+    .dc-row span:first-child { color: var(--muted); flex: none; }
+    .dc-hist-list.is-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px;
+    }
+    .dc-hist-item {
+      display: flex; align-items: center; gap: 5px; font-size: 11px;
+      padding: 3px 6px; border-radius: 6px; background: rgba(15,23,42,0.04); margin-bottom: 3px;
+    }
+    .dc-hist-list.is-grid .dc-hist-item { margin-bottom: 0; }
+    .dc-hist-item.cur { background: rgba(15,23,42,0.12); font-weight: 600; box-shadow: inset 0 0 0 1px rgba(15,23,42,0.22); }
+
+    /* ---- 数据源与冲突裁决弹窗 ---- */
+    #sourceModal {
+      position: fixed; inset: 0; z-index: 30;
+      background: rgba(15,23,42,0.36);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    #sourceModal[hidden] { display: none; }
+    .modal-box {
+      width: 640px; max-width: 100%; max-height: 85vh; overflow-y: auto;
+      background: #fff; border-radius: 14px; padding: 18px 20px;
+      box-shadow: 0 20px 50px rgba(15,23,42,0.25);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .modal-head h2 { margin: 0; font-family: var(--font-title); font-size: 16px; font-weight: 700; }
+    .conflict-item {
+      border: 1px solid var(--panel-border); border-radius: 9px;
+      padding: 9px 11px; margin-bottom: 8px; background: #f8fafc;
+    }
+    .conflict-topic { font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+    .conflict-row { font-size: 12px; margin: 2px 0; }
+
+    /* ---- JCY 风格进度信息图预览与 JPG 导出弹窗 ---- */
+    #chartModal {
+      position: fixed; inset: 0; z-index: 35;
+      background: rgba(15,23,42,0.52);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    #chartModal[hidden] { display: none; }
+    .chart-modal-box {
+      width: min(1240px, 96vw); max-height: 92vh;
+      background: #ffffff; border-radius: 14px; padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 10px;
+      box-shadow: 0 24px 64px rgba(15,23,42,0.34);
+    }
+    .cm-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .cm-title { font-family: var(--font-title); font-size: 15px; font-weight: 700; margin-right: auto; }
+    .cm-snaps { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+    .cm-btn {
+      font-family: inherit; font-size: 11.5px; font-weight: 600;
+      padding: 4px 9px; border-radius: 7px; cursor: pointer;
+      border: 1px solid var(--control-border); background: #f8fafc; color: var(--text);
+      white-space: nowrap;
+    }
+    .cm-btn:hover { background: #e2e8f0; }
+    .cm-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .cm-btn.primary { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .cm-btn.primary:hover { background: #1e293b; }
+    .cm-btn.diff-on { background: #be123c; color: #fff; border-color: #be123c; }
+    .cm-canvas-wrap {
+      flex: 1; min-height: 0; overflow: auto;
+      background: #e2e8f0; border-radius: 10px; padding: 12px;
+      display: flex; justify-content: center; align-items: flex-start;
+    }
+    #jcyChartCanvas {
+      max-width: 100%; height: auto; background: #fff;
+      box-shadow: 0 4px 20px rgba(15,23,42,0.18); border-radius: 4px;
+    }
+    .cm-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11.5px; color: var(--muted); gap: 8px; flex-wrap: wrap;
+    }
+    .lc-chart-btn {
+      font-family: inherit; font-size: 10.5px; font-weight: 600;
+      padding: 2px 7px; border-radius: 5px; cursor: pointer;
+      border: 1px solid #0f172a; background: #0f172a; color: #fff;
+      margin-left: auto;
+    }
+    .lc-chart-btn:hover { background: #334155; }
+    .str-export-btn {
+      border: 1px solid #0f172a; background: #0f172a; color: #fff;
+      border-radius: 7px; padding: 3px 10px; cursor: pointer;
+      font-family: inherit; font-size: 11.5px; font-weight: 600; white-space: nowrap;
+    }
+    .str-export-btn:hover { background: #334155; }
+
+    /* 已开通历史线路分隔条与标识 */
+    .lc-divider {
+      margin: 10px 2px 6px; padding-top: 8px;
+      border-top: 1px dashed rgba(15,23,42,0.18);
+      font-size: 11px; font-weight: 600; color: var(--muted);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .lc-opened-badge {
+      font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 4px;
+      background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; white-space: nowrap;
+    }
+
+    /* 按实际进场/开工事件流动的时间线视图（取代机械重复空白快照） */
+    .tl-head-meta {
+      font-size: 10.5px; color: var(--muted); margin: 2px 0 6px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .tl-flow {
+      position: relative; padding-left: 16px; margin-top: 4px;
+      display: flex; flex-direction: column; gap: 7px;
+      max-height: 290px; overflow-y: auto; scrollbar-width: thin;
+    }
+    .tl-flow::before {
+      content: ''; position: absolute; left: 5px; top: 6px; bottom: 6px;
+      width: 2px; background: rgba(15,23,42,0.15); border-radius: 1px;
+    }
+    .tl-node { position: relative; font-size: 11.2px; line-height: 1.45; }
+    .tl-dot {
+      position: absolute; left: -15px; top: 4px; width: 10px; height: 10px;
+      border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1.2px rgba(15,23,42,0.35);
+    }
+    .tl-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .tl-date { font-weight: 700; color: #0f172a; font-variant-numeric: tabular-nums; font-size: 11px; }
+    .tl-badge {
+      font-size: 10px; font-weight: 600; padding: 0 5px; border-radius: 4px;
+      background: rgba(15,23,42,0.07); color: #1e293b;
+    }
+    .tl-badge.is-wb { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .tl-title { color: #334155; margin-top: 2px; word-break: break-word; }
+    .tl-wb-actions { display: flex; gap: 6px; align-items: center; margin-top: 3px; }
+    .tl-wb-btn, .tl-wb-link {
+      font-family: inherit; font-size: 10.5px; padding: 1px 6px; border-radius: 4px;
+      border: 1px solid #cbd5e1; background: #fff; color: #1d4ed8;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 2px;
+    }
+    .tl-wb-btn:hover, .tl-wb-link:hover { background: #eff6ff; border-color: #93c5fd; }
+    .tl-wb-box {
+      margin-top: 4px; padding: 6px 8px; border-radius: 6px;
+      background: #f8fafc; border: 1px solid #e2e8f0;
+      font-family: var(--font-note); font-size: 11.2px; line-height: 1.52;
+      color: #1e293b; white-space: pre-wrap; word-break: break-word;
+    }
+    .tl-empty {
+      font-size: 11.2px; color: var(--muted); padding: 6px 8px;
+      background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;
+    }
+
+    /* @J_C_Y114 全量微博归档检索弹窗 */
+    #weiboModal {
+      position: fixed; inset: 0; z-index: 42;
+      background: rgba(15,23,42,0.48); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    #weiboModal[hidden] { display: none; }
+    .wb-modal-box {
+      width: min(860px, 95vw); max-height: 88vh;
+      background: #fff; border-radius: 14px; padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 10px;
+      box-shadow: 0 24px 64px rgba(15,23,42,0.34);
+    }
+    .wb-search-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    #weiboSearchInput {
+      flex: 1; min-width: 180px; height: 32px; padding: 0 10px;
+      border-radius: 8px; border: 1px solid var(--control-border);
+      font-family: inherit; font-size: 12.5px; outline: none;
+    }
+    #weiboSearchInput:focus { border-color: #0f172a; }
+    .wb-stats { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+    #weiboList {
+      flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+      padding-right: 4px; scrollbar-width: thin;
+    }
+    .wb-post {
+      border: 1px solid #e2e8f0; border-radius: 9px; padding: 9px 11px;
+      background: #f8fafc;
+    }
+    .wb-post-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 11.5px; color: var(--muted); margin-bottom: 5px;
+    }
+    .wb-post-date { font-weight: 700; color: #0f172a; font-variant-numeric: tabular-nums; }
+    .wb-post-text {
+      font-family: var(--font-note); font-size: 12.2px; line-height: 1.56;
+      color: #1e293b; white-space: pre-wrap; word-break: break-word;
+    }
+
+    .maplibregl-ctrl-bottom-right {
+      right: calc(8px + env(safe-area-inset-right, 0px));
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (max-width: 900px) {
+      #panel { width: calc(100% - 24px); bottom: auto; height: 46vh; }
+      #panelToggleBtn { left: 12px; top: calc(46vh + 16px); border-radius: 8px; width: 32px; height: 26px; }
+      #panelToggleBtn.stowed { left: 12px; top: 12px; }
+      #snapDock, #snapDock.panel-stowed { left: 10px; right: 10px; bottom: 10px; }
+      #stripDrawer, #stripDrawer.panel-stowed { left: 10px; right: 10px; bottom: 112px; max-height: 220px; }
+      #legendCard { display: none; }
+      #detailCard { left: 10px; right: 10px; width: auto; top: auto; bottom: 112px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div id="labelLayer"></div>
+
+  <aside id="panel" class="glass">
+    <div class="p-head">
+      <a class="p-back" href="index.html">← 规划图</a>
+      <a class="p-back" href="trackmap.html">真实路轨</a>
+      <div class="p-title-wrap">
+        <div class="p-title">上海轨交在建与改造进度</div>
+        <div class="p-sub" id="dataCutoffLabel">数据截至 2026-11-28（@J_C_Y114 微博为准）</div>
+      </div>
+    </div>
+
+    <div class="p-search-bar">
+      <input id="searchInput" type="text" placeholder="搜线路 / 车站 / 环沪 / 改造" autocomplete="off">
+      <div class="cat-pills">
+        <button type="button" class="cat-pill active" data-cat="all">全部</button>
+        <button type="button" class="cat-pill" data-cat="市区地铁">地铁</button>
+        <button type="button" class="cat-pill" data-cat="市域铁路">市域</button>
+        <button type="button" class="cat-pill" data-cat="环沪城际">环沪</button>
+      </div>
+    </div>
+
+    <div class="p-tabs" role="tablist">
+      <button type="button" class="p-tab active" data-tab="lines">在建线路</button>
+      <button type="button" class="p-tab" data-tab="depots">车辆基地</button>
+      <button type="button" class="p-tab" data-tab="vehicles">车辆采购</button>
+      <button type="button" class="p-tab" data-tab="renovations">既有改造</button>
+    </div>
+
+    <div id="selBar" hidden>
+      <span class="sel-count" id="selCountText">已选 0 条分线演进</span>
+      <button type="button" class="sel-btn primary" id="btnSelPlay" title="从已选线路最早开工日期开始播放演进">▶ 从开工演进</button>
+      <button type="button" class="sel-btn" id="btnSelFit" title="缩放到已选线路范围">定位</button>
+      <button type="button" class="sel-btn" id="btnSelClear" title="取消全部勾选，恢复全网视图">清空</button>
+    </div>
+
+    <div id="tabContent"></div>
+
+    <div class="p-foot">
+      <div class="layer-toggles">
+        <button type="button" class="lt-btn on" data-layer="intervals">单双线区间</button>
+        <button type="button" class="lt-btn on" data-layer="stations">车站/风井</button>
+        <button type="button" class="lt-btn on" data-layer="depots">车辆基地</button>
+        <button type="button" class="lt-btn on" data-layer="renovations">既有线改造</button>
+        <button type="button" class="lt-btn on" data-layer="existing">既有线灰底</button>
+      </div>
+      <div class="foot-row">
+        <button type="button" class="foot-btn" id="btnBasemap">底图：白板</button>
+        <button type="button" class="foot-btn" id="btnResetView">全网视野</button>
+        <button type="button" class="foot-btn" id="btnWeiboArchive">微博归档</button>
+        <button type="button" class="foot-btn" id="btnSources">来源冲突</button>
+      </div>
+    </div>
+  </aside>
+
+  <button id="panelToggleBtn" class="glass" type="button" title="收起/展开左侧面板">‹</button>
+
+  <!-- 顶端当前在建里程统计与线路关键节点看板 -->
+  <section id="topHud" class="glass" aria-label="在建里程与线路关键节点看板">
+    <div class="hud-top">
+      <span class="hud-scope" id="hudScope">全网在建</span>
+      <div class="hud-km-main">
+        <span class="hud-km-lbl">当前在建</span>
+        <span class="hud-km-val" id="hudTotalKm">—</span>
+        <span class="hud-km-unit">km</span>
+      </div>
+      <div class="hud-region-group" id="hudRegionGroup" aria-label="上海市内与市外在建里程">
+        <span class="hud-cat-pill is-sh" id="hudShPill">上海市内 <b id="hudShKm">—</b>km</span>
+        <span class="hud-cat-pill is-out" id="hudOutPill">市外 <b id="hudOutKm">—</b>km</span>
+      </div>
+      <span class="hud-tbm-pill" id="hudTbmPill" title="当前正在掘进的盾构条数">
+        <span class="hud-tbm-dot" aria-hidden="true"></span>
+        <span>盾构掘进 <b id="hudTbmCount">—</b> 条</span>
+      </span>
+      <button type="button" class="hud-toggle" id="btnHudToggle" title="展开/收起关键节点条">节点 ▾</button>
+    </div>
+    <div class="hud-cats" id="hudCats"></div>
+    <div class="hud-ms-wrap" id="hudMilestones"></div>
+  </section>
+
+  <!-- 右上角 J_C_Y114 风格图例 -->
+  <section id="legendCard" class="glass" aria-label="建设进度图例">
+    <div class="leg-head" id="legendToggle">
+      <span>图例（@J_C_Y114 标准色阶）</span>
+      <span id="legendArrow">▾</span>
+    </div>
+    <div class="leg-body">
+      <div class="leg-sec">
+        <div class="leg-sec-title">车站 / 区间风井 / 车辆基地</div>
+        <div class="leg-grid">
+          <div class="leg-item"><i class="leg-box" style="background:#FFFFFF"></i>未进场</div>
+          <div class="leg-item"><i class="leg-box" style="background:#93C5FD"></i>进场</div>
+          <div class="leg-item"><i class="leg-box" style="background:#EF4444"></i>围护/桩基</div>
+          <div class="leg-item"><i class="leg-box" style="background:#FACC15"></i>开挖/结构</div>
+          <div class="leg-item"><i class="leg-box" style="background:#F97316"></i>回筑</div>
+          <div class="leg-item"><i class="leg-box" style="background:#84CC16"></i>主体封顶</div>
+          <div class="leg-item"><i class="leg-box" style="background:#22C55E"></i>机电装修</div>
+          <div class="leg-item"><i class="leg-box" style="background:#0D9488"></i>联调筹备</div>
+          <div class="leg-item"><i class="leg-box" style="background:#64748B"></i>既有接轨</div>
+        </div>
+      </div>
+      <div class="leg-sec">
+        <div class="leg-sec-title">区间制式（区分单线/双线）</div>
+        <div class="leg-line-row">
+          <span class="leg-twin"><i style="background:#84CC16"></i><i style="background:#FACC15"></i></span>
+          <span>单洞单线（双平行轨，独立着色）</span>
+        </div>
+        <div class="leg-line-row">
+          <span class="leg-sbd"></span>
+          <span>单洞双线（大直径单洞盾构）</span>
+        </div>
+        <div class="leg-line-row">
+          <span class="leg-elev"></span>
+          <span>高架区间（蓝边）</span>
+        </div>
+        <div class="leg-line-row">
+          <span class="leg-oc"></span>
+          <span>地下明挖 / 过渡段（褐边）</span>
+        </div>
+      </div>
+      <div class="leg-sec">
+        <div class="leg-sec-title">区间盾构/铺轨色阶与实时机头</div>
+        <div class="leg-grid">
+          <div class="leg-item"><i class="leg-box" style="background:#FFFFFF"></i>未始发</div>
+          <div class="leg-item"><i class="leg-box" style="background:#93C5FD"></i>下井</div>
+          <div class="leg-item"><i class="leg-box" style="background:#FACC15"></i>掘进中</div>
+          <div class="leg-item"><i class="leg-box" style="background:#84CC16"></i>贯通</div>
+          <div class="leg-item"><i class="leg-box" style="background:#10B981"></i>轨通</div>
+          <div class="leg-item"><i class="leg-box" style="background:#0D9488"></i>电通热滑</div>
+        </div>
+        <div class="leg-line-row" style="margin-top:6px">
+          <svg width="16" height="16" viewBox="0 0 64 64" style="flex:none" aria-hidden="true">
+            <path d="M18 18 Q32 3 46 18 L46 51 Q46 57 40 57 L24 57 Q18 57 18 51 Z" fill="#F59E0B" stroke="#0F172A" stroke-width="4.5"/>
+            <path d="M18 21 Q32 5 46 21 Z" fill="#1E293B" stroke="#0F172A" stroke-width="3"/>
+            <path d="M24 34 L32 25 L40 34 M24 43 L32 34 L40 43" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>盾构掘进机头（箭头指掘进方向）</span>
+        </div>
+        <div class="leg-line-row">
+          <svg width="16" height="16" viewBox="0 0 64 64" style="flex:none" aria-hidden="true">
+            <path d="M18 18 Q32 3 46 18 L46 51 Q46 57 40 57 L24 57 Q18 57 18 51 Z" fill="#3B82F6" stroke="#0F172A" stroke-width="4.5"/>
+            <path d="M18 21 Q32 5 46 21 Z" fill="#0F172A" stroke="#0F172A" stroke-width="3"/>
+            <path d="M32 27 L32 42 M24.5 34.5 L39.5 34.5" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>
+          <span>盾构下井组装（即将始发）</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 要素详情浮卡 -->
+  <section id="detailCard" class="glass" hidden></section>
+
+  <!-- 聚焦线路横向进度条（复刻 J_C_Y114 线性进度图并双向联动地图） -->
+  <section id="stripDrawer" class="glass" hidden></section>
+
+  <!-- 底部连续事件时间线演进与盾构动态推进控制台 -->
+  <section id="snapDock" class="glass" aria-label="施工事件时间线演进控制台">
+    <div class="sd-top">
+      <div class="sd-actions">
+        <button type="button" class="sd-act-btn" id="btnPlaySnaps">▶ 播放演进</button>
+        <button type="button" class="sd-act-btn" id="btnDailyMode" title="开启或关闭按天推进模式（1天/秒逐日推进）">按天推进</button>
+        <button type="button" class="sd-act-btn" id="btnPlaySpeed" title="切换演进速度（按天 1天/秒、3天/秒、慢速 7天/秒、标准 15天/秒、中速 30天/秒、快速 60天/秒）">慢速 7天/秒</button>
+        <button type="button" class="sd-act-btn" id="btnPrevEvent" title="跳至上一工程事件">◀ 事件</button>
+        <button type="button" class="sd-act-btn" id="btnNextEvent" title="跳至下一工程事件">事件 ▶</button>
+        <button type="button" class="sd-act-btn" id="btnPrevDay" title="回退1天（亦可用键盘 ← 键）">-1天</button>
+        <span class="sd-date-badge" id="curDateBadge">2026.11.28</span>
+        <button type="button" class="sd-act-btn" id="btnNextDay" title="前进1天（亦可用键盘 → 键）">+1天</button>
+        <button type="button" class="sd-act-btn" id="btnDiffToggle">高亮变化</button>
+      </div>
+      <div class="sd-kpis" id="kpiBar"></div>
+    </div>
+    <div class="sd-slider-row">
+      <input type="range" id="timeSlider" min="730" max="2523" step="1" value="2523" aria-label="施工时间线日期滑块">
+      <div class="sd-year-ticks" id="yearTicks"></div>
+    </div>
+    <div class="sd-ticker" id="eventTicker"></div>
+    <div class="sd-note">
+      <span id="snapNoteText"></span>
+      <span id="diffSummaryText"></span>
+    </div>
+  </section>
+
+  <!-- @J_C_Y114 全量微博归档浏览与检索弹窗 -->
+  <div id="weiboModal" hidden>
+    <div class="wb-modal-box">
+      <div class="modal-head">
+        <h2>@J_C_Y114 全量微博归档（2019–2026）</h2>
+        <button type="button" class="str-close" id="btnCloseWeibo">关闭 ✕</button>
+      </div>
+      <div class="wb-search-row">
+        <input id="weiboSearchInput" type="text" placeholder="输入线路名、站名、盾构机名或日期（如 18号线二期 / 申通号 / 2026-11）" autocomplete="off">
+        <span class="wb-stats" id="weiboStats">加载中</span>
+      </div>
+      <div id="weiboList"></div>
+    </div>
+  </div>
+
+  <!-- 数据来源与 JCY/维基冲突裁决弹窗 -->
+  <div id="sourceModal" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>数据来源说明与冲突裁决记录</h2>
+        <button type="button" class="str-close" id="btnCloseSources">关闭 ✕</button>
+      </div>
+      <div id="sourceModalBody"></div>
+    </div>
+  </div>
+
+  <!-- JCY 风格分线建设进度信息图预览与高清 JPG 导出弹窗 -->
+  <div id="chartModal" hidden>
+    <div class="chart-modal-box">
+      <div class="cm-head">
+        <div class="cm-title" id="chartModalTitle">建设进度信息图</div>
+        <div class="cm-snaps" id="chartModalSnaps"></div>
+        <button type="button" class="cm-btn" id="btnChartDiff">标注本期变化</button>
+        <button type="button" class="cm-btn primary" id="btnExportJpg">⬇ 导出高清 JPG</button>
+        <button type="button" class="cm-btn" id="btnCloseChart">关闭 ✕</button>
+      </div>
+      <div class="cm-canvas-wrap">
+        <canvas id="jcyChartCanvas"></canvas>
+      </div>
+      <div class="cm-foot">
+        <span id="chartModalMeta">画布分辨率：2400px 宽，纯白底高清 JPEG（94% 画质）</span>
+        <span>数据源：@J_C_Y114 微博（权威）+ 维基百科补充</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/maplibre-gl.js"></script>
+  <script src="src/construction_core.js?v=20261129j"></script>
+  <script src="src/jcy_chart.js?v=20261129j"></script>
+  <script src="src/construction.js?v=20261129j"></script>
+</body>
+</html>

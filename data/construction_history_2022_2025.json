@@ -1,0 +1,8420 @@
+{
+  "source": "Extracted from @J_C_Y114 complete Weibo archive (5,445 posts, 2019-10-06 to 2026-11-28) covering official 2022.06/2022.12/2023.06/2023.12/2024.06/2024.11-2025.01/2025.06 editions & vehicle/ops-prep tables",
+  "earlySnapshots": [
+    {
+      "id": "2022-06",
+      "label": "2022年06月",
+      "shortLabel": "2022.06",
+      "note": "J_C_Y114 2022.06 首批全线网简报（崇明/13西/21/南汇/23/嘉闵启动建设）"
+    },
+    {
+      "id": "2022-12",
+      "label": "2022年12月",
+      "shortLabel": "2022.12",
+      "note": "J_C_Y114 2022.12 年底简报（12西延/20西段/示范区线开工，崇明/13西首台盾构始发）"
+    },
+    {
+      "id": "2023-06",
+      "label": "2023年06月",
+      "shortLabel": "2023.06",
+      "note": "J_C_Y114 2023.06 年中简报（13东延/21东延入图，崇明北港申崇号始发，21号线即将盾构）"
+    },
+    {
+      "id": "2023-12",
+      "label": "2023年12月",
+      "shortLabel": "2023.12",
+      "note": "J_C_Y114 2023.12 年底简报（19号线/15南延入图，机场联络线首通段主体贯通，23号线首台盾构始发）"
+    },
+    {
+      "id": "2024-06",
+      "label": "2024年06月",
+      "shortLabel": "2024.06",
+      "note": "J_C_Y114 2024.06 年中简报（21号线10+台盾构齐掘，嘉闵/示范区/南汇支线齐入盾构阶段，2西延主体贯通）"
+    },
+    {
+      "id": "2024-12",
+      "label": "2024年12月",
+      "shortLabel": "2024.12",
+      "note": "J_C_Y114 2024.11/2025.01 跨年简报（崇明南港申通号贯通，18二期贯通，机场线首通段开通，20东延开工）"
+    },
+    {
+      "id": "2025-06",
+      "label": "2025年06月",
+      "shortLabel": "2025.06",
+      "note": "J_C_Y114 2025.06 年中简报（崇明北港申崇号贯通并启动铺轨，13西全始发，示范区首贯通，市域三线车辆长客中标）"
+    }
+  ],
+  "stations": {
+    "l22-st1": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "site_prep",
+      "2023-12": "excavation",
+      "2024-06": "backfill",
+      "2024-12": "backfill",
+      "2025-06": "backfill"
+    },
+    "l22-st2": {
+      "2022-06": "unstarted",
+      "2022-12": "enclosure",
+      "2023-06": "backfill",
+      "2023-12": "backfill",
+      "2024-06": "backfill",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l22-st3": {
+      "2022-06": "site_prep",
+      "2022-12": "enclosure",
+      "2023-06": "enclosure",
+      "2023-12": "enclosure",
+      "2024-06": "capped",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l22-st4": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "enclosure",
+      "2023-12": "backfill",
+      "2024-06": "backfill",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l22-sh1": {
+      "2022-06": "unstarted",
+      "2022-12": "site_prep",
+      "2023-06": "enclosure",
+      "2023-12": "backfill",
+      "2024-06": "capped",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l22-sh2": {
+      "2022-06": "capped",
+      "2022-12": "capped",
+      "2023-06": "capped",
+      "2023-12": "capped",
+      "2024-06": "capped",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l22-st5": {
+      "2022-06": "unstarted",
+      "2022-12": "backfill",
+      "2023-06": "backfill",
+      "2023-12": "backfill",
+      "2024-06": "backfill",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l22-sh3": {
+      "2022-06": "excavation",
+      "2022-12": "backfill",
+      "2023-06": "capped",
+      "2023-12": "capped",
+      "2024-06": "capped",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l22-sh4": {
+      "2022-06": "unstarted",
+      "2022-12": "site_prep",
+      "2023-06": "enclosure",
+      "2023-12": "excavation",
+      "2024-06": "excavation",
+      "2024-12": "backfill",
+      "2025-06": "capped"
+    },
+    "l22-st6": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "site_prep",
+      "2024-06": "enclosure",
+      "2024-12": "backfill",
+      "2025-06": "capped"
+    },
+    "l22-st7": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "backfill",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l22-st8": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "enclosure",
+      "2025-06": "backfill"
+    },
+    "l13w-st1": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "backfill",
+      "2023-12": "backfill",
+      "2024-06": "backfill",
+      "2024-12": "backfill",
+      "2025-06": "backfill"
+    },
+    "l13w-st2": {
+      "2022-06": "site_prep",
+      "2022-12": "site_prep",
+      "2023-06": "site_prep",
+      "2023-12": "site_prep",
+      "2024-06": "enclosure",
+      "2024-12": "enclosure",
+      "2025-06": "backfill"
+    },
+    "l13w-st3": {
+      "2022-06": "unstarted",
+      "2022-12": "site_prep",
+      "2023-06": "site_prep",
+      "2023-12": "enclosure",
+      "2024-06": "enclosure",
+      "2024-12": "excavation",
+      "2025-06": "capped"
+    },
+    "l13w-st4": {
+      "2022-06": "unstarted",
+      "2022-12": "site_prep",
+      "2023-06": "site_prep",
+      "2023-12": "backfill",
+      "2024-06": "backfill",
+      "2024-12": "backfill",
+      "2025-06": "backfill"
+    },
+    "l13w-st5": {
+      "2022-06": "backfill",
+      "2022-12": "capped",
+      "2023-06": "capped",
+      "2023-12": "capped",
+      "2024-06": "capped",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l13w-sh1": {
+      "2022-06": "unstarted",
+      "2022-12": "capped",
+      "2023-06": "capped",
+      "2023-12": "capped",
+      "2024-06": "capped",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l13w-sh2": {
+      "2022-06": "unstarted",
+      "2022-12": "enclosure",
+      "2023-06": "enclosure",
+      "2023-12": "enclosure",
+      "2024-06": "capped",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l13w-st6": {
+      "2022-06": "operating",
+      "2022-12": "operating",
+      "2023-06": "operating",
+      "2023-12": "operating",
+      "2024-06": "operating",
+      "2024-12": "operating",
+      "2025-06": "operating"
+    },
+    "l13e-st1": {
+      "2022-06": "operating",
+      "2022-12": "operating",
+      "2023-06": "operating",
+      "2023-12": "operating",
+      "2024-06": "operating",
+      "2024-12": "operating",
+      "2025-06": "operating"
+    },
+    "l13e-sh1": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "site_prep",
+      "2023-12": "enclosure",
+      "2024-06": "excavation",
+      "2024-12": "backfill",
+      "2025-06": "capped"
+    },
+    "l13e-st2": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "site_prep",
+      "2023-12": "enclosure",
+      "2024-06": "enclosure",
+      "2024-12": "backfill",
+      "2025-06": "capped"
+    },
+    "l13e-st3": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "site_prep",
+      "2024-06": "enclosure",
+      "2024-12": "backfill",
+      "2025-06": "backfill"
+    },
+    "l21-st1": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l21-st2": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "enclosure",
+      "2024-06": "backfill",
+      "2024-12": "backfill",
+      "2025-06": "backfill"
+    },
+    "l21-st3": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "enclosure",
+      "2024-12": "excavation",
+      "2025-06": "capped"
+    },
+    "l21-st4": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "site_prep",
+      "2024-12": "enclosure",
+      "2025-06": "excavation"
+    },
+    "l21-st5": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "site_prep",
+      "2024-06": "enclosure",
+      "2024-12": "excavation",
+      "2025-06": "capped"
+    },
+    "l21-st6": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "site_prep",
+      "2024-12": "backfill",
+      "2025-06": "capped"
+    },
+    "l21-st7": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "enclosure",
+      "2024-06": "enclosure",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l21-st8": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "site_prep",
+      "2023-12": "enclosure",
+      "2024-06": "enclosure",
+      "2024-12": "enclosure",
+      "2025-06": "capped"
+    },
+    "l21-st9": {
+      "2022-06": "unstarted",
+      "2022-12": "site_prep",
+      "2023-06": "site_prep",
+      "2023-12": "site_prep",
+      "2024-06": "enclosure",
+      "2024-12": "excavation",
+      "2025-06": "backfill"
+    },
+    "l21-st10": {
+      "2022-06": "unstarted",
+      "2022-12": "site_prep",
+      "2023-06": "enclosure",
+      "2023-12": "capped",
+      "2024-06": "capped",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l21-st11": {
+      "2022-06": "backfill",
+      "2022-12": "capped",
+      "2023-06": "capped",
+      "2023-12": "capped",
+      "2024-06": "capped",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l21-st12": {
+      "2022-06": "unstarted",
+      "2022-12": "enclosure",
+      "2023-06": "backfill",
+      "2023-12": "capped",
+      "2024-06": "capped",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l21-st13": {
+      "2022-06": "site_prep",
+      "2022-12": "backfill",
+      "2023-06": "capped",
+      "2023-12": "capped",
+      "2024-06": "capped",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l21-st14": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "excavation",
+      "2024-06": "excavation",
+      "2024-12": "excavation",
+      "2025-06": "excavation"
+    },
+    "l21-st15": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "site_prep",
+      "2023-12": "enclosure",
+      "2024-06": "enclosure",
+      "2024-12": "enclosure",
+      "2025-06": "enclosure"
+    },
+    "l21-st16": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "enclosure",
+      "2023-12": "enclosure",
+      "2024-06": "enclosure",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l21-st17": {
+      "2022-06": "unstarted",
+      "2022-12": "enclosure",
+      "2023-06": "capped",
+      "2023-12": "capped",
+      "2024-06": "capped",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l21-st18": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "site_prep",
+      "2023-12": "enclosure",
+      "2024-06": "enclosure",
+      "2024-12": "enclosure",
+      "2025-06": "backfill"
+    },
+    "l21-st19": {
+      "2022-06": "unstarted",
+      "2022-12": "enclosure",
+      "2023-06": "capped",
+      "2023-12": "capped",
+      "2024-06": "capped",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l21-st20": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "site_prep",
+      "2023-12": "enclosure",
+      "2024-06": "enclosure",
+      "2024-12": "excavation",
+      "2025-06": "backfill"
+    },
+    "l21-st21": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "enclosure",
+      "2024-06": "enclosure",
+      "2024-12": "backfill",
+      "2025-06": "backfill"
+    },
+    "l21-st22": {
+      "2022-06": "site_prep",
+      "2022-12": "enclosure",
+      "2023-06": "backfill",
+      "2023-12": "capped",
+      "2024-06": "capped",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l21-st23": {
+      "2022-06": "site_prep",
+      "2022-12": "enclosure",
+      "2023-06": "enclosure",
+      "2023-12": "backfill",
+      "2024-06": "backfill",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l21-st24": {
+      "2022-06": "site_prep",
+      "2022-12": "enclosure",
+      "2023-06": "excavation",
+      "2023-12": "capped",
+      "2024-06": "capped",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "nh-st1": {
+      "2022-06": "operating",
+      "2022-12": "operating",
+      "2023-06": "operating",
+      "2023-12": "operating",
+      "2024-06": "operating",
+      "2024-12": "operating",
+      "2025-06": "operating"
+    },
+    "nh-st2": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "site_prep",
+      "2023-12": "enclosure",
+      "2024-06": "excavation",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "nh-st3": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "enclosure"
+    },
+    "nh-sh1": {
+      "2022-06": "unstarted",
+      "2022-12": "site_prep",
+      "2023-06": "enclosure",
+      "2023-12": "excavation",
+      "2024-06": "backfill",
+      "2024-12": "backfill",
+      "2025-06": "backfill"
+    },
+    "nh-st4": {
+      "2022-06": "site_prep",
+      "2022-12": "enclosure",
+      "2023-06": "excavation",
+      "2023-12": "backfill",
+      "2024-06": "backfill",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "nh-st5": {
+      "2022-06": "unstarted",
+      "2022-12": "site_prep",
+      "2023-06": "enclosure",
+      "2023-12": "excavation",
+      "2024-06": "excavation",
+      "2024-12": "excavation",
+      "2025-06": "excavation"
+    },
+    "nh-st6": {
+      "2022-06": "unstarted",
+      "2022-12": "site_prep",
+      "2023-06": "site_prep",
+      "2023-12": "excavation",
+      "2024-06": "backfill",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "nh-st7": {
+      "2022-06": "unstarted",
+      "2022-12": "enclosure",
+      "2023-06": "enclosure",
+      "2023-12": "excavation",
+      "2024-06": "backfill",
+      "2024-12": "backfill",
+      "2025-06": "capped"
+    },
+    "l12w-st1": {
+      "2022-06": "operating",
+      "2022-12": "operating",
+      "2023-06": "operating",
+      "2023-12": "operating",
+      "2024-06": "operating",
+      "2024-12": "operating",
+      "2025-06": "operating"
+    },
+    "l12w-sh1": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "site_prep",
+      "2024-06": "enclosure",
+      "2024-12": "excavation",
+      "2025-06": "backfill"
+    },
+    "l12w-st2": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "enclosure",
+      "2024-12": "enclosure",
+      "2025-06": "enclosure"
+    },
+    "l12w-st3": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "site_prep",
+      "2024-12": "enclosure",
+      "2025-06": "backfill"
+    },
+    "l12w-st4": {
+      "2022-06": "unstarted",
+      "2022-12": "site_prep",
+      "2023-06": "enclosure",
+      "2023-12": "enclosure",
+      "2024-06": "enclosure",
+      "2024-12": "enclosure",
+      "2025-06": "enclosure"
+    },
+    "l12w-sh2": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "site_prep",
+      "2024-06": "enclosure",
+      "2024-12": "excavation",
+      "2025-06": "backfill"
+    },
+    "l12w-sh3": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "site_prep",
+      "2024-06": "enclosure",
+      "2024-12": "excavation",
+      "2025-06": "backfill"
+    },
+    "l12w-st5": {
+      "2022-06": "unstarted",
+      "2022-12": "site_prep",
+      "2023-06": "enclosure",
+      "2023-12": "excavation",
+      "2024-06": "backfill",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l12w-st6": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "enclosure",
+      "2024-06": "excavation",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l12w-st7": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "enclosure",
+      "2024-06": "enclosure",
+      "2024-12": "enclosure",
+      "2025-06": "enclosure"
+    },
+    "l15s-st1": {
+      "2022-06": "operating",
+      "2022-12": "operating",
+      "2023-06": "operating",
+      "2023-12": "operating",
+      "2024-06": "operating",
+      "2024-12": "operating",
+      "2025-06": "operating"
+    },
+    "l15s-st2": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "enclosure",
+      "2025-06": "enclosure"
+    },
+    "l15s-st3": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "excavation",
+      "2025-06": "backfill"
+    },
+    "l15s-sh1": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "site_prep",
+      "2025-06": "enclosure"
+    },
+    "l15s-st4": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "enclosure"
+    },
+    "l15s-st5": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "enclosure",
+      "2024-12": "enclosure",
+      "2025-06": "enclosure"
+    },
+    "l15s-st6": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "enclosure",
+      "2025-06": "enclosure"
+    },
+    "l23-st1": {
+      "2022-06": "unstarted",
+      "2022-12": "enclosure",
+      "2023-06": "backfill",
+      "2023-12": "backfill",
+      "2024-06": "backfill",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l23-st2": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "site_prep",
+      "2024-06": "site_prep",
+      "2024-12": "enclosure",
+      "2025-06": "enclosure"
+    },
+    "l23-st3": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "site_prep",
+      "2024-12": "excavation",
+      "2025-06": "excavation"
+    },
+    "l23-st4": {
+      "2022-06": "unstarted",
+      "2022-12": "site_prep",
+      "2023-06": "site_prep",
+      "2023-12": "enclosure",
+      "2024-06": "enclosure",
+      "2024-12": "enclosure",
+      "2025-06": "excavation"
+    },
+    "l23-st5": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "site_prep",
+      "2023-12": "enclosure",
+      "2024-06": "enclosure",
+      "2024-12": "enclosure",
+      "2025-06": "excavation"
+    },
+    "l23-st6": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "excavation",
+      "2023-12": "excavation",
+      "2024-06": "backfill",
+      "2024-12": "backfill",
+      "2025-06": "backfill"
+    },
+    "l23-st7": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "site_prep",
+      "2023-12": "excavation",
+      "2024-06": "excavation",
+      "2024-12": "excavation",
+      "2025-06": "excavation"
+    },
+    "l23-st8": {
+      "2022-06": "unstarted",
+      "2022-12": "site_prep",
+      "2023-06": "excavation",
+      "2023-12": "backfill",
+      "2024-06": "capped",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l23-st9": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "site_prep",
+      "2023-12": "site_prep",
+      "2024-06": "enclosure",
+      "2024-12": "enclosure",
+      "2025-06": "excavation"
+    },
+    "l23-st10": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "site_prep",
+      "2023-12": "enclosure",
+      "2024-06": "enclosure",
+      "2024-12": "enclosure",
+      "2025-06": "excavation"
+    },
+    "l23-st11": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "enclosure",
+      "2023-12": "excavation",
+      "2024-06": "capped",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l23-st12": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "site_prep",
+      "2023-12": "site_prep",
+      "2024-06": "site_prep",
+      "2024-12": "enclosure",
+      "2025-06": "excavation"
+    },
+    "l23-st13": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "site_prep",
+      "2023-12": "site_prep",
+      "2024-06": "enclosure",
+      "2024-12": "enclosure",
+      "2025-06": "backfill"
+    },
+    "l23-st14": {
+      "2022-06": "unstarted",
+      "2022-12": "site_prep",
+      "2023-06": "site_prep",
+      "2023-12": "excavation",
+      "2024-06": "backfill",
+      "2024-12": "backfill",
+      "2025-06": "backfill"
+    },
+    "l23-st15": {
+      "2022-06": "site_prep",
+      "2022-12": "enclosure",
+      "2023-06": "backfill",
+      "2023-12": "capped",
+      "2024-06": "capped",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l23-st16": {
+      "2022-06": "unstarted",
+      "2022-12": "site_prep",
+      "2023-06": "site_prep",
+      "2023-12": "enclosure",
+      "2024-06": "excavation",
+      "2024-12": "excavation",
+      "2025-06": "excavation"
+    },
+    "l23-st17": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "site_prep",
+      "2023-12": "backfill",
+      "2024-06": "backfill",
+      "2024-12": "backfill",
+      "2025-06": "backfill"
+    },
+    "l23-st18": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "site_prep",
+      "2023-12": "site_prep",
+      "2024-06": "backfill",
+      "2024-12": "backfill",
+      "2025-06": "backfill"
+    },
+    "l23-st19": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "site_prep",
+      "2023-12": "site_prep",
+      "2024-06": "site_prep",
+      "2024-12": "site_prep",
+      "2025-06": "enclosure"
+    },
+    "l23-st20": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "site_prep",
+      "2023-12": "enclosure",
+      "2024-06": "enclosure",
+      "2024-12": "excavation",
+      "2025-06": "capped"
+    },
+    "l23-st21": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "site_prep",
+      "2023-12": "enclosure",
+      "2024-06": "excavation",
+      "2024-12": "backfill",
+      "2025-06": "backfill"
+    },
+    "l23-st22": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "site_prep",
+      "2024-06": "enclosure",
+      "2024-12": "enclosure",
+      "2025-06": "enclosure"
+    },
+    "jm-st1": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "jm-st2": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "jm-st3": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "jm-st4": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "jm-st5": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "jm-st6": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "jm-st7": {
+      "2022-06": "unstarted",
+      "2022-12": "site_prep",
+      "2023-06": "enclosure",
+      "2023-12": "backfill",
+      "2024-06": "backfill",
+      "2024-12": "backfill",
+      "2025-06": "backfill"
+    },
+    "jm-st8": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "enclosure",
+      "2024-06": "enclosure",
+      "2024-12": "enclosure",
+      "2025-06": "backfill"
+    },
+    "jm-st9": {
+      "2022-06": "unstarted",
+      "2022-12": "site_prep",
+      "2023-06": "site_prep",
+      "2023-12": "enclosure",
+      "2024-06": "excavation",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "jm-st10": {
+      "2022-06": "unstarted",
+      "2022-12": "site_prep",
+      "2023-06": "excavation",
+      "2023-12": "excavation",
+      "2024-06": "excavation",
+      "2024-12": "excavation",
+      "2025-06": "excavation"
+    },
+    "jm-st11": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "site_prep",
+      "2023-12": "site_prep",
+      "2024-06": "site_prep",
+      "2024-12": "site_prep",
+      "2025-06": "site_prep"
+    },
+    "jm-st12": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "enclosure",
+      "2023-12": "excavation",
+      "2024-06": "backfill",
+      "2024-12": "backfill",
+      "2025-06": "capped"
+    },
+    "jm-st13": {
+      "2022-06": "unstarted",
+      "2022-12": "site_prep",
+      "2023-06": "enclosure",
+      "2023-12": "enclosure",
+      "2024-06": "enclosure",
+      "2024-12": "enclosure",
+      "2025-06": "enclosure"
+    },
+    "jm-st14": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "enclosure",
+      "2023-12": "excavation",
+      "2024-06": "backfill",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "jm-st15": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "jm-st16": {
+      "2022-06": "unstarted",
+      "2022-12": "enclosure",
+      "2023-06": "backfill",
+      "2023-12": "backfill",
+      "2024-06": "capped",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "jm-st17": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "site_prep",
+      "2023-12": "enclosure",
+      "2024-06": "enclosure",
+      "2024-12": "enclosure",
+      "2025-06": "enclosure"
+    },
+    "jm-st18": {
+      "2022-06": "unstarted",
+      "2022-12": "site_prep",
+      "2023-06": "site_prep",
+      "2023-12": "enclosure",
+      "2024-06": "enclosure",
+      "2024-12": "enclosure",
+      "2025-06": "enclosure"
+    },
+    "jm-st19": {
+      "2022-06": "unstarted",
+      "2022-12": "site_prep",
+      "2023-06": "site_prep",
+      "2023-12": "enclosure",
+      "2024-06": "enclosure",
+      "2024-12": "excavation",
+      "2025-06": "excavation"
+    },
+    "jm-st20": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "backfill",
+      "2023-12": "backfill",
+      "2024-06": "backfill",
+      "2024-12": "backfill",
+      "2025-06": "backfill"
+    },
+    "jm-st21": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "site_prep",
+      "2023-12": "enclosure",
+      "2024-06": "backfill",
+      "2024-12": "backfill",
+      "2025-06": "backfill"
+    },
+    "sfq-st1": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "excavation",
+      "2025-06": "backfill"
+    },
+    "sfq-sh1": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "enclosure"
+    },
+    "sfq-st2": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "enclosure",
+      "2023-12": "backfill",
+      "2024-06": "backfill",
+      "2024-12": "backfill",
+      "2025-06": "backfill"
+    },
+    "sfq-sh2": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "site_prep",
+      "2023-12": "enclosure",
+      "2024-06": "backfill",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "sfq-st3": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "site_prep",
+      "2024-12": "site_prep",
+      "2025-06": "site_prep"
+    },
+    "sfq-st4": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "site_prep",
+      "2024-12": "site_prep",
+      "2025-06": "site_prep"
+    },
+    "sfq-st5": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "site_prep",
+      "2024-12": "site_prep",
+      "2025-06": "site_prep"
+    },
+    "sfq-st6": {
+      "2022-06": "unstarted",
+      "2022-12": "site_prep",
+      "2023-06": "enclosure",
+      "2023-12": "enclosure",
+      "2024-06": "excavation",
+      "2024-12": "backfill",
+      "2025-06": "backfill"
+    },
+    "sfq-st7": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "sfq-st8": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "enclosure",
+      "2023-12": "enclosure",
+      "2024-06": "backfill",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "sfq-st9": {
+      "2022-06": "unstarted",
+      "2022-12": "site_prep",
+      "2023-06": "enclosure",
+      "2023-12": "excavation",
+      "2024-06": "backfill",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "sfq-st10": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "excavation",
+      "2024-06": "excavation",
+      "2024-12": "excavation",
+      "2025-06": "excavation"
+    },
+    "l19-st1": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l19-st2": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l19-st3": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l19-st4": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "site_prep"
+    },
+    "l19-st5": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "site_prep"
+    },
+    "l19-st6": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l19-st7": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l19-st8": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l19-st9": {
+      "2022-06": "enclosure",
+      "2022-12": "excavation",
+      "2023-06": "backfill",
+      "2023-12": "capped",
+      "2024-06": "capped",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l19-st10": {
+      "2022-06": "enclosure",
+      "2022-12": "excavation",
+      "2023-06": "backfill",
+      "2023-12": "capped",
+      "2024-06": "capped",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l19-st11": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l19-st12": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l19-st13": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l19-st14": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l19-st15": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l19-st16": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l19-st17": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l19-st18": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l19-st19": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l19-st20": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "site_prep"
+    },
+    "l19-st21": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l19-st22": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l19-st23": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l19-st24": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l19-st25": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "site_prep"
+    },
+    "l19-st26": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "site_prep",
+      "2025-06": "site_prep"
+    },
+    "l19-st27": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "enclosure"
+    },
+    "l19-st28": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "site_prep"
+    },
+    "l19-st29": {
+      "2022-06": "site_prep",
+      "2022-12": "enclosure",
+      "2023-06": "excavation",
+      "2023-12": "excavation",
+      "2024-06": "backfill",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "l19-st30": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l19-st31": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "site_prep",
+      "2025-06": "enclosure"
+    },
+    "l19-st32": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l19-st33": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "site_prep",
+      "2025-06": "enclosure"
+    },
+    "l19-st34": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "enclosure"
+    },
+    "l20-st1": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "enclosure",
+      "2024-12": "enclosure",
+      "2025-06": "enclosure"
+    },
+    "l20-st2": {
+      "2022-06": "unstarted",
+      "2022-12": "enclosure",
+      "2023-06": "enclosure",
+      "2023-12": "enclosure",
+      "2024-06": "enclosure",
+      "2024-12": "enclosure",
+      "2025-06": "enclosure"
+    },
+    "l20-st3": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "site_prep"
+    },
+    "l20-st4": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "site_prep",
+      "2024-12": "site_prep",
+      "2025-06": "site_prep"
+    },
+    "l20-st5": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "enclosure"
+    },
+    "l20-st6": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "enclosure",
+      "2025-06": "enclosure"
+    },
+    "l20-st7": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "enclosure",
+      "2024-12": "enclosure",
+      "2025-06": "enclosure"
+    },
+    "l20-st8": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l20-st9": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l20-st10": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l20-st11": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l20-st12": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l20-st13": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l20-st14": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l20-st15": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l20-st16": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l20-st17": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l20-st18": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "site_prep"
+    },
+    "l20-st19": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "site_prep"
+    },
+    "l20-st20": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l20-st21": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "nf-st1": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "nf-st2": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "nf-st3": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "nf-st4": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "nf-st5": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "enclosure",
+      "2024-12": "excavation",
+      "2025-06": "excavation"
+    },
+    "nf-st6": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "site_prep"
+    },
+    "nf-st7": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l2s-st1": {
+      "2022-06": "operating",
+      "2022-12": "operating",
+      "2023-06": "operating",
+      "2023-12": "operating",
+      "2024-06": "operating",
+      "2024-12": "operating",
+      "2025-06": "operating"
+    },
+    "l2s-sh1": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "l2s-st2": {
+      "2022-06": "site_prep",
+      "2022-12": "enclosure",
+      "2023-06": "enclosure",
+      "2023-12": "excavation",
+      "2024-06": "backfill",
+      "2024-12": "backfill",
+      "2025-06": "capped"
+    }
+  },
+  "intervals": {
+    "l22-iv1": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "shaft_ready",
+        "down": "shaft_ready"
+      },
+      "2024-12": {
+        "up": "shaft_ready",
+        "down": "boring"
+      },
+      "2025-06": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      }
+    },
+    "l22-iv2": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "shaft_ready",
+        "down": "shaft_ready"
+      },
+      "2024-12": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      },
+      "2025-06": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      }
+    },
+    "l22-iv3": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "shaft_ready",
+        "down": "shaft_ready"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "l22-iv4a": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "shaft_ready",
+        "down": "boring"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "l22-iv4b": {
+      "2022-06": {
+        "up": "shaft_ready",
+        "down": "shaft_ready"
+      },
+      "2022-12": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2023-06": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2023-12": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2024-06": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2024-12": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      },
+      "2025-06": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      }
+    },
+    "l22-iv4c": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2025-06": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      }
+    },
+    "l22-iv5a": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "shaft_ready",
+        "down": "shaft_ready"
+      },
+      "2023-12": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2024-06": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      },
+      "2024-12": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      },
+      "2025-06": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      }
+    },
+    "l22-iv5b": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "shaft_ready",
+        "down": "shaft_ready"
+      },
+      "2023-06": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2023-12": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2024-06": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2024-12": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2025-06": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      }
+    },
+    "l22-iv5c": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "l22-iv6": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "l22-iv7": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "l13w-iv1": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "l13w-iv2": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "l13w-iv3": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "l13w-iv4": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "boring",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "l13w-iv5": {
+      "2022-06": {
+        "up": "shaft_ready",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "boring",
+        "down": "shaft_ready"
+      },
+      "2023-06": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2023-12": {
+        "up": "breakthrough",
+        "down": "boring"
+      },
+      "2024-06": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      },
+      "2024-12": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      },
+      "2025-06": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      }
+    },
+    "l13e-iv1": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "shaft_ready",
+        "down": "shaft_ready"
+      }
+    },
+    "l13e-iv2": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "shaft_ready"
+      }
+    },
+    "l21-iv1": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l21-iv2": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l21-iv3": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "shaft_ready",
+        "down": "shaft_ready"
+      }
+    },
+    "l21-iv4": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l21-iv5": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l21-iv6": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "l21-iv7": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "l21-iv8": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "shaft_ready"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "breakthrough"
+      },
+      "2025-06": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      }
+    },
+    "l21-iv9": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "shaft_ready",
+        "down": "shaft_ready"
+      },
+      "2024-12": {
+        "up": "shaft_ready",
+        "down": "shaft_ready"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "l21-iv10": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2024-12": {
+        "up": "breakthrough",
+        "down": "boring"
+      },
+      "2025-06": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      }
+    },
+    "l21-iv11": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2024-12": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      },
+      "2025-06": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      }
+    },
+    "l21-iv12": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      },
+      "2024-06": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      },
+      "2024-12": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      },
+      "2025-06": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      }
+    },
+    "l21-iv13": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "l21-iv14": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "not_started"
+      }
+    },
+    "l21-iv15": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      }
+    },
+    "l21-iv16": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2025-06": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      }
+    },
+    "l21-iv17": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "l21-iv18": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "shaft_ready",
+        "down": "shaft_ready"
+      },
+      "2024-12": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2025-06": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      }
+    },
+    "l21-iv19": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "l21-iv20": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "l21-iv21": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "boring",
+        "down": "shaft_ready"
+      },
+      "2025-06": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      }
+    },
+    "l21-iv22": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "boring",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "breakthrough",
+        "down": "shaft_ready"
+      },
+      "2025-06": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      }
+    },
+    "l21-iv23": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2024-12": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      },
+      "2025-06": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      }
+    },
+    "jcl-iv1": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "shaft_ready",
+        "down": "shaft_ready"
+      },
+      "2024-12": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2025-06": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      }
+    },
+    "jcl-iv2": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2024-12": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      },
+      "2025-06": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      }
+    },
+    "nh-iv1": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2024-12": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "nh-iv2": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "nh-iv3": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "nh-iv4": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2024-12": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "nh-iv5": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2024-12": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      },
+      "2025-06": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      }
+    },
+    "nh-iv6": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "shaft_ready"
+      },
+      "2024-12": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "l12w-iv1a": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l12w-iv1b": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "shaft_ready",
+        "down": "boring"
+      }
+    },
+    "l12w-iv2": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l12w-iv3": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l12w-iv4a": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l12w-iv4b": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l12w-iv4c": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "l12w-iv5": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "l12w-iv6": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l15s-iv1": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l15s-iv2": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l15s-iv3a": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l15s-iv3b": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l15s-iv4": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l15s-iv5": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l23-iv1": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l23-iv2": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l23-iv3": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l23-iv4": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l23-iv5": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l23-iv6": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l23-iv7": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l23-iv8": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "l23-iv9": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l23-iv10": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "l23-iv11": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "shaft_ready",
+        "down": "boring"
+      }
+    },
+    "l23-iv12": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "shaft_ready",
+        "down": "not_started"
+      }
+    },
+    "l23-iv13": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l23-iv14": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "shaft_ready",
+        "down": "boring"
+      },
+      "2024-06": {
+        "up": "boring",
+        "down": "breakthrough"
+      },
+      "2024-12": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      },
+      "2025-06": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      }
+    },
+    "l23-iv15": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "not_started"
+      }
+    },
+    "l23-iv16": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l23-iv17": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "shaft_ready",
+        "down": "shaft_ready"
+      }
+    },
+    "l23-iv18": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l23-iv19": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l23-iv20": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l23-iv21": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "jm-iv1": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "jm-iv2": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "jm-iv3": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "jm-iv4": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "jm-iv5": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "jm-iv6": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "jm-iv7": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "boring",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "jm-iv8": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "shaft_ready",
+        "down": "shaft_ready"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "jm-iv9": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "shaft_ready",
+        "down": "shaft_ready"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "jm-iv10": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "jm-iv11": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "boring"
+      }
+    },
+    "jm-iv12": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "jm-iv13": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "jm-iv14": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "jm-iv15": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2024-12": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      },
+      "2025-06": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      }
+    },
+    "jm-iv16": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "jm-iv17": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "jm-iv18": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "jm-iv19": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "jm-iv20": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "sfq-iv1a": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "sfq-iv1b": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "shaft_ready",
+        "down": "shaft_ready"
+      }
+    },
+    "sfq-iv2a": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "boring",
+        "down": "boring"
+      }
+    },
+    "sfq-iv2b": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "sfq-iv3": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "sfq-iv4": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "sfq-iv5": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "sfq-iv6": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "sfq-iv7": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "sfq-iv8": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "sfq-iv9": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "boring",
+        "down": "boring"
+      },
+      "2025-06": {
+        "up": "breakthrough",
+        "down": "breakthrough"
+      }
+    },
+    "l19-iv1": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv2": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv3": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv4": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv5": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv6": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv7": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv8": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv9": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv10": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv11": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv12": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv13": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv14": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv15": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv16": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv17": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv18": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv19": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv20": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv21": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv22": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv23": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv24": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv25": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv26": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv27": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv28": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv29": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv30": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv31": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv32": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l19-iv33": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l20-iv1": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l20-iv2": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l20-iv3": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l20-iv4": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l20-iv5": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l20-iv6": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l20-iv7": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l20-iv8": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l20-iv9": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l20-iv10": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l20-iv11": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l20-iv12": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l20-iv13": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l20-iv14": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l20-iv15": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l20-iv16": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l20-iv17": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l20-iv18": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l20-iv19": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l20-iv20": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "nf-iv1": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "nf-iv2": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "nf-iv3": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "nf-iv4": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l2s-iv1a": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    },
+    "l2s-iv1b": {
+      "2022-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2022-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2023-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-06": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2024-12": {
+        "up": "not_started",
+        "down": "not_started"
+      },
+      "2025-06": {
+        "up": "not_started",
+        "down": "not_started"
+      }
+    }
+  },
+  "depots": {
+    "dp-chengjiang": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "site_prep",
+      "2024-06": "enclosure",
+      "2024-12": "excavation",
+      "2025-06": "backfill"
+    },
+    "dp-tieshan": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "dp-zhenru": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "dp-huadong": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "dp-liuchen": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "site_prep",
+      "2024-06": "enclosure",
+      "2024-12": "excavation",
+      "2025-06": "backfill"
+    },
+    "dp-dongjing": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "site_prep",
+      "2024-06": "enclosure",
+      "2024-12": "excavation",
+      "2025-06": "backfill"
+    },
+    "dp-chenjiazhen": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "site_prep",
+      "2024-06": "enclosure",
+      "2024-12": "excavation",
+      "2025-06": "backfill"
+    },
+    "dp-beizhai": {
+      "2022-06": "site_prep",
+      "2022-12": "enclosure",
+      "2023-06": "excavation",
+      "2023-12": "backfill",
+      "2024-06": "backfill",
+      "2024-12": "capped",
+      "2025-06": "capped"
+    },
+    "dp-dongjing12": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "site_prep"
+    },
+    "dp-huanchengbei": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "dp-madong": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "site_prep"
+    },
+    "dp-shenkun": {
+      "2022-06": "excavation",
+      "2022-12": "backfill",
+      "2023-06": "backfill",
+      "2023-12": "capped",
+      "2024-06": "fitout",
+      "2024-12": "operating",
+      "2025-06": "operating"
+    },
+    "dp-xiayan": {
+      "2022-06": "unstarted",
+      "2022-12": "site_prep",
+      "2023-06": "enclosure",
+      "2023-12": "enclosure",
+      "2024-06": "excavation",
+      "2024-12": "excavation",
+      "2025-06": "backfill"
+    },
+    "dp-qingpu": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    },
+    "dp-zhujing": {
+      "2022-06": "unstarted",
+      "2022-12": "unstarted",
+      "2023-06": "unstarted",
+      "2023-12": "unstarted",
+      "2024-06": "unstarted",
+      "2024-12": "unstarted",
+      "2025-06": "unstarted"
+    }
+  },
+  "rollingStock": {
+    "rs-18p2": {
+      "2022-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 6,
+        "label": "规划待招"
+      },
+      "2022-12": {
+        "stage": "bidding",
+        "delivered": 0,
+        "total": 6,
+        "label": "2022.12.14发布车辆采购招标"
+      },
+      "2023-06": {
+        "stage": "awarded",
+        "delivered": 0,
+        "total": 6,
+        "label": "2023.02.13中车株机中标"
+      },
+      "2023-12": {
+        "stage": "manufacturing",
+        "delivered": 0,
+        "total": 6,
+        "label": "中车株机制造中"
+      },
+      "2024-06": {
+        "stage": "manufacturing",
+        "delivered": 0,
+        "total": 6,
+        "label": "制造推进中"
+      },
+      "2024-12": {
+        "stage": "manufacturing",
+        "delivered": 0,
+        "total": 6,
+        "label": "首列外观亮相（2024.12.25），即将交付"
+      },
+      "2025-06": {
+        "stage": "delivering",
+        "delivered": 4,
+        "total": 6,
+        "label": "2025.01.08首列交付，持续批量交付中"
+      }
+    },
+    "rs-13w": {
+      "2022-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 24,
+        "label": "前期筹备"
+      },
+      "2022-12": {
+        "stage": "awarded",
+        "delivered": 0,
+        "total": 24,
+        "label": "2022.09招标，2022.10.25中车浦镇中标"
+      },
+      "2023-06": {
+        "stage": "manufacturing",
+        "delivered": 0,
+        "total": 24,
+        "label": "设计制造中"
+      },
+      "2023-12": {
+        "stage": "manufacturing",
+        "delivered": 0,
+        "total": 24,
+        "label": "制造中（13A03型，试验永磁碳化硅牵引）"
+      },
+      "2024-06": {
+        "stage": "manufacturing",
+        "delivered": 0,
+        "total": 24,
+        "label": "总装推进中"
+      },
+      "2024-12": {
+        "stage": "manufacturing",
+        "delivered": 0,
+        "total": 24,
+        "label": "首列下线待运抵上海"
+      },
+      "2025-06": {
+        "stage": "delivering",
+        "delivered": 6,
+        "total": 24,
+        "label": "2025.01.15首列车交付，已交付 6/24 列"
+      }
+    },
+    "rs-13e": {
+      "2022-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 6,
+        "label": "规划待招"
+      },
+      "2022-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 6,
+        "label": "规划待招"
+      },
+      "2023-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 6,
+        "label": "准备招标"
+      },
+      "2023-12": {
+        "stage": "awarded",
+        "delivered": 0,
+        "total": 6,
+        "label": "2023.09.19招标，2023.11.01中标"
+      },
+      "2024-06": {
+        "stage": "manufacturing",
+        "delivered": 0,
+        "total": 6,
+        "label": "制造中"
+      },
+      "2024-12": {
+        "stage": "manufacturing",
+        "delivered": 0,
+        "total": 6,
+        "label": "制造中"
+      },
+      "2025-06": {
+        "stage": "manufacturing",
+        "delivered": 0,
+        "total": 6,
+        "label": "制造中"
+      }
+    },
+    "rs-22": {
+      "2022-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 40,
+        "label": "规划待招"
+      },
+      "2022-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 40,
+        "label": "规划待招"
+      },
+      "2023-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 40,
+        "label": "前期研究（3A/6A灵活重联）"
+      },
+      "2023-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 40,
+        "label": "招标筹备中"
+      },
+      "2024-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 40,
+        "label": "即将发布车辆及牵引招标"
+      },
+      "2024-12": {
+        "stage": "awarded",
+        "delivered": 0,
+        "total": 40,
+        "label": "2024.07.25招标，2024.09.02中车株机中标"
+      },
+      "2025-06": {
+        "stage": "manufacturing",
+        "delivered": 0,
+        "total": 40,
+        "label": "设计制造中，预计2026上半年首列交付"
+      }
+    },
+    "rs-21": {
+      "2022-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 43,
+        "label": "规划待招"
+      },
+      "2022-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 43,
+        "label": "规划待招"
+      },
+      "2023-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 43,
+        "label": "规划待招"
+      },
+      "2023-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 43,
+        "label": "规划待招"
+      },
+      "2024-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 43,
+        "label": "即将启动43列车辆采购招标"
+      },
+      "2024-12": {
+        "stage": "awarded",
+        "delivered": 0,
+        "total": 43,
+        "label": "2024.08.27招标，2024.10.22中标"
+      },
+      "2025-06": {
+        "stage": "manufacturing",
+        "delivered": 0,
+        "total": 43,
+        "label": "制造中，预计2026.04首列交付"
+      }
+    },
+    "rs-nh": {
+      "2022-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 8,
+        "label": "规划待招"
+      },
+      "2022-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 8,
+        "label": "规划待招"
+      },
+      "2023-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 8,
+        "label": "规划待招"
+      },
+      "2023-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 8,
+        "label": "随市域三线打包筹备"
+      },
+      "2024-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 8,
+        "label": "随嘉闵/示范区线联合招标筹备"
+      },
+      "2024-12": {
+        "stage": "bidding",
+        "delivered": 0,
+        "total": 8,
+        "label": "2024.11.29市域三线48列联合招标"
+      },
+      "2025-06": {
+        "stage": "awarded",
+        "delivered": 0,
+        "total": 8,
+        "label": "2025.01.26中车长客中标，设计制造中"
+      }
+    },
+    "rs-12w": {
+      "2022-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 18,
+        "label": "规划待招"
+      },
+      "2022-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 18,
+        "label": "规划待招"
+      },
+      "2023-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 18,
+        "label": "规划待招"
+      },
+      "2023-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 18,
+        "label": "规划待招"
+      },
+      "2024-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 18,
+        "label": "招标筹备中"
+      },
+      "2024-12": {
+        "stage": "awarded",
+        "delivered": 0,
+        "total": 18,
+        "label": "2024.09.27招标，2024.11.25长客阿尔斯通中标"
+      },
+      "2025-06": {
+        "stage": "manufacturing",
+        "delivered": 0,
+        "total": 18,
+        "label": "制造中，预计2026.08首列交付"
+      }
+    },
+    "rs-23": {
+      "2022-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 42,
+        "label": "规划待招"
+      },
+      "2022-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 42,
+        "label": "规划待招"
+      },
+      "2023-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 42,
+        "label": "规划待招"
+      },
+      "2023-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 42,
+        "label": "规划待招"
+      },
+      "2024-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 42,
+        "label": "前期筹备"
+      },
+      "2024-12": {
+        "stage": "bidding",
+        "delivered": 0,
+        "total": 42,
+        "label": "2024.10.31牵引招标、12.09牵引中标"
+      },
+      "2025-06": {
+        "stage": "awarded",
+        "delivered": 0,
+        "total": 42,
+        "label": "2025.03.10整车招标后由上海长客中标"
+      }
+    },
+    "rs-jm": {
+      "2022-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 26,
+        "label": "规划待招"
+      },
+      "2022-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 26,
+        "label": "规划待招"
+      },
+      "2023-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 26,
+        "label": "规划待招"
+      },
+      "2023-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 26,
+        "label": "规划待招"
+      },
+      "2024-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 26,
+        "label": "市域三线联合招标筹备"
+      },
+      "2024-12": {
+        "stage": "bidding",
+        "delivered": 0,
+        "total": 26,
+        "label": "2024.11.29市域三线联合招标"
+      },
+      "2025-06": {
+        "stage": "awarded",
+        "delivered": 0,
+        "total": 26,
+        "label": "2025.01.26中车长客中标"
+      }
+    },
+    "rs-sfq": {
+      "2022-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 14,
+        "label": "规划待招"
+      },
+      "2022-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 14,
+        "label": "规划待招"
+      },
+      "2023-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 14,
+        "label": "规划待招"
+      },
+      "2023-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 14,
+        "label": "规划待招"
+      },
+      "2024-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 14,
+        "label": "市域三线联合招标筹备"
+      },
+      "2024-12": {
+        "stage": "bidding",
+        "delivered": 0,
+        "total": 14,
+        "label": "2024.11.29市域三线联合招标"
+      },
+      "2025-06": {
+        "stage": "awarded",
+        "delivered": 0,
+        "total": 14,
+        "label": "2025.01.26中车长客中标"
+      }
+    },
+    "rs-19a": {
+      "2022-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 41,
+        "label": "规划待招"
+      },
+      "2022-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 41,
+        "label": "规划待招"
+      },
+      "2023-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 41,
+        "label": "规划待招"
+      },
+      "2023-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 41,
+        "label": "规划待招"
+      },
+      "2024-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 41,
+        "label": "规划待招"
+      },
+      "2024-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 41,
+        "label": "规划待招"
+      },
+      "2025-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 41,
+        "label": "招标筹备中（2025年底中标）"
+      }
+    },
+    "rs-19b": {
+      "2022-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 35,
+        "label": "规划待招"
+      },
+      "2022-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 35,
+        "label": "规划待招"
+      },
+      "2023-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 35,
+        "label": "规划待招"
+      },
+      "2023-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 35,
+        "label": "规划待招"
+      },
+      "2024-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 35,
+        "label": "规划待招"
+      },
+      "2024-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 35,
+        "label": "规划待招"
+      },
+      "2025-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 35,
+        "label": "规划待招"
+      }
+    },
+    "rs-15s": {
+      "2022-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 12,
+        "label": "规划待招"
+      },
+      "2022-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 12,
+        "label": "规划待招"
+      },
+      "2023-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 12,
+        "label": "规划待招"
+      },
+      "2023-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 12,
+        "label": "规划待招"
+      },
+      "2024-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 12,
+        "label": "规划待招"
+      },
+      "2024-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 12,
+        "label": "规划待招"
+      },
+      "2025-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 12,
+        "label": "规划待招"
+      }
+    },
+    "rs-20w": {
+      "2022-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 12,
+        "label": "规划待招"
+      },
+      "2022-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 12,
+        "label": "规划待招"
+      },
+      "2023-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 12,
+        "label": "规划待招"
+      },
+      "2023-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 12,
+        "label": "规划待招"
+      },
+      "2024-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 12,
+        "label": "规划待招"
+      },
+      "2024-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 12,
+        "label": "规划待招"
+      },
+      "2025-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 12,
+        "label": "规划待招"
+      }
+    },
+    "rs-16": {
+      "2022-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 6,
+        "label": "尚未立项"
+      },
+      "2022-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 6,
+        "label": "尚未立项"
+      },
+      "2023-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 6,
+        "label": "尚未立项"
+      },
+      "2023-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 6,
+        "label": "尚未立项"
+      },
+      "2024-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 6,
+        "label": "研究筹备"
+      },
+      "2024-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 6,
+        "label": "2024.11.28提效增能工可招标"
+      },
+      "2025-06": {
+        "stage": "bidding",
+        "delivered": 0,
+        "total": 6,
+        "label": "2025.02招标计划公布，即将整车招标"
+      }
+    },
+    "rs-1": {
+      "2022-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 6,
+        "label": "前期筹备"
+      },
+      "2022-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 6,
+        "label": "前期筹备"
+      },
+      "2023-06": {
+        "stage": "bidding",
+        "delivered": 0,
+        "total": 6,
+        "label": "新车采购及车辆更新招标中"
+      },
+      "2023-12": {
+        "stage": "awarded",
+        "delivered": 0,
+        "total": 6,
+        "label": "2023.07.31中标"
+      },
+      "2024-06": {
+        "stage": "awarded",
+        "delivered": 0,
+        "total": 6,
+        "label": "2024.08车载信号配套招标筹备"
+      },
+      "2024-12": {
+        "stage": "awarded",
+        "delivered": 0,
+        "total": 6,
+        "label": "配合1号线信号改造协同设计"
+      },
+      "2025-06": {
+        "stage": "awarded",
+        "delivered": 0,
+        "total": 6,
+        "label": "设计推进中，预计2027.08首列交付"
+      }
+    },
+    "rs-34": {
+      "2022-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 7,
+        "label": "规划待招"
+      },
+      "2022-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 7,
+        "label": "规划待招"
+      },
+      "2023-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 7,
+        "label": "规划待招"
+      },
+      "2023-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 7,
+        "label": "规划待招"
+      },
+      "2024-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 7,
+        "label": "规划待招"
+      },
+      "2024-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 7,
+        "label": "规划待招"
+      },
+      "2025-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 7,
+        "label": "规划待招"
+      }
+    },
+    "rs-6-9-ext": {
+      "2022-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 16,
+        "label": "尚未启动"
+      },
+      "2022-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 16,
+        "label": "尚未启动"
+      },
+      "2023-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 16,
+        "label": "尚未启动"
+      },
+      "2023-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 16,
+        "label": "尚未启动"
+      },
+      "2024-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 16,
+        "label": "尚未启动"
+      },
+      "2024-12": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 16,
+        "label": "尚未启动"
+      },
+      "2025-06": {
+        "stage": "planned",
+        "delivered": 0,
+        "total": 16,
+        "label": "尚未启动"
+      }
+    }
+  },
+  "renovations": {
+    "reno-1": {
+      "2022-06": {
+        "stage": "planned",
+        "summary": "前期研究阶段"
+      },
+      "2022-12": {
+        "stage": "planned",
+        "summary": "前期研究阶段"
+      },
+      "2023-06": {
+        "stage": "planned",
+        "summary": "车辆更新及延寿筹备"
+      },
+      "2023-12": {
+        "stage": "in_progress",
+        "summary": "2023.07.31 1号线新车采购及车辆更新项目中标"
+      },
+      "2024-06": {
+        "stage": "in_progress",
+        "summary": "车辆更新推进，准备信号系统改造工可"
+      },
+      "2024-12": {
+        "stage": "in_progress",
+        "summary": "2024.10.25信号改造工可招标、11.27隧道院中标"
+      },
+      "2025-06": {
+        "stage": "in_progress",
+        "summary": "2025.02信号改造设计招标；06.13莲花路站南站台基本完成改造；07.01首列01A02延寿车即将交付"
+      }
+    },
+    "reno-34": {
+      "2022-06": {
+        "stage": "planned",
+        "summary": "3/4号线信号更新与宝山路站改造筹备"
+      },
+      "2022-12": {
+        "stage": "in_progress",
+        "summary": "TACS自主信号改造与宝山路站接轨改造立项推进"
+      },
+      "2023-06": {
+        "stage": "in_progress",
+        "summary": "宝山路站改造施工筹备与信号轨旁安装推进"
+      },
+      "2023-12": {
+        "stage": "in_progress",
+        "summary": "宝山路站一阶段施工及TACS信号动车调试推进"
+      },
+      "2024-06": {
+        "stage": "in_progress",
+        "summary": "2024.06.11宝山路站二阶段新3号口正式启用"
+      },
+      "2024-12": {
+        "stage": "in_progress",
+        "summary": "2024.10.29 10列03A01延寿中标；12.30开展30车TACS动车调试"
+      },
+      "2025-06": {
+        "stage": "in_progress",
+        "summary": "2025.03.30宝山路站转入三阶段施工；04.18 03A01延寿首列量产车下线"
+      }
+    },
+    "reno-6": {
+      "2022-06": {
+        "stage": "planned",
+        "summary": "前期研究阶段"
+      },
+      "2022-12": {
+        "stage": "planned",
+        "summary": "前期研究阶段"
+      },
+      "2023-06": {
+        "stage": "planned",
+        "summary": "信号更新前期论证"
+      },
+      "2023-12": {
+        "stage": "planned",
+        "summary": "招标筹备中"
+      },
+      "2024-06": {
+        "stage": "planned",
+        "summary": "信号改造评标推进中"
+      },
+      "2024-12": {
+        "stage": "in_progress",
+        "summary": "2024.07.13泰雷兹TST3.0中标信号改造；12.05中车长客中标车辆改造"
+      },
+      "2025-06": {
+        "stage": "in_progress",
+        "summary": "2025.03 06C01服役寿命评估招标，港城路样板站改造筹备"
+      }
+    },
+    "reno-9": {
+      "2022-06": {
+        "stage": "planned",
+        "summary": "日常维保阶段"
+      },
+      "2022-12": {
+        "stage": "planned",
+        "summary": "日常维保阶段"
+      },
+      "2023-06": {
+        "stage": "planned",
+        "summary": "日常维保阶段"
+      },
+      "2023-12": {
+        "stage": "planned",
+        "summary": "日常维保阶段"
+      },
+      "2024-06": {
+        "stage": "planned",
+        "summary": "2024.06.25中春路站换乘机场联络线改造启动"
+      },
+      "2024-12": {
+        "stage": "planned",
+        "summary": "中春路站完成两网换乘衔接"
+      },
+      "2025-06": {
+        "stage": "planned",
+        "summary": "09A01车队20年延寿前期评估"
+      }
+    },
+    "reno-njxl": {
+      "2022-06": {
+        "stage": "planned",
+        "summary": "结合张园地下空间规划研究"
+      },
+      "2022-12": {
+        "stage": "planned",
+        "summary": "规划研究阶段"
+      },
+      "2023-06": {
+        "stage": "planned",
+        "summary": "方案深化阶段"
+      },
+      "2023-12": {
+        "stage": "planned",
+        "summary": "方案深化阶段"
+      },
+      "2024-06": {
+        "stage": "planned",
+        "summary": "前期立项推进"
+      },
+      "2024-12": {
+        "stage": "planned",
+        "summary": "即将启动勘察设计招标"
+      },
+      "2025-06": {
+        "stage": "in_progress",
+        "summary": "2025.03.21勘察设计招标（工期近4年），即将施工图审查"
+      }
+    },
+    "reno-16": {
+      "2022-06": {
+        "stage": "planned",
+        "summary": "常规运营阶段"
+      },
+      "2022-12": {
+        "stage": "planned",
+        "summary": "常规运营阶段"
+      },
+      "2023-06": {
+        "stage": "planned",
+        "summary": "常规运营阶段"
+      },
+      "2023-12": {
+        "stage": "planned",
+        "summary": "常规运营阶段"
+      },
+      "2024-06": {
+        "stage": "planned",
+        "summary": "增能改造前期研究"
+      },
+      "2024-12": {
+        "stage": "in_progress",
+        "summary": "2024.11.28提效增能工可招标、12.23城建设计总院中标"
+      },
+      "2025-06": {
+        "stage": "in_progress",
+        "summary": "2025.02公布增购6列6A车计划及设计招标，即将整车招标"
+      }
+    },
+    "reno-18": {
+      "2022-06": {
+        "stage": "in_progress",
+        "summary": "18号线二期全面开工推进中"
+      },
+      "2022-12": {
+        "stage": "in_progress",
+        "summary": "新增两座车站实质性开工，车辆招标"
+      },
+      "2023-06": {
+        "stage": "in_progress",
+        "summary": "通南路、呼兰路站完成地下连续墙施工"
+      },
+      "2023-12": {
+        "stage": "in_progress",
+        "summary": "全线进入盾构掘进高峰"
+      },
+      "2024-06": {
+        "stage": "in_progress",
+        "summary": "全部区间盾构进场，车站进入结构回筑"
+      },
+      "2024-12": {
+        "stage": "milestone",
+        "summary": "2024.11 18号线二期主体结构全线贯通并启动铺轨"
+      },
+      "2025-06": {
+        "stage": "in_progress",
+        "summary": "机电装修及呼兰路1号线换乘改造冲刺，首列增购车已交付"
+      }
+    },
+    "reno-2cbtc": {
+      "2022-06": {
+        "stage": "in_progress",
+        "summary": "2号线CBTC信号更新及西延伸同步推进"
+      },
+      "2022-12": {
+        "stage": "in_progress",
+        "summary": "既有段信号升级与车载改造持续实施"
+      },
+      "2023-06": {
+        "stage": "in_progress",
+        "summary": "2号线西延伸全面施工，信号改造夜间调试"
+      },
+      "2023-12": {
+        "stage": "in_progress",
+        "summary": "CBTC信号割接演练推进"
+      },
+      "2024-06": {
+        "stage": "milestone",
+        "summary": "2024.06.29 2号线全自动运行开始试跑；西延伸主体结构贯通"
+      },
+      "2024-12": {
+        "stage": "in_progress",
+        "summary": "全自动运行及双模信号稳定调试"
+      },
+      "2025-06": {
+        "stage": "milestone",
+        "summary": "2025.05.08升级版TBTC搭载双模信号投用；LCD动态地图改造列车上线"
+      }
+    },
+    "reno-5": {
+      "2022-06": {
+        "stage": "planned",
+        "summary": "常态运营维护阶段"
+      },
+      "2022-12": {
+        "stage": "planned",
+        "summary": "常态运营维护阶段"
+      },
+      "2023-06": {
+        "stage": "planned",
+        "summary": "常态运营维护阶段"
+      },
+      "2023-12": {
+        "stage": "planned",
+        "summary": "常态运营维护阶段"
+      },
+      "2024-06": {
+        "stage": "planned",
+        "summary": "常态运营维护阶段"
+      },
+      "2024-12": {
+        "stage": "planned",
+        "summary": "常态运营维护阶段"
+      },
+      "2025-06": {
+        "stage": "planned",
+        "summary": "常态运营维护阶段"
+      }
+    },
+    "reno-10": {
+      "2022-06": {
+        "stage": "planned",
+        "summary": "常态运营维护阶段"
+      },
+      "2022-12": {
+        "stage": "planned",
+        "summary": "常态运营维护阶段"
+      },
+      "2023-06": {
+        "stage": "planned",
+        "summary": "常态运营维护阶段"
+      },
+      "2023-12": {
+        "stage": "planned",
+        "summary": "常态运营维护阶段"
+      },
+      "2024-06": {
+        "stage": "planned",
+        "summary": "常态运营维护阶段"
+      },
+      "2024-12": {
+        "stage": "planned",
+        "summary": "常态运营维护阶段"
+      },
+      "2025-06": {
+        "stage": "planned",
+        "summary": "常态运营维护阶段"
+      }
+    },
+    "reno-jcl44": {
+      "2022-06": {
+        "stage": "in_progress",
+        "summary": "机场联络线首通段盾构与车站主体施工"
+      },
+      "2022-12": {
+        "stage": "in_progress",
+        "summary": "浦东机场站全封顶，「驰越号」大盾构接收"
+      },
+      "2023-06": {
+        "stage": "in_progress",
+        "summary": "首通段建设进入收尾阶段，冲刺年内洞通"
+      },
+      "2023-12": {
+        "stage": "milestone",
+        "summary": "2023.12机场联络线首通段主体结构贯通；首列「沪之梦」下线"
+      },
+      "2024-06": {
+        "stage": "in_progress",
+        "summary": "2024.01首车抵沪，全线联调联试及9号线中春路换乘改造"
+      },
+      "2024-12": {
+        "stage": "milestone",
+        "summary": "2024.12.27机场联络线首通段（虹桥2号航站楼~浦东1号2号航站楼）开通初期运营"
+      },
+      "2025-06": {
+        "stage": "in_progress",
+        "summary": "首通段客流攀升，筹备「4+4」重联增能改造"
+      }
+    }
+  },
+  "expectedOpen": {
+    "line22": {
+      "2022-06": "2026.12",
+      "2022-12": "2026.12",
+      "2023-06": "2026.12",
+      "2023-12": "2026.12",
+      "2024-06": "2026.12",
+      "2024-12": "2026.12",
+      "2025-06": "2026.12"
+    },
+    "line13ext": {
+      "2022-06": "2026.12",
+      "2022-12": "2026.12",
+      "2023-06": "2026.12",
+      "2023-12": "2026.12",
+      "2024-06": "2026.12",
+      "2024-12": "2026.12",
+      "2025-06": "2026.12"
+    },
+    "line21": {
+      "2022-06": "2027.06",
+      "2022-12": "2027.06",
+      "2023-06": "2027.06",
+      "2023-12": "2027.06",
+      "2024-06": "2027.06",
+      "2024-12": "2027.06",
+      "2025-06": "2027.06"
+    },
+    "nanhui_jcl": {
+      "2022-06": "2025.12",
+      "2022-12": "2026.12",
+      "2023-06": "2026.12",
+      "2023-12": "2026.12",
+      "2024-06": "2026.12",
+      "2024-12": "2026.12",
+      "2025-06": "2026.12"
+    },
+    "line12w": {
+      "2022-06": "未开工",
+      "2022-12": "2027.12",
+      "2023-06": "2027.12",
+      "2023-12": "2027.12",
+      "2024-06": "2027.12",
+      "2024-12": "2027.12",
+      "2025-06": "2027.12"
+    },
+    "line15s": {
+      "2022-06": "未开工",
+      "2022-12": "未开工",
+      "2023-06": "未开工",
+      "2023-12": "2028.12",
+      "2024-06": "2028.12",
+      "2024-12": "2028.12",
+      "2025-06": "2027.12"
+    },
+    "line23": {
+      "2022-06": "2027.12",
+      "2022-12": "2027.12",
+      "2023-06": "2027.12",
+      "2023-12": "2027.12",
+      "2024-06": "2027.12",
+      "2024-12": "2027.12",
+      "2025-06": "2027.12"
+    },
+    "jiamin": {
+      "2022-06": "2027.12",
+      "2022-12": "2027.12",
+      "2023-06": "2027.12",
+      "2023-12": "2027.12",
+      "2024-06": "2027.12",
+      "2024-12": "2028.06",
+      "2025-06": "2028.06"
+    },
+    "shifanqu": {
+      "2022-06": "未开工",
+      "2022-12": "2027.12",
+      "2023-06": "2027.12",
+      "2023-12": "2027.12",
+      "2024-06": "2028.12",
+      "2024-12": "2028.12",
+      "2025-06": "2028.12"
+    },
+    "line19": {
+      "2022-06": "未开工",
+      "2022-12": "未开工",
+      "2023-06": "未开工",
+      "2023-12": "2030.12",
+      "2024-06": "北2027.12/全2031",
+      "2024-12": "北2027.12/全2031",
+      "2025-06": "北2027.12/南2028.12/全2031"
+    },
+    "line20": {
+      "2022-06": "未开工",
+      "2022-12": "2030.06",
+      "2023-06": "2030.06",
+      "2023-12": "2030.12",
+      "2024-06": "2030.12",
+      "2024-12": "2030.12",
+      "2025-06": "2030.12"
+    },
+    "nanfeng": {
+      "2022-06": "规划前期",
+      "2022-12": "规划前期",
+      "2023-06": "规划前期",
+      "2023-12": "规划前期",
+      "2024-06": "先行段开工",
+      "2024-12": "先行段推进",
+      "2025-06": "待工可批复"
+    },
+    "line2s": {
+      "2022-06": "规划前期",
+      "2022-12": "规划前期",
+      "2023-06": "T3代建中",
+      "2023-12": "T3代建中",
+      "2024-06": "T3代建中",
+      "2024-12": "T3代建中",
+      "2025-06": "T3预留主体完工"
+    }
+  }
+}

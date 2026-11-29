@@ -1,0 +1,1416 @@
+{
+  "l22-iv1": {
+    "up": {
+      "tbm": "沪越号",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2025.02"
+    },
+    "down": {
+      "tbm": "中铁1434#",
+      "entry": "2024.05",
+      "launch": "2024.07",
+      "breakthrough": "2025.02"
+    }
+  },
+  "l22-iv2": {
+    "up": {
+      "tbm": "宏润42#",
+      "entry": "",
+      "launch": "2024.07",
+      "breakthrough": "2024.12"
+    },
+    "down": {
+      "tbm": "宏润43#",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2024.12"
+    }
+  },
+  "l22-iv3": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2025.08"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2025.08"
+    }
+  },
+  "l22-iv4a": {
+    "up": {
+      "tbm": "八局113#",
+      "entry": "",
+      "launch": "2025.01",
+      "breakthrough": "2025.08"
+    },
+    "down": {
+      "tbm": "八局114#",
+      "entry": "2024.10",
+      "launch": "2024.12",
+      "breakthrough": "2025.08"
+    }
+  },
+  "l22-iv4b": {
+    "up": {
+      "tbm": "申通号(13.5m)",
+      "entry": "2022.07",
+      "launch": "2022.12",
+      "breakthrough": "2024.09.09"
+    },
+    "down": {
+      "tbm": "申通号(13.5m)",
+      "entry": "2022.07",
+      "launch": "2022.12",
+      "breakthrough": "2024.09.09"
+    }
+  },
+  "l22-iv4c": {
+    "up": {
+      "tbm": "SMSC77",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2025.05"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2023.05",
+      "breakthrough": "2025.05"
+    }
+  },
+  "l22-iv5a": {
+    "up": {
+      "tbm": "SMSC77",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2024.01"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2023.05",
+      "breakthrough": "2024.01"
+    }
+  },
+  "l22-iv5b": {
+    "up": {
+      "tbm": "申崇号(13.5m)",
+      "entry": "2022.09",
+      "launch": "2023.04",
+      "breakthrough": "2025.03.13"
+    },
+    "down": {
+      "tbm": "申崇号(13.5m)",
+      "entry": "2022.09",
+      "launch": "2023.04",
+      "breakthrough": "2025.03.13"
+    }
+  },
+  "l22-iv5c": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2025.10"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2025.10"
+    }
+  },
+  "l22-iv6": {
+    "up": {
+      "tbm": "宏润54号",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2025.10"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2025.10"
+    }
+  },
+  "l22-iv7": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2024.11",
+      "breakthrough": "2025.10"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2025.10"
+    }
+  },
+  "l13w-iv1": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2025.12"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2025.12"
+    }
+  },
+  "l13w-iv2": {
+    "up": {
+      "tbm": "",
+      "entry": "2025.04",
+      "launch": "2025.05",
+      "breakthrough": "2025.10"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "2025.04",
+      "launch": "",
+      "breakthrough": "2025.10"
+    }
+  },
+  "l13w-iv3": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2025.03",
+      "breakthrough": "2025.07"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2025.06",
+      "breakthrough": "2025.07"
+    }
+  },
+  "l13w-iv4": {
+    "up": {
+      "tbm": "力行18号",
+      "entry": "",
+      "launch": "2024.10",
+      "breakthrough": "2025.09"
+    },
+    "down": {
+      "tbm": "力行19号",
+      "entry": "",
+      "launch": "2025.04",
+      "breakthrough": "2025.09"
+    }
+  },
+  "l13w-iv5": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2025.12"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2025.12"
+    }
+  },
+  "l13e-iv1": {
+    "up": {
+      "tbm": "",
+      "entry": "2025.05",
+      "launch": "2025.07",
+      "breakthrough": "2025.12"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "2025.05",
+      "launch": "",
+      "breakthrough": "2025.12"
+    }
+  },
+  "l13e-iv2": {
+    "up": {
+      "tbm": "",
+      "entry": "2025.05",
+      "launch": "2025.06",
+      "breakthrough": "2025.12"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "2025.05",
+      "launch": "2025.07",
+      "breakthrough": "2025.12"
+    }
+  },
+  "l21-iv2": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2026.06.24"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2026.06.24"
+    }
+  },
+  "l21-iv3": {
+    "up": {
+      "tbm": "建驰号",
+      "entry": "",
+      "launch": "2025.07",
+      "breakthrough": "2026.06"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2026.06"
+    }
+  },
+  "l21-iv4": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2025.09",
+      "breakthrough": "2026.01"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2025.09",
+      "breakthrough": "2026.01"
+    }
+  },
+  "l21-iv5": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2026.06"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2026.06"
+    }
+  },
+  "l21-iv6": {
+    "up": {
+      "tbm": "",
+      "entry": "2024.11",
+      "launch": "2025.02",
+      "breakthrough": "2025.07"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "2024.12",
+      "launch": "2025.04",
+      "breakthrough": "2025.07"
+    }
+  },
+  "l21-iv7": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "",
+      "entry": "2025.02",
+      "launch": "",
+      "breakthrough": ""
+    }
+  },
+  "l21-iv8": {
+    "up": {
+      "tbm": "基础03号",
+      "entry": "",
+      "launch": "2025.03",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2024.11"
+    }
+  },
+  "l21-iv9": {
+    "up": {
+      "tbm": "",
+      "entry": "2024.04",
+      "launch": "",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "",
+      "entry": "2024.04",
+      "launch": "",
+      "breakthrough": ""
+    }
+  },
+  "l21-iv10": {
+    "up": {
+      "tbm": "基础04号",
+      "entry": "2024.04",
+      "launch": "2024.04",
+      "breakthrough": "2025.01"
+    },
+    "down": {
+      "tbm": "基础05号",
+      "entry": "2024.04",
+      "launch": "",
+      "breakthrough": "2025.02"
+    }
+  },
+  "l21-iv11": {
+    "up": {
+      "tbm": "科创一号",
+      "entry": "2024.02",
+      "launch": "2024.02",
+      "breakthrough": "2024.12"
+    },
+    "down": {
+      "tbm": "科创二号",
+      "entry": "",
+      "launch": "2024.02",
+      "breakthrough": "2024.12"
+    }
+  },
+  "l21-iv12": {
+    "up": {
+      "tbm": "SMCS24号",
+      "entry": "2023.06",
+      "launch": "2023.07",
+      "breakthrough": "2023.11"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "2023.07",
+      "launch": "",
+      "breakthrough": ""
+    }
+  },
+  "l21-iv13": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2025.12"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "2025.03",
+      "launch": "",
+      "breakthrough": "2025.12"
+    }
+  },
+  "l21-iv14": {
+    "up": {
+      "tbm": "",
+      "entry": "2025.07",
+      "launch": "",
+      "breakthrough": "2025.12"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2025.12"
+    }
+  },
+  "l21-iv15": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2025.01"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2025.01"
+    }
+  },
+  "l21-iv16": {
+    "up": {
+      "tbm": "",
+      "entry": "2024.04",
+      "launch": "2024.07",
+      "breakthrough": "2025.01"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "2024.04",
+      "launch": "2024.07",
+      "breakthrough": "2025.01"
+    }
+  },
+  "l21-iv17": {
+    "up": {
+      "tbm": "穿越2号",
+      "entry": "",
+      "launch": "2025.05",
+      "breakthrough": "2025.08"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2025.08",
+      "breakthrough": "2025.11"
+    }
+  },
+  "l21-iv18": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2024.07",
+      "breakthrough": "2025.02"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2025.02"
+    }
+  },
+  "l21-iv19": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2025.07",
+      "breakthrough": "2025.07"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2025.07",
+      "breakthrough": "2025.07"
+    }
+  },
+  "l21-iv20": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2025.11"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2025.08",
+      "breakthrough": "2025.11"
+    }
+  },
+  "l21-iv21": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2024.11",
+      "breakthrough": "2025.04"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2025.01",
+      "breakthrough": "2025.06"
+    }
+  },
+  "l21-iv22": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2024.05",
+      "breakthrough": "2024.10"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2025.01",
+      "breakthrough": "2025.01"
+    }
+  },
+  "l21-iv23": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2024.03",
+      "breakthrough": "2024.12"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2024.03",
+      "breakthrough": "2024.10"
+    }
+  },
+  "jcl-iv1": {
+    "up": {
+      "tbm": "建晟号",
+      "entry": "2023.12",
+      "launch": "2024.02",
+      "breakthrough": "2025.01"
+    },
+    "down": {
+      "tbm": "建顺号",
+      "entry": "",
+      "launch": "2024.03",
+      "breakthrough": "2025.01"
+    }
+  },
+  "jcl-iv2": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2024.11"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2024.11"
+    }
+  },
+  "nh-iv1": {
+    "up": {
+      "tbm": "申阳号(14m)",
+      "entry": "2024.03",
+      "launch": "2024.06",
+      "breakthrough": "2025.10.15"
+    },
+    "down": {
+      "tbm": "申阳号(14m)",
+      "entry": "2024.03",
+      "launch": "2024.06",
+      "breakthrough": "2025.10.15"
+    }
+  },
+  "nh-iv3": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2026.08.26"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2026.08.26"
+    }
+  },
+  "nh-iv5": {
+    "up": {
+      "tbm": "东临1号",
+      "entry": "",
+      "launch": "2024.05",
+      "breakthrough": "2024.09"
+    },
+    "down": {
+      "tbm": "东临2号",
+      "entry": "",
+      "launch": "2024.05",
+      "breakthrough": "2024.09"
+    }
+  },
+  "nh-iv6": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2024.10",
+      "breakthrough": "2025.09"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2024.08",
+      "breakthrough": "2025.09"
+    }
+  },
+  "l12w-iv1a": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2026.07.22",
+      "breakthrough": ""
+    }
+  },
+  "l12w-iv1b": {
+    "up": {
+      "tbm": "泰龙35#",
+      "entry": "2025.07",
+      "launch": "2025.10",
+      "breakthrough": "2026.04"
+    },
+    "down": {
+      "tbm": "泰龙36#",
+      "entry": "2025.08",
+      "launch": "2025.11",
+      "breakthrough": "2026.06"
+    }
+  },
+  "l12w-iv2": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2026.06",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2026.10.22",
+      "breakthrough": ""
+    }
+  },
+  "l12w-iv3": {
+    "up": {
+      "tbm": "",
+      "entry": "2025.08",
+      "launch": "2025.10",
+      "breakthrough": "2026.03.04"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "2025.08",
+      "launch": "2025.09",
+      "breakthrough": "2026.03.04"
+    }
+  },
+  "l12w-iv4a": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2026.08.20"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2026.08.20"
+    }
+  },
+  "l12w-iv4b": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2026.09.09"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2026.09.09"
+    }
+  },
+  "l12w-iv4c": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2025.09.10"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2025.09.10"
+    }
+  },
+  "l12w-iv5": {
+    "up": {
+      "tbm": "洞泾1号",
+      "entry": "2024.11",
+      "launch": "2025.01",
+      "breakthrough": "2025.07"
+    },
+    "down": {
+      "tbm": "洞泾2号",
+      "entry": "2024.12",
+      "launch": "2025.02",
+      "breakthrough": "2025.08"
+    }
+  },
+  "l12w-iv6": {
+    "up": {
+      "tbm": "洞泾1号",
+      "entry": "2026.05",
+      "launch": "2026.05.07",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "洞泾2号",
+      "entry": "",
+      "launch": "2026.05.07",
+      "breakthrough": ""
+    }
+  },
+  "l15s-iv1": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2026.09.29",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2026.11.04",
+      "breakthrough": ""
+    }
+  },
+  "l15s-iv2": {
+    "up": {
+      "tbm": "SMSC68#",
+      "entry": "2025.10",
+      "launch": "2026.01.10",
+      "breakthrough": "2026.06"
+    },
+    "down": {
+      "tbm": "SMSC69#",
+      "entry": "2025.12",
+      "launch": "2026.03",
+      "breakthrough": "2026.07"
+    }
+  },
+  "l15s-iv3a": {
+    "up": {
+      "tbm": "宏润盾构1#",
+      "entry": "2025.11",
+      "launch": "2026.01",
+      "breakthrough": "2026.05"
+    },
+    "down": {
+      "tbm": "宏润盾构2#",
+      "entry": "2025.12",
+      "launch": "2026.02",
+      "breakthrough": "2026.06"
+    }
+  },
+  "l15s-iv3b": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2026.06",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2026.06",
+      "breakthrough": ""
+    }
+  },
+  "l15s-iv4": {
+    "up": {
+      "tbm": "SMSC72#",
+      "entry": "2026.04",
+      "launch": "2026.06",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "SMSC73#",
+      "entry": "2026.06",
+      "launch": "2026.09",
+      "breakthrough": ""
+    }
+  },
+  "l23-iv2": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2026.11.20",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": ""
+    }
+  },
+  "l23-iv3": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2026.04.05",
+      "breakthrough": "2026.11.04"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2026.04.05",
+      "breakthrough": "2026.11.04"
+    }
+  },
+  "l23-iv5": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2026.06",
+      "breakthrough": "2026.11.13"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2026.06",
+      "breakthrough": ""
+    }
+  },
+  "l23-iv7": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2026.03.04",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2026.03.04",
+      "breakthrough": ""
+    }
+  },
+  "l23-iv8": {
+    "up": {
+      "tbm": "",
+      "entry": "2025.01",
+      "launch": "2025.04",
+      "breakthrough": "2025.12.20"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "2025.01",
+      "launch": "2025.08",
+      "breakthrough": "2025.12.20"
+    }
+  },
+  "l23-iv10": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2024.10",
+      "breakthrough": ""
+    }
+  },
+  "l23-iv11": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2025.08",
+      "breakthrough": "2025.11"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2025.05",
+      "breakthrough": "2025.11"
+    }
+  },
+  "l23-iv12": {
+    "up": {
+      "tbm": "力行22号",
+      "entry": "",
+      "launch": "2025.08",
+      "breakthrough": "2026.07.31"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2025.05",
+      "breakthrough": "2026.07.31"
+    }
+  },
+  "l23-iv14": {
+    "up": {
+      "tbm": "沪闵1号",
+      "entry": "",
+      "launch": "2023.11",
+      "breakthrough": "2024.08"
+    },
+    "down": {
+      "tbm": "沪闵2号",
+      "entry": "2023.11",
+      "launch": "2023.11",
+      "breakthrough": "2024.06.24"
+    }
+  },
+  "l23-iv15": {
+    "up": {
+      "tbm": "申盾号",
+      "entry": "2025.05",
+      "launch": "2025.06",
+      "breakthrough": "2026.08.13"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2026.03",
+      "breakthrough": "2026.08.13"
+    }
+  },
+  "l23-iv16": {
+    "up": {
+      "tbm": "",
+      "entry": "2026.03",
+      "launch": "2026.07.26",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "",
+      "entry": "2026.03",
+      "launch": "2026.07.26",
+      "breakthrough": ""
+    }
+  },
+  "l23-iv17": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2025.07",
+      "breakthrough": "2025.12.20"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2025.07",
+      "breakthrough": "2025.12.20"
+    }
+  },
+  "l23-iv18": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2026.10.16",
+      "breakthrough": ""
+    }
+  },
+  "l23-iv19": {
+    "up": {
+      "tbm": "铁建12301#",
+      "entry": "",
+      "launch": "",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": ""
+    }
+  },
+  "l23-iv20": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2026.01",
+      "breakthrough": "2026.04.06"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": "2026.04.06"
+    }
+  },
+  "l23-iv21": {
+    "up": {
+      "tbm": "",
+      "entry": "2026.01",
+      "launch": "2026.07",
+      "breakthrough": "2026.10.12"
+    },
+    "down": {
+      "tbm": "",
+      "entry": "2026.03",
+      "launch": "2026.07",
+      "breakthrough": "2026.10.12"
+    }
+  },
+  "jm-iv7": {
+    "up": {
+      "tbm": "定安一号",
+      "entry": "",
+      "launch": "2024.12",
+      "breakthrough": "2025.10"
+    },
+    "down": {
+      "tbm": "建申号",
+      "entry": "",
+      "launch": "2025.05",
+      "breakthrough": "2026.01"
+    }
+  },
+  "jm-iv8": {
+    "up": {
+      "tbm": "先锋1号",
+      "entry": "",
+      "launch": "2024.07",
+      "breakthrough": "2026.08.03"
+    },
+    "down": {
+      "tbm": "先锋2号",
+      "entry": "",
+      "launch": "2024.07",
+      "breakthrough": "2026.08.03"
+    }
+  },
+  "jm-iv9": {
+    "up": {
+      "tbm": "嘉丰1号",
+      "entry": "2024.11",
+      "launch": "2025.01",
+      "breakthrough": "2026.06"
+    },
+    "down": {
+      "tbm": "嘉丰2号",
+      "entry": "2024.11",
+      "launch": "2025.01",
+      "breakthrough": "2026.06"
+    }
+  },
+  "jm-iv10": {
+    "up": {
+      "tbm": "嘉丰2号",
+      "entry": "",
+      "launch": "2025.06",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "建嘉号",
+      "entry": "",
+      "launch": "",
+      "breakthrough": ""
+    }
+  },
+  "jm-iv11": {
+    "up": {
+      "tbm": "建申号",
+      "entry": "",
+      "launch": "2025.04",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "定安2号",
+      "entry": "",
+      "launch": "",
+      "breakthrough": ""
+    }
+  },
+  "jm-iv12": {
+    "up": {
+      "tbm": "SMSC87#",
+      "entry": "",
+      "launch": "",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": ""
+    }
+  },
+  "jm-iv13": {
+    "up": {
+      "tbm": "开拓者1号",
+      "entry": "2024.11",
+      "launch": "2025.03",
+      "breakthrough": "2026.01"
+    },
+    "down": {
+      "tbm": "开拓者2号",
+      "entry": "2024.11",
+      "launch": "2025.03",
+      "breakthrough": "2026.01"
+    }
+  },
+  "jm-iv15": {
+    "up": {
+      "tbm": "先锋1号",
+      "entry": "",
+      "launch": "2024.07",
+      "breakthrough": "2024.11.20"
+    },
+    "down": {
+      "tbm": "先锋2号",
+      "entry": "",
+      "launch": "2024.07",
+      "breakthrough": "2024.11.20"
+    }
+  },
+  "jm-iv16": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2026.01",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2026.07",
+      "breakthrough": ""
+    }
+  },
+  "jm-iv19": {
+    "up": {
+      "tbm": "申隧1号",
+      "entry": "2024.10",
+      "launch": "2024.10",
+      "breakthrough": "2025.12"
+    },
+    "down": {
+      "tbm": "申隧2号",
+      "entry": "",
+      "launch": "2024.12",
+      "breakthrough": "2025.12"
+    }
+  },
+  "jm-iv20": {
+    "up": {
+      "tbm": "永安号",
+      "entry": "",
+      "launch": "2024.10",
+      "breakthrough": "2025.11"
+    },
+    "down": {
+      "tbm": "铁锋号",
+      "entry": "",
+      "launch": "2024.10",
+      "breakthrough": "2025.11"
+    }
+  },
+  "sfq-iv1a": {
+    "up": {
+      "tbm": "",
+      "entry": "2026.11.26",
+      "launch": "",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "",
+      "entry": "2026.11.26",
+      "launch": "",
+      "breakthrough": ""
+    }
+  },
+  "sfq-iv1b": {
+    "up": {
+      "tbm": "申平号(14m)",
+      "entry": "2025.05",
+      "launch": "2025.08",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "申平号(14m)",
+      "entry": "2025.05",
+      "launch": "2025.08",
+      "breakthrough": ""
+    }
+  },
+  "sfq-iv2a": {
+    "up": {
+      "tbm": "申盾号(14m)",
+      "entry": "2024.04",
+      "launch": "2024.06",
+      "breakthrough": "2025.11.07"
+    },
+    "down": {
+      "tbm": "申盾号(14m)",
+      "entry": "2024.04",
+      "launch": "2024.06",
+      "breakthrough": "2025.11.07"
+    }
+  },
+  "sfq-iv4": {
+    "up": {
+      "tbm": "",
+      "entry": "2026.09.06",
+      "launch": "",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "",
+      "entry": "2026.09.06",
+      "launch": "",
+      "breakthrough": ""
+    }
+  },
+  "sfq-iv6": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "",
+      "entry": "2026.11.13",
+      "launch": "",
+      "breakthrough": ""
+    }
+  },
+  "sfq-iv9": {
+    "up": {
+      "tbm": "建平号",
+      "entry": "",
+      "launch": "2024.08",
+      "breakthrough": "2025.06.07"
+    },
+    "down": {
+      "tbm": "建安号",
+      "entry": "",
+      "launch": "2024.07",
+      "breakthrough": "2025.06.07"
+    }
+  },
+  "l19-iv8": {
+    "up": {
+      "tbm": "",
+      "entry": "2026.08.04",
+      "launch": "",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": ""
+    }
+  },
+  "l19-iv26": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2026.08.24",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2026.07.02",
+      "breakthrough": ""
+    }
+  },
+  "l19-iv27": {
+    "up": {
+      "tbm": "砺行一号",
+      "entry": "",
+      "launch": "2026.10.15",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2026.10.15",
+      "breakthrough": ""
+    }
+  },
+  "l19-iv28": {
+    "up": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2026.10.07",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2026.10.07",
+      "breakthrough": ""
+    }
+  },
+  "l19-iv29": {
+    "up": {
+      "tbm": "宏润盾构1#",
+      "entry": "2026.03",
+      "launch": "2026.05",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "宏润盾构2#",
+      "entry": "2026.03",
+      "launch": "2026.05",
+      "breakthrough": "2026.11.14"
+    }
+  },
+  "l19-iv30": {
+    "up": {
+      "tbm": "通盛号",
+      "entry": "",
+      "launch": "2026.06",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "2026.06",
+      "breakthrough": ""
+    }
+  },
+  "l19-iv33": {
+    "up": {
+      "tbm": "",
+      "entry": "2026.07",
+      "launch": "",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "",
+      "entry": "2026.07",
+      "launch": "2026.08.31",
+      "breakthrough": ""
+    }
+  },
+  "l20-iv6": {
+    "up": {
+      "tbm": "申安一号",
+      "entry": "2026.06",
+      "launch": "2026.08.18",
+      "breakthrough": ""
+    },
+    "down": {
+      "tbm": "",
+      "entry": "",
+      "launch": "",
+      "breakthrough": ""
+    }
+  }
+}

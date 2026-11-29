@@ -12,7 +12,19 @@ DOCS = ROOT / "docs"
 
 def main():
     subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "tools/generate_timeline.py")], check=True)
-    for rel in ("index.html", "src/viewer_core.js", "src/viewer.js"):
+    subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "tools/generate_construction.py")], check=True)
+    for rel in (
+        "index.html",
+        "construction.html",
+        "trackmap.html",
+        "src/viewer_core.js",
+        "src/viewer.js",
+        "src/construction_core.js",
+        "src/jcy_chart.js",
+        "src/construction.js",
+        "src/trackmap.js",
+        "assets/fonts/subset-fzzch.woff2",
+    ):
         src = ROOT / rel
         dst = DOCS / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
@@ -24,8 +36,16 @@ def main():
         "net/stops.geojson",
         "net/index.json",
         "net/timeline.json",
+        "net/construction_progress.json",
+        "net/jcy_weibo_archive.json",
+        "net/existing_lines_light.geojson",
+        "net/real_tracks.geojson",
+        "net/real_platforms.geojson",
+        "net/real_labels.json",
+        "net/real_construction_geom.json",
         "assets/vendor/maplibre-gl.js",
         "basemap/provinces-wgs84.json",
+        "basemap/provinces-light.json",
         "basemap/districts-wgs84.json",
     ):
         p = DOCS / required

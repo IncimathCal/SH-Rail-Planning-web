@@ -257,6 +257,41 @@ let cleanedTl = rawTl;
 for (const nm of allowedDotNames) cleanedTl = cleanedTl.split(nm).join('');
 assert(!cleanedTl.includes('·'), 'timeline.json must not contain any non-station-name middle-dot (·)');
 
+// Basemap menu opacity regression guard (A70) & V1.0b complete real-track / platform / construction alignment contract (A71-A74)
+assert(htmlSrc.includes('background: rgba(255, 255, 255, 0.98);'), 'index.html #basemapMenu must use high-opacity background to prevent underlying line list text bleed');
+const realLabels = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/net/real_labels.json'), 'utf8'));
+assert(realLabels.calibration && realLabels.calibration.medianErrorM < 30, 'V1.0b PDF georeferencing median error must be <30m, got ' + (realLabels.calibration && realLabels.calibration.medianErrorM));
+assert(realLabels.counts && realLabels.counts.pdfTracks > 10000 && realLabels.counts.fallbackExistingGapFills === 0, 'V1.0b PDF must provide complete existing tracks with 0 missing existing gap fills');
+assert(realLabels.counts.platforms > 1000 && realLabels.counts.clippedDualPlatforms >= 40 && realLabels.counts.discardedStripeArtifacts >= 5000, 'Striped pattern artifacts must be replaced by crisp clipped real-scale platforms');
+const realPlats = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/net/real_platforms.geojson'), 'utf8'));
+for (const pf of realPlats.features) {
+  const ring = pf.geometry.coordinates[0];
+  let minLon = Infinity, maxLon = -Infinity, minLat = Infinity, maxLat = -Infinity;
+  for (const c of ring) {
+    if (c[0] < minLon) minLon = c[0]; if (c[0] > maxLon) maxLon = c[0];
+    if (c[1] < minLat) minLat = c[1]; if (c[1] > maxLat) maxLat = c[1];
+  }
+  const spanM = Math.max((maxLon - minLon) * 95100, (maxLat - minLat) * 111320);
+  assert(spanM < 600, `Platform artifact oversized (${spanM.toFixed(1)}m) on ${pf.properties.lid}`);
+}
+const realConGeom = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/net/real_construction_geom.json'), 'utf8'));
+const conData = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/net/construction_progress.json'), 'utf8'));
+for (const ln of conData.lines) {
+  for (const st of ln.stations) {
+    const g = realConGeom.stations[st.id];
+    assert(g && Array.isArray(g.polygons) && g.polygons.length >= 1 && g.polygons[0].length >= 4, `Construction station ${st.id} must carry real-scale polygon(s)`);
+  }
+  for (const iv of ln.intervals) {
+    const g = realConGeom.intervals[iv.id];
+    assert(g && Array.isArray(g.up) && g.up.length >= 2 && Array.isArray(g.down) && g.down.length >= 2, `Construction interval ${iv.id} must carry aligned separated track geometry`);
+  }
+}
+assert(realLabels.counts.constructionStationsPdf >= 150 && realLabels.counts.constructionIntervalsPdfTwin >= 90, 'Majority of Shanghai construction stations & twin intervals must align directly to V1.0b PDF');
+assert(Array.isArray(realLabels.timelineBatches) && realLabels.timelineBatches.length >= 80, 'real_labels.json must include exact index.html timelineBatches opening order');
+// Verify exact opening order matches index.html (Line 1 south 1993.41 -> Line 1 north 1995.28 -> Line 2 phase 1 1999.72)
+assert(realLabels.timelineBatches[0].lineName === '1号线' && realLabels.timelineBatches[0].openTime < 1994, 'First opening batch must be 1993 Line 1 South matching index.html');
+assert(fs.existsSync(path.join(ROOT, 'docs/trackmap.html')) && fs.existsSync(path.join(ROOT, 'docs/src/trackmap.js')), 'Parallel trackmap.html and src/trackmap.js must exist in docs/');
+
 console.log('ALL ENHANCEMENT TESTS PASSED!');
 console.log(JSON.stringify({
   physicalStations: netAll.total.stations,
