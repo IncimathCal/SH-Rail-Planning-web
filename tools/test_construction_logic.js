@@ -338,4 +338,27 @@ test('A80 & A81: Top HUD exposes active boring shield count and exact in-Shangha
   assert.ok(hudMix.shieldBoring > 0);
 });
 
+test('A83 & A84: Dongjinglu depot connects only to 凌空北路 (not 高宝路), and station orange/yellow follow monotonic Red->Orange->Yellow->Lime progression', () => {
+  // A83: 22号线东靖路车辆段不连接高宝路，仅接轨凌空北路
+  const dp = data.depots.find(d => d.id === 'dp-dongjing');
+  assert.ok(dp, 'dp-dongjing must exist');
+  assert.strictEqual(dp.connectStation.includes('高宝路'), false, `dp-dongjing connectStation must not include 高宝路, got ${dp.connectStation}`);
+  assert.strictEqual(dp.connectStation, '凌空北路');
+  const l22 = data.lines.find(l => l.id === 'line22');
+  const stGaobao = l22.stations.find(s => s.name === '高宝路');
+  const stLingkong = l22.stations.find(s => s.name === '凌空北路');
+  assert.ok(Array.isArray(dp.leadTrack) && dp.leadTrack.length >= 2);
+  const distTo = (pt, target) => Math.hypot(pt[0] - target[0], pt[1] - target[1]);
+  const minDistGaobao = Math.min(...dp.leadTrack.map(pt => distTo(pt, stGaobao.coord)));
+  const minDistLingkong = Math.min(...dp.leadTrack.map(pt => distTo(pt, stLingkong.coord)));
+  assert.ok(minDistGaobao > 0.015, `dp-dongjing leadTrack must not approach 高宝路, minDist=${minDistGaobao}`);
+  assert.ok(minDistLingkong < 0.002, `dp-dongjing leadTrack must connect to 凌空北路, minDist=${minDistLingkong}`);
+
+  // A84: 车站阶段色阶单调递增：围护(#EF4444 红) -> 开挖/结构(#F97316 橙) -> 回筑(#FACC15 黄) -> 主体封顶(#84CC16 黄绿)
+  assert.strictEqual(C.STATION_STAGES.enclosure.color, '#EF4444');
+  assert.strictEqual(C.STATION_STAGES.excavation.color, '#F97316');
+  assert.strictEqual(C.STATION_STAGES.backfill.color, '#FACC15');
+  assert.strictEqual(C.STATION_STAGES.capped.color, '#84CC16');
+});
+
 console.log(`All ${passed} construction_core & JCYChart tests PASSED.`);
