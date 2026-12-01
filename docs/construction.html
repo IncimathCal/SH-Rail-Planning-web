@@ -510,7 +510,12 @@
       font-size: 10px; font-weight: 600; padding: 0 4px; border-radius: 3px;
       background: rgba(15,23,42,0.08); color: #0f172a;
     }
-    .sd-note { margin-top: 4px; font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+    .sd-note { margin-top: 4px; font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    #diffSummaryText.is-diff-on {
+      color: #be123c; font-weight: 700;
+      background: #fff1f2; border: 1px solid #fda4af;
+      padding: 1px 8px; border-radius: 999px;
+    }
     .str-gap {
       width: 44px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center;
       font-size: 9.5px; color: #64748b; gap: 2px;
@@ -777,13 +782,39 @@
     }
 
     @media (max-width: 900px) {
-      #panel { width: calc(100% - 24px); bottom: auto; height: 46vh; }
-      #panelToggleBtn { left: 12px; top: calc(46vh + 16px); border-radius: 8px; width: 32px; height: 26px; }
-      #panelToggleBtn.stowed { left: 12px; top: 12px; }
-      #snapDock, #snapDock.panel-stowed { left: 10px; right: 10px; bottom: 10px; }
-      #stripDrawer, #stripDrawer.panel-stowed { left: 10px; right: 10px; bottom: 112px; max-height: 220px; }
+      #panel {
+        width: min(350px, calc(100vw - 24px));
+        top: calc(10px + env(safe-area-inset-top, 0px));
+        bottom: auto; max-height: 54vh;
+        z-index: 20;
+      }
+      #panelToggleBtn {
+        left: 10px; top: calc(10px + env(safe-area-inset-top, 0px));
+        border-radius: 8px; width: 32px; height: 32px; z-index: 21;
+      }
+      #panelToggleBtn.stowed { left: 10px; top: calc(10px + env(safe-area-inset-top, 0px)); }
+      #topHud, #topHud.panel-stowed {
+        left: 48px; right: 10px;
+        top: calc(10px + env(safe-area-inset-top, 0px));
+        padding: 6px 8px;
+      }
+      .hud-top { gap: 5px; }
+      .hud-km-val { font-size: 15px; }
+      .hud-cat-pill, .hud-tbm-pill { font-size: 10px; padding: 1.5px 6px; }
+      #snapDock, #snapDock.panel-stowed {
+        left: 8px; right: 8px;
+        bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+        padding: 7px 9px;
+      }
+      .sd-actions { flex-wrap: wrap; gap: 4px; }
+      .sd-act-btn { font-size: 10.5px; padding: 2px 6px; }
+      .sd-kpis { font-size: 10.5px; gap: 6px; width: 100%; margin-left: 0; }
+      .sd-note { font-size: 10px; }
+      #stripDrawer, #stripDrawer.panel-stowed {
+        left: 8px; right: 8px; bottom: 154px; max-height: 210px; padding: 8px 10px;
+      }
       #legendCard { display: none; }
-      #detailCard { left: 10px; right: 10px; width: auto; top: auto; bottom: 112px; }
+      #detailCard { left: 8px; right: 8px; width: auto; top: auto; bottom: 154px; max-height: 44vh; }
     }
   </style>
 </head>
@@ -839,7 +870,7 @@
         <button type="button" class="foot-btn" id="btnBasemap">底图：白板</button>
         <button type="button" class="foot-btn" id="btnResetView">全网视野</button>
         <button type="button" class="foot-btn" id="btnWeiboArchive">微博归档</button>
-        <button type="button" class="foot-btn" id="btnSources">来源冲突</button>
+        <button type="button" class="foot-btn" id="btnSources" title="查看数据来源与口径说明">数据口径</button>
       </div>
     </div>
   </aside>
@@ -882,8 +913,8 @@
           <div class="leg-item"><i class="leg-box" style="background:#FFFFFF"></i>未进场</div>
           <div class="leg-item"><i class="leg-box" style="background:#93C5FD"></i>进场</div>
           <div class="leg-item"><i class="leg-box" style="background:#EF4444"></i>围护/桩基</div>
-          <div class="leg-item"><i class="leg-box" style="background:#F97316"></i>开挖/结构</div>
-          <div class="leg-item"><i class="leg-box" style="background:#FACC15"></i>回筑</div>
+          <div class="leg-item"><i class="leg-box" style="background:#F97316"></i>开挖/主体</div>
+          <div class="leg-item"><i class="leg-box" style="background:#FACC15"></i>回筑/上部</div>
           <div class="leg-item"><i class="leg-box" style="background:#84CC16"></i>主体封顶</div>
           <div class="leg-item"><i class="leg-box" style="background:#22C55E"></i>机电装修</div>
           <div class="leg-item"><i class="leg-box" style="background:#0D9488"></i>联调筹备</div>
@@ -957,7 +988,7 @@
         <button type="button" class="sd-act-btn" id="btnPrevDay" title="回退1天（亦可用键盘 ← 键）">-1天</button>
         <span class="sd-date-badge" id="curDateBadge">2026.11.28</span>
         <button type="button" class="sd-act-btn" id="btnNextDay" title="前进1天（亦可用键盘 → 键）">+1天</button>
-        <button type="button" class="sd-act-btn" id="btnDiffToggle">高亮变化</button>
+        <button type="button" class="sd-act-btn" id="btnDiffToggle" title="高亮显示较上一期快照有进展的车站与区间，其余工点自动淡化">高亮变化</button>
       </div>
       <div class="sd-kpis" id="kpiBar"></div>
     </div>
@@ -991,7 +1022,7 @@
   <div id="sourceModal" hidden>
     <div class="modal-box">
       <div class="modal-head">
-        <h2>数据来源说明与冲突裁决记录</h2>
+        <h2>数据来源与口径说明</h2>
         <button type="button" class="str-close" id="btnCloseSources">关闭 ✕</button>
       </div>
       <div id="sourceModalBody"></div>
@@ -1019,8 +1050,8 @@
   </div>
 
   <script src="assets/vendor/maplibre-gl.js"></script>
-  <script src="src/construction_core.js?v=20261130a"></script>
-  <script src="src/jcy_chart.js?v=20261130a"></script>
-  <script src="src/construction.js?v=20261130a"></script>
+  <script src="src/construction_core.js?v=20261201b"></script>
+  <script src="src/jcy_chart.js?v=20261201b"></script>
+  <script src="src/construction.js?v=20261201b"></script>
 </body>
 </html>

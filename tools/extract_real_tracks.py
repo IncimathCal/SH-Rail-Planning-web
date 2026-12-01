@@ -1163,6 +1163,16 @@ def main():
         res = dict(best["meta"])
         res["seqTime"] = seq_t
         res["batchKey"] = best.get("batchKey", "")
+        # 5号线平庄公路预留站及平庄公路停车场（奉贤新城以南至30.865°N）随5号线南延伸同期建成，
+        # 归入已开通（2018-12-30）而非远期南延伸，确保在演化图及现状视图中完整显示。
+        if lid == "l0019" and 30.865 <= mid_pt[1] <= 30.916 and res.get("stage") in ("future", "corridor"):
+            res["stage"] = "opened"
+            res["openTime"] = 2018.99
+            res["seqTime"] = 2019.275
+            res["open"] = "2018-12-30"
+            res["buildTime"] = 2014.48
+            res["approveTime"] = 2011.99
+            res["label"] = "5号线南延伸（平庄公路预留站与停车场）"
         if check_deferred:
             for mlid in GROUP_MEMBERS.get(lid, [lid]):
                 for dd in deferred_by_line.get(mlid, []):
@@ -1176,7 +1186,18 @@ def main():
     clipped_plat_count = 0
     discarded_stripe_count = len(discard_fill_indices)
 
+    def polygon_area_m2(ring_wgs):
+        if len(ring_wgs) < 4:
+            return 0.0
+        acc = 0.0
+        for i in range(len(ring_wgs) - 1):
+            acc += ring_wgs[i][0] * ring_wgs[i + 1][1] - ring_wgs[i + 1][0] * ring_wgs[i][1]
+        return abs(acc) * 0.5 * M_PER_DEG_LON * M_PER_DEG_LAT
+
+    depot_shed_count = 0
+
     def emit_platform_ring(ring_pdf, lid, lname, lcolor, ug, extra_color=None):
+        nonlocal depot_shed_count
         if len(ring_pdf) < 4:
             return
         ring_wgs = [pdf_to_wgs(px, py) for px, py in ring_pdf]
@@ -1184,15 +1205,23 @@ def main():
             ring_wgs.append(ring_wgs[0])
         mid_pt = ring_wgs[len(ring_wgs) // 2]
         meta = match_meta(lid, mid_pt, check_deferred=True)
+        area_m2 = polygon_area_m2(ring_wgs)
+        # 旋转无关面积判定：>= 7500 m² 为车辆段/停车场检修库大屋顶，与普通车站站台（~1000-5000 m²）彻底分离，
+        # 避免不透明大色块糊盖梅陇基地等车辆段内部股道与道岔。
+        is_shed = area_m2 >= 7500.0
+        if is_shed:
+            depot_shed_count += 1
         pprops = {
             "lid": lid,
             "name": lname,
             "color": extra_color or lcolor,
             "ug": ug,
+            "kind": "depot_shed" if is_shed else "platform",
+            "src": "pdf",
             "ot": round(meta["seqTime"], 5),
             "st": meta["stage"],
         }
-        if meta.get("deferred"):
+        if meta.get("deferred") and not is_shed:
             pprops["def"] = 1
             pprops["bt"] = round(float(meta["deferredBuilt"]), 4)
         platform_features.append({
@@ -1200,7 +1229,8 @@ def main():
             "geometry": {"type": "Polygon", "coordinates": [ring_wgs]},
             "properties": pprops,
         })
-        raw_pdf_plats_by_lid[lid].append(ring_wgs)
+        if not is_shed:
+            raw_pdf_plats_by_lid[lid].append(ring_wgs)
 
     for idx, d in enumerate(raw_ext):
         lay = d.get("layer")
@@ -1406,6 +1436,113 @@ def main():
         })
         fallback_future_count += 1
 
+    # 2b. 为所有非远期补全线路/延伸段车站合成沿轨道切线方向的真实尺寸站台与站名标注（PDF 已绘站台处不重复生成）
+    existing_plat_centers = []
+    for pf in platform_features:
+        if pf["properties"].get("kind") == "depot_shed":
+            continue
+        ring = pf["geometry"]["coordinates"][0]
+        cx = sum(c[0] for c in ring) / len(ring)
+        cy = sum(c[1] for c in ring) / len(ring)
+        existing_plat_centers.append((pf["properties"]["lid"], cx, cy))
+
+    stops_by_lid = defaultdict(list)
+    for sf in stops_fc.get("features", []):
+        sp = sf.get("properties") or {}
+        if sp.get("kind") == "arrow":
+            continue
+        lid = sp.get("lineId")
+        coords = sf.get("geometry", {}).get("coordinates")
+        if not lid or not coords or len(coords) < 2:
+            continue
+        stops_by_lid[lid].append((sp.get("stopIndex", 0), sp.get("name", ""), [round(coords[0], 5), round(coords[1], 5)]))
+
+    fallback_plat_count = 0
+    synth_fallback_labels = []
+    for lid, st_list in stops_by_lid.items():
+        segs_for_line = [s for s in all_timeline_segs_by_line.get(lid, []) if s["meta"]["stage"] in ("opened", "approved", "near_term")]
+        if not segs_for_line:
+            continue
+        st_list.sort(key=lambda x: x[0])
+        is_sub = segs_for_line[0]["layer"] == "市域线"
+        lcolor = segs_for_line[0]["color"]
+        lname = segs_for_line[0]["name"]
+        for idx_s, (_, st_name, pt) in enumerate(st_list):
+            # 确认该站点确实落在非远期区段上（距最近的非远期区段 <= 350m）
+            best_seg = min(segs_for_line, key=lambda r: pt_to_polyline_dist_m(pt, r["coords"]))
+            if pt_to_polyline_dist_m(pt, best_seg["coords"]) > 350.0:
+                continue
+            # 若 PDF 已有 260m 内的站台，跳过不重复生成
+            has_pdf_plat = False
+            for plid, px, py in existing_plat_centers:
+                if dist_m(pt, [px, py]) < 260.0 and (plid == lid or lid in GROUP_MEMBERS.get(plid, ()) or plid in GROUP_MEMBERS.get(lid, ())):
+                    has_pdf_plat = True
+                    break
+            if has_pdf_plat:
+                continue
+            # 沿局部线路切线方向构造真实尺寸站台矩形（避免站距过大时弦线方向偏离实际股道）
+            tx_acc, ty_acc = 0.0, 0.0
+            for seg_item in segs_for_line:
+                c_pts = seg_item["coords"]
+                if len(c_pts) < 2:
+                    continue
+                for k in range(len(c_pts) - 1):
+                    a_p, b_p = c_pts[k], c_pts[k + 1]
+                    mid_p = [(a_p[0] + b_p[0]) * 0.5, (a_p[1] + b_p[1]) * 0.5]
+                    if dist_m(pt, mid_p) <= 350.0 or dist_m(pt, a_p) <= 220.0 or dist_m(pt, b_p) <= 220.0:
+                        sdx = (b_p[0] - a_p[0]) * M_PER_DEG_LON
+                        sdy = (b_p[1] - a_p[1]) * M_PER_DEG_LAT
+                        slen = math.hypot(sdx, sdy)
+                        if slen > 1.0:
+                            # Align direction consistently when summing adjacent segments
+                            if (tx_acc * sdx + ty_acc * sdy) < 0.0:
+                                sdx, sdy = -sdx, -sdy
+                            tx_acc += sdx
+                            ty_acc += sdy
+            if math.hypot(tx_acc, ty_acc) > 1.0:
+                dx, dy = tx_acc, ty_acc
+            else:
+                p_prev = st_list[idx_s - 1][2] if idx_s > 0 else None
+                p_next = st_list[idx_s + 1][2] if idx_s + 1 < len(st_list) else None
+                if p_prev and p_next:
+                    dx = (p_next[0] - p_prev[0]) * M_PER_DEG_LON
+                    dy = (p_next[1] - p_prev[1]) * M_PER_DEG_LAT
+                elif p_next:
+                    dx = (p_next[0] - pt[0]) * M_PER_DEG_LON
+                    dy = (p_next[1] - pt[1]) * M_PER_DEG_LAT
+                elif p_prev:
+                    dx = (pt[0] - p_prev[0]) * M_PER_DEG_LON
+                    dy = (pt[1] - p_prev[1]) * M_PER_DEG_LAT
+                else:
+                    dx, dy = 1.0, 0.0
+            nrm = math.hypot(dx, dy) or 1.0
+            ux, uy = dx / nrm, dy / nrm
+            length_m = 220.0 if is_sub else 180.0
+            width_m = 24.0 if is_sub else 20.0
+            ring = make_oriented_box_ring(pt, ux, uy, length_m, width_m)
+            _, arc_s, _, tot_m = project_pt_on_polyline(pt, best_seg["coordsDir"])
+            u = max(0.0, min(1.0, arc_s / tot_m)) if tot_m > 1e-3 else 0.5
+            seq_t = float(best_seg["startTime"]) + u * (float(best_seg["endTime"]) - float(best_seg["startTime"]))
+            platform_features.append({
+                "type": "Feature",
+                "geometry": {"type": "Polygon", "coordinates": [ring]},
+                "properties": {
+                    "lid": lid,
+                    "name": lname,
+                    "stName": st_name,
+                    "color": lcolor,
+                    "ug": 0,
+                    "kind": "platform",
+                    "src": "fallback",
+                    "ot": round(seq_t, 5),
+                    "st": best_seg["meta"]["stage"],
+                },
+            })
+            existing_plat_centers.append((lid, pt[0], pt[1]))
+            fallback_plat_count += 1
+            if st_name:
+                synth_fallback_labels.append({"name": st_name, "lon": pt[0], "lat": pt[1], "kind": "metro", "ot": round(seq_t, 5)})
+
     # 3. 提取对齐后的站名与国铁标注（过滤纯数字股道编号与说明性长句）
     def is_station_label(text, size):
         if not text or len(text) > 14:
@@ -1459,6 +1596,18 @@ def main():
                 if rn and isinstance(rn, list) and len(rn) >= 2:
                     lb["renames"] = [{"t": r["time"], "n": r["name"]} for r in rn]
             merged_labels.append(lb)
+    # 补充规划/在建补全线路的车站站名标注（若 PDF 未含同名近距标注）
+    for slb in synth_fallback_labels:
+        dup = False
+        for ex in merged_labels:
+            if ex["name"] == slb["name"] and dist_m([ex["lon"], ex["lat"]], [slb["lon"], slb["lat"]]) < 600.0:
+                dup = True
+                break
+        if not dup:
+            rn = renames_map.get(slb["name"])
+            if rn and isinstance(rn, list) and len(rn) >= 2:
+                slb["renames"] = [{"t": r["time"], "n": r["name"]} for r in rn]
+            merged_labels.append(slb)
 
     # 4. 为施工进度图构建 1:1 真实尺寸车站多边形 + 对齐且站点/区间分离的真实双轨几何
     con_geom = {
@@ -1649,6 +1798,8 @@ def main():
             "fallbackExistingGapFills": fallback_gap_count,
             "fallbackConfirmedFuture": fallback_future_count,
             "platforms": len(platform_features),
+            "depotSheds": depot_shed_count,
+            "fallbackPlatforms": fallback_plat_count,
             "clippedDualPlatforms": clipped_plat_count,
             "discardedStripeArtifacts": discarded_stripe_count,
             "labels": len(merged_labels),

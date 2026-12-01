@@ -68,6 +68,17 @@
       text-shadow: none;
     }
     .tm-label.is-changed { border-color: #e11d48; color: #be123c; background: #fff1f2; }
+    /* 卫星底图高对比站名标签（白字＋深色描边阴影，确保航拍图上清晰可读） */
+    #labelLayer.is-sat .tm-label:not(.is-con) {
+      color: #ffffff; font-weight: 600;
+      text-shadow:
+        -1.5px -1.5px 0 #0f172a, 1.5px -1.5px 0 #0f172a,
+        -1.5px  1.5px 0 #0f172a, 1.5px  1.5px 0 #0f172a,
+         0px   -1.5px 0 #0f172a, 0px    1.5px 0 #0f172a,
+        -1.5px  0px   0 #0f172a, 1.5px  0px   0 #0f172a,
+         0px    1px   4px rgba(0, 0, 0, 0.85);
+    }
+    #labelLayer.is-sat .tm-label.is-rail { color: #e2e8f0; }
 
     /* 左侧主面板 */
     #panel {
@@ -369,19 +380,41 @@
     #loadingBanner[hidden] { display: none; }
 
     @media (max-width: 900px) {
-      #panel { width: calc(100% - 20px); left: 10px; top: 10px; bottom: auto; height: 42vh; }
-      #panelToggle { left: 10px; top: calc(42vh + 14px); border-radius: 8px; width: 32px; height: 26px; }
-      #panelToggle.stowed { left: 10px; top: 10px; }
+      #panel {
+        width: min(336px, calc(100vw - 24px));
+        left: 10px; top: calc(10px + env(safe-area-inset-top, 0px));
+        bottom: auto; max-height: 54vh; z-index: 20;
+      }
+      #panelToggle {
+        left: 10px; top: calc(10px + env(safe-area-inset-top, 0px));
+        border-radius: 8px; width: 32px; height: 32px; z-index: 21;
+      }
+      #panelToggle.stowed { left: 10px; top: calc(10px + env(safe-area-inset-top, 0px)); }
+      #conTopHud, #conTopHud.panel-stowed {
+        left: 48px; right: 10px;
+        top: calc(10px + env(safe-area-inset-top, 0px));
+        padding: 5px 8px; gap: 5px;
+      }
+      .cth-val { font-size: 14.5px; }
+      .cth-pill { font-size: 10px; padding: 1.5px 5px; }
       #legendCard { display: none; }
-      #detailCard { left: 10px; right: 10px; width: auto; top: auto; bottom: 138px; }
-      .bottom-dock, .bottom-dock.panel-stowed { left: 10px; right: 10px; bottom: 10px; }
+      #detailCard { left: 8px; right: 8px; width: auto; top: auto; bottom: 148px; max-height: 40vh; }
+      .bottom-dock, .bottom-dock.panel-stowed {
+        left: 8px; right: 8px;
+        bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+        padding: 8px 10px 7px;
+      }
+      .dk-date { font-size: 15px; min-width: 82px; }
+      .dk-kpis { gap: 8px; font-size: 10.5px; width: 100%; margin-left: 0; }
+      .dk-ctrl { gap: 4px; }
+      .dk-btn { height: 26px; padding: 0 7px; font-size: 11px; }
     }
   </style>
 </head>
 <body>
   <div id="map"></div>
   <div id="labelLayer"></div>
-  <div id="loadingBanner" class="surface">正在加载 1:1 真实路轨矢量与地理对齐数据…</div>
+  <div id="loadingBanner" class="surface">正在加载真实轨道与站台地图数据…</div>
 
   <aside id="panel" class="surface">
     <nav class="page-nav" aria-label="视图切换">
@@ -390,18 +423,18 @@
       <a href="trackmap.html" class="active">真实路轨图</a>
     </nav>
     <div class="p-head">
-      <div class="p-title">上海真实路轨配置与演化图</div>
-      <div class="p-sub" id="calibSubtitle">V1.0b 完整版 1:1 真实轨线 / WGS84 对齐 / 在建车站真尺寸</div>
+      <div class="p-title">上海轨道交通真实路轨图</div>
+      <div class="p-sub" id="calibSubtitle">真实轨道配线、车辆段股道与真实尺寸站台</div>
     </div>
     <div class="mode-switch" role="tablist">
-      <button type="button" class="mode-btn active" id="btnModeEvo" data-mode="evolution">线路演化 (1990–2033)</button>
-      <button type="button" class="mode-btn" id="btnModeCon" data-mode="construction">施工进度演进 (2021–2026)</button>
+      <button type="button" class="mode-btn active" id="btnModeEvo" data-mode="evolution">开通演进 (1990–2033)</button>
+      <button type="button" class="mode-btn" id="btnModeCon" data-mode="construction">在建进度 (2021–2026)</button>
     </div>
     <div class="p-search">
       <input id="searchInput" type="text" placeholder="搜索线路 / 车站 / 车辆段…" autocomplete="off">
     </div>
     <div class="hub-bar">
-      <span class="hub-cap">配线特写:</span>
+      <span class="hub-cap">热门枢纽:</span>
       <button type="button" class="hub-chip" data-hub="121.5578,31.2030,14.8">龙阳路</button>
       <button type="button" class="hub-chip" data-hub="121.4124,31.2209,15.0">中山公园</button>
       <button type="button" class="hub-chip" data-hub="121.4775,31.1830,15.4">世博大道</button>
@@ -413,14 +446,14 @@
     <div id="sideList"></div>
     <div class="p-foot">
       <div class="layer-pills">
-        <button type="button" class="lp-btn on" id="togPdf">真实路轨</button>
-        <button type="button" class="lp-btn on" id="togPlat">真实站台</button>
-        <button type="button" class="lp-btn on" id="togFallback">现有配置补全</button>
-        <button type="button" class="lp-btn on" id="togRail">国铁干线</button>
-        <button type="button" class="lp-btn on" id="togUgDash">地下虚线</button>
-        <button type="button" class="lp-btn on" id="togConStations" hidden>在建车站(真尺寸)</button>
-        <button type="button" class="lp-btn on" id="togConIntervals" hidden>在建区间双轨</button>
-        <button type="button" class="lp-btn on" id="togLabels">站名</button>
+        <button type="button" class="lp-btn on" id="togPdf">真实轨道</button>
+        <button type="button" class="lp-btn on" id="togPlat">站台/库房</button>
+        <button type="button" class="lp-btn on" id="togFallback">规划/新线</button>
+        <button type="button" class="lp-btn on" id="togRail">国铁线路</button>
+        <button type="button" class="lp-btn on" id="togUgDash">地下段虚线</button>
+        <button type="button" class="lp-btn on" id="togConStations" hidden>在建车站</button>
+        <button type="button" class="lp-btn on" id="togConIntervals" hidden>在建区间</button>
+        <button type="button" class="lp-btn on" id="togLabels">站名标签</button>
       </div>
       <div class="foot-actions">
         <div class="bm-wrap">
@@ -444,31 +477,31 @@
 
   <section id="legendCard" class="surface">
     <div class="leg-head" id="legendToggle">
-      <span>真实路轨与施工图例</span>
+      <span>图例说明</span>
       <span id="legendArrow">▾</span>
     </div>
     <div class="leg-body">
       <div class="leg-row">
         <span class="leg-sample"><i class="leg-rail"></i><i class="leg-rail"></i></span>
-        <span>PDF 1:1 地面/高架真实双轨与道岔</span>
+        <span>地面/高架双轨与道岔</span>
       </div>
       <div class="leg-row">
         <span class="leg-sample"><i class="leg-ug"></i><i class="leg-ug"></i></span>
-        <span>PDF 1:1 地下隧道双轨（虚线区分）</span>
+        <span>地下隧道双轨（虚线表示）</span>
       </div>
       <div class="leg-row">
         <span class="leg-plat"></span>
-        <span>PDF 真实尺寸岛式/侧式站台</span>
+        <span>真实尺寸站台与车辆段库房</span>
       </div>
       <div class="leg-row">
         <span class="leg-sample" style="justify-content:center"><i class="leg-fb"></i></span>
-        <span>未绘新线/延伸段（沿用现有配置）</span>
+        <span>规划及近期新线（示意走向）</span>
       </div>
       <div class="leg-grid" id="conLegendGrid" hidden>
         <div class="leg-dot-item"><i class="leg-box" style="background:#FFFFFF"></i>未进场</div>
         <div class="leg-dot-item"><i class="leg-box" style="background:#93C5FD"></i>进场/下井</div>
-        <div class="leg-dot-item"><i class="leg-box" style="background:#EF4444"></i>围护</div>
-        <div class="leg-dot-item"><i class="leg-box" style="background:#F97316"></i>开挖</div>
+        <div class="leg-dot-item"><i class="leg-box" style="background:#EF4444"></i>围护/桩基</div>
+        <div class="leg-dot-item"><i class="leg-box" style="background:#F97316"></i>开挖/主体</div>
         <div class="leg-dot-item"><i class="leg-box" style="background:#FACC15"></i>回筑/掘进</div>
         <div class="leg-dot-item"><i class="leg-box" style="background:#84CC16"></i>封顶/贯通</div>
         <div class="leg-dot-item"><i class="leg-box" style="background:#22C55E"></i>装修/轨通</div>
@@ -499,7 +532,7 @@
       <div class="dk-kpis">
         <span><b id="evoKm">961.6</b>km</span>
         <span><b id="evoLines">22</b>线</span>
-        <span><b id="evoTracks">0</b>股真实轨</span>
+        <span><b id="evoTracks">0</b>段轨道</span>
       </div>
     </div>
     <div class="dk-msg" id="evoMilestone"><b>2025年12月</b>2号线西延蟠祥路与18号线二期开通</div>
@@ -536,20 +569,20 @@
         <span>掘进 <b id="conBoring">0</b>单线</span>
       </div>
     </div>
-    <div class="dk-msg" id="conTicker"><b>2026.11.28</b>叠加 @J_C_Y114 施工进度至 1:1 真实路轨底网</div>
+    <div class="dk-msg" id="conTicker"><b>2026.11.28</b>叠加在建施工进度至真实轨道地图</div>
     <div class="dk-ctrl">
       <button type="button" class="dk-btn primary" id="conPlay">▶ 播放演进</button>
       <button type="button" class="dk-btn" id="conPrev">◀ 上一事件</button>
       <button type="button" class="dk-btn" id="conNext">下一事件 ▶</button>
       <input type="range" id="conSlider" class="dk-slider" min="730" max="2523" step="1" value="2523" aria-label="施工进度时间">
       <button type="button" class="dk-btn" id="conSpeed">1×</button>
-      <button type="button" class="dk-btn" id="conDiff">高亮变化</button>
+      <button type="button" class="dk-btn" id="conDiff" title="高亮较上一期快照有进展的车站与区间，其余工点自动淡化">高亮变化</button>
     </div>
   </section>
 
   <script src="assets/vendor/maplibre-gl.js"></script>
-  <script src="src/viewer_core.js?v=20261130a"></script>
-  <script src="src/construction_core.js?v=20261130a"></script>
-  <script src="src/trackmap.js?v=20261130a"></script>
+  <script src="src/viewer_core.js?v=20261201b"></script>
+  <script src="src/construction_core.js?v=20261201b"></script>
+  <script src="src/trackmap.js?v=20261201b"></script>
 </body>
 </html>

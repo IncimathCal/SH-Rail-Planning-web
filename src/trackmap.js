@@ -252,13 +252,29 @@
     for (const id of S.ofm.baseIds) vis(id, ofmBase);
     for (const id of S.ofm.labelIds) vis(id, ofmLbl);
     const isWhite = S.basemap === 'white';
+    const isSat = S.basemap === 'gaode-sat';
     vis('bg-provinces', isWhite);
     vis('bg-districts', isWhite);
     vis('bm-veil', !isWhite);
-    if (map.getLayer('bm-veil')) {
-      const op = S.basemap === 'gaode-sat' ? 0.24 : 0.48;
-      map.setPaintProperty('bm-veil', 'background-opacity', op);
+    if (map.getLayer('bm-gaode-sat')) {
+      map.setPaintProperty('bm-gaode-sat', 'raster-brightness-max', isSat ? 0.68 : 1.0);
+      map.setPaintProperty('bm-gaode-sat', 'raster-saturation', isSat ? -0.22 : 0);
+      map.setPaintProperty('bm-gaode-sat', 'raster-contrast', isSat ? 0.08 : 0);
     }
+    if (map.getLayer('bm-veil')) {
+      map.setPaintProperty('bm-veil', 'background-color', isSat ? '#0b1220' : '#ffffff');
+      map.setPaintProperty('bm-veil', 'background-opacity', isSat ? 0.26 : 0.48);
+    }
+    if (map.getLayer('rt-platforms-outline')) {
+      map.setPaintProperty('rt-platforms-outline', 'line-color', isSat ? '#ffffff' : 'rgba(15,23,42,0.28)');
+      map.setPaintProperty('rt-platforms-outline', 'line-width', isSat ? 1.4 : 0.8);
+    }
+    if (map.getLayer('rt-rail')) {
+      map.setPaintProperty('rt-rail', 'line-color', isSat ? '#cbd5e1' : '#475569');
+    }
+    const lblHost = $('labelLayer');
+    if (lblHost) lblHost.classList.toggle('is-sat', isSat);
+    if (S.mode === 'evolution') applyEvolutionFilters();
   }
 
   function setBasemap(bm) {
@@ -369,7 +385,35 @@
               'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.4, 13, 2.2, 16, 2.8],
             },
           },
-          // 3. 现有配置补全段（2023后开通/中心区缺口/在建及近期明确线路）
+          // 2b. 车辆段/停车场检修库轮廓（置于股道之下、半透明浅色，彻底避免实心色块糊盖梅陇等基地内部股道）
+          {
+            id: 'rt-depot-sheds', type: 'fill', source: 'real-platforms',
+            filter: ['==', ['get', 'kind'], 'depot_shed'],
+            paint: {
+              'fill-color': ['get', 'color'],
+              'fill-opacity': 0.14,
+            },
+          },
+          {
+            id: 'rt-depot-sheds-outline', type: 'line', source: 'real-platforms',
+            filter: ['==', ['get', 'kind'], 'depot_shed'],
+            paint: {
+              'line-color': ['get', 'color'],
+              'line-opacity': 0.48,
+              'line-width': ['interpolate', ['linear'], ['zoom'], 11, 0.7, 15, 1.2],
+            },
+          },
+          // 3. 规划/近期新线示意段（卫星底图态自动开启白色外描边以增强辨识度）
+          {
+            id: 'rt-fb-casing', type: 'line', source: 'real-tracks',
+            filter: ['all', ['==', ['get', 'src'], 'fallback']],
+            layout: { 'line-cap': 'round', 'line-join': 'round', visibility: 'none' },
+            paint: {
+              'line-color': '#ffffff',
+              'line-opacity': 0.85,
+              'line-width': ['interpolate', ['linear'], ['zoom'], 9, 3.6, 13, 4.8, 16, 5.4],
+            },
+          },
           {
             id: 'rt-fb', type: 'line', source: 'real-tracks',
             filter: ['all', ['==', ['get', 'src'], 'fallback']],
@@ -377,10 +421,20 @@
             paint: {
               'line-color': ['get', 'color'],
               'line-opacity': 0.88,
-              'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2.0, 13, 3.0, 16, 3.6],
+              'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2.0, 13, 3.0, 16, 3.4],
             },
           },
-          // 4. PDF 1:1 真实地下路轨（默认虚线区分地下隧道，放大可见双轨/渡线）
+          // 4. 真实地下轨道（默认虚线区分地下隧道；卫星模式启用白色外描边）
+          {
+            id: 'rt-pdf-ug-casing', type: 'line', source: 'real-tracks',
+            filter: ['all', ['==', ['get', 'src'], 'pdf'], ['!=', ['get', 'lid'], 'national_rail'], ['==', ['get', 'ug'], 1]],
+            layout: { 'line-cap': 'round', 'line-join': 'round', visibility: 'none' },
+            paint: {
+              'line-color': '#ffffff',
+              'line-opacity': 0.86,
+              'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2.5, 12, 3.1, 15, 3.4, 17, 3.8],
+            },
+          },
           {
             id: 'rt-pdf-ug', type: 'line', source: 'real-tracks',
             filter: ['all', ['==', ['get', 'src'], 'pdf'], ['!=', ['get', 'lid'], 'national_rail'], ['==', ['get', 'ug'], 1]],
@@ -388,11 +442,21 @@
             paint: {
               'line-color': ['get', 'color'],
               'line-dasharray': [3.0, 1.6],
-              'line-opacity': 0.92,
-              'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.1, 12, 1.5, 15, 1.85, 17, 2.5],
+              'line-opacity': 0.94,
+              'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.1, 12, 1.4, 15, 1.55, 17, 1.95, 18, 2.15],
             },
           },
-          // 5. PDF 1:1 真实地面/高架双轨、道岔与车辆段股道
+          // 5. 真实地面/高架双轨、道岔与车辆段股道（高倍率收细线宽，确保基地密排股道根根分明）
+          {
+            id: 'rt-pdf-surf-casing', type: 'line', source: 'real-tracks',
+            filter: ['all', ['==', ['get', 'src'], 'pdf'], ['!=', ['get', 'lid'], 'national_rail'], ['==', ['get', 'ug'], 0]],
+            layout: { 'line-cap': 'round', 'line-join': 'round', visibility: 'none' },
+            paint: {
+              'line-color': '#ffffff',
+              'line-opacity': 0.88,
+              'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2.6, 12, 3.2, 15, 3.5, 17, 3.9],
+            },
+          },
           {
             id: 'rt-pdf-surf', type: 'line', source: 'real-tracks',
             filter: ['all', ['==', ['get', 'src'], 'pdf'], ['!=', ['get', 'lid'], 'national_rail'], ['==', ['get', 'ug'], 0]],
@@ -400,10 +464,10 @@
             paint: {
               'line-color': ['get', 'color'],
               'line-opacity': 0.98,
-              'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.15, 12, 1.55, 15, 1.95, 17, 2.6],
+              'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.15, 12, 1.45, 15, 1.6, 17, 2.0, 18, 2.2],
             },
           },
-          // 6a. PDF 暂缓开通站台（已建成但尚未开通，与规划开通图一致以灰色标识）
+          // 6a. 暂缓开通站台（已建成但尚未开通，以灰色标识）
           {
             id: 'rt-platforms-def', type: 'fill', source: 'real-platforms',
             filter: ['==', ['get', 'lid'], '__none__'],
@@ -412,12 +476,22 @@
               'fill-opacity': 0.72,
             },
           },
-          // 6b. PDF 真实尺寸站台多边形
+          // 6b. 真实尺寸车站站台多边形（含补全规划站台，排除大面积车辆段库房）
           {
             id: 'rt-platforms', type: 'fill', source: 'real-platforms',
+            filter: ['!=', ['get', 'kind'], 'depot_shed'],
             paint: {
               'fill-color': ['get', 'color'],
               'fill-opacity': 0.88,
+            },
+          },
+          {
+            id: 'rt-platforms-outline', type: 'line', source: 'real-platforms',
+            filter: ['!=', ['get', 'kind'], 'depot_shed'],
+            paint: {
+              'line-color': 'rgba(15,23,42,0.28)',
+              'line-opacity': 0.88,
+              'line-width': 0.8,
             },
           },
           // 7. 施工进度演进叠加层（仅 construction 模式可见，线路/区间/真尺寸车站完全分离）
@@ -439,6 +513,22 @@
               'line-color': ['coalesce', ['get', 'lineColor'], '#475569'],
               'line-opacity': ['case', ['==', ['get', 'dimmed'], 1], 0.06, 0.24],
               'line-width': ['interpolate', ['linear'], ['zoom'], 9, 5.8, 13, 8.2, 16, 10.5],
+              'line-offset': ['interpolate', ['linear'], ['zoom'],
+                9.5, ['*', ['get', 'offSign'], 1.8],
+                12.5, ['*', ['get', 'offSign'], 1.3],
+                14.5, 0,
+              ],
+            },
+          },
+          // 7a2. 本期变化高亮玫红外光（仅高亮变化开启且该区间较上期推进时点亮）
+          {
+            id: 'con-iv-diff', type: 'line', source: 'con-intervals',
+            filter: ['all', ['==', ['get', 'changed'], 1], ['==', ['get', 'isGuide'], 0]],
+            layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' },
+            paint: {
+              'line-color': '#e11d48',
+              'line-opacity': 0.68,
+              'line-width': ['interpolate', ['linear'], ['zoom'], 9, 8.6, 13, 12.5, 16, 15.5],
               'line-offset': ['interpolate', ['linear'], ['zoom'],
                 9.5, ['*', ['get', 'offSign'], 1.8],
                 12.5, ['*', ['get', 'offSign'], 1.3],
@@ -548,15 +638,22 @@
     const focus = S.focusLineId;
     const vis = (id, on) => { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'); };
 
+    const isSat = S.basemap === 'gaode-sat';
     vis('rt-rail', S.toggles.rail);
     vis('rt-pdf-surf', S.toggles.pdf);
     vis('rt-pdf-ug', S.toggles.pdf);
+    vis('rt-pdf-surf-casing', S.toggles.pdf && isSat);
+    vis('rt-pdf-ug-casing', S.toggles.pdf && isSat);
+    vis('rt-depot-sheds', S.toggles.plat);
+    vis('rt-depot-sheds-outline', S.toggles.plat);
     vis('rt-platforms', S.toggles.plat);
+    vis('rt-platforms-outline', S.toggles.plat);
     vis('rt-platforms-def', S.toggles.plat && isEvo);
     vis('rt-fb', S.toggles.fallback && isEvo);
+    vis('rt-fb-casing', S.toggles.fallback && isEvo && isSat);
     vis('rt-build', isEvo && S.evo.showBuild);
     vis('con-depots', !isEvo);
-    for (const cid of ['con-iv-halo', 'con-iv-casing', 'con-iv-main', 'con-tbm']) {
+    for (const cid of ['con-iv-halo', 'con-iv-diff', 'con-iv-casing', 'con-iv-main', 'con-tbm']) {
       vis(cid, !isEvo && S.toggles.conIntervals);
     }
     for (const cid of ['con-stations-poly', 'con-stations-border', 'con-stations']) {
@@ -576,11 +673,22 @@
     if (isEvo) {
       // 严格按 index.html 的精确逐站/逐段时刻 ot <= y 点亮，确保线路/车站/区间出现顺序完全一致
       const eps = 0.0005;
-      map.setFilter('rt-pdf-surf', ['all', ['==', ['get', 'src'], 'pdf'], ['!=', ['get', 'lid'], 'national_rail'], ['==', ['get', 'ug'], 0], ['<=', ['get', 'ot'], y + eps]]);
-      map.setFilter('rt-pdf-ug', ['all', ['==', ['get', 'src'], 'pdf'], ['!=', ['get', 'lid'], 'national_rail'], ['==', ['get', 'ug'], 1], ['<=', ['get', 'ot'], y + eps]]);
-      map.setFilter('rt-fb', ['all', ['==', ['get', 'src'], 'fallback'], ['<=', ['get', 'ot'], y + eps]]);
-      map.setFilter('rt-platforms', ['<=', ['get', 'ot'], y + eps]);
-      map.setFilter('rt-platforms-def', ['all', ['==', ['get', 'def'], 1], ['<=', ['get', 'bt'], y + eps], ['>', ['get', 'ot'], y + eps]]);
+      const surfF = ['all', ['==', ['get', 'src'], 'pdf'], ['!=', ['get', 'lid'], 'national_rail'], ['==', ['get', 'ug'], 0], ['<=', ['get', 'ot'], y + eps]];
+      const ugF = ['all', ['==', ['get', 'src'], 'pdf'], ['!=', ['get', 'lid'], 'national_rail'], ['==', ['get', 'ug'], 1], ['<=', ['get', 'ot'], y + eps]];
+      const fbF = ['all', ['==', ['get', 'src'], 'fallback'], ['<=', ['get', 'ot'], y + eps]];
+      const platF = ['all', ['!=', ['get', 'kind'], 'depot_shed'], ['<=', ['get', 'ot'], y + eps]];
+      const shedF = ['all', ['==', ['get', 'kind'], 'depot_shed'], ['<=', ['get', 'ot'], y + eps]];
+      map.setFilter('rt-pdf-surf', surfF);
+      map.setFilter('rt-pdf-surf-casing', surfF);
+      map.setFilter('rt-pdf-ug', ugF);
+      map.setFilter('rt-pdf-ug-casing', ugF);
+      map.setFilter('rt-fb', fbF);
+      map.setFilter('rt-fb-casing', fbF);
+      map.setFilter('rt-platforms', platF);
+      map.setFilter('rt-platforms-outline', platF);
+      map.setFilter('rt-depot-sheds', shedF);
+      map.setFilter('rt-depot-sheds-outline', shedF);
+      map.setFilter('rt-platforms-def', ['all', ['!=', ['get', 'kind'], 'depot_shed'], ['==', ['get', 'def'], 1], ['<=', ['get', 'bt'], y + eps], ['>', ['get', 'ot'], y + eps]]);
       map.setFilter('rt-build', ['all',
         ['!=', ['get', 'lid'], 'national_rail'],
         ['>', ['get', 'ot'], y + eps],
@@ -590,22 +698,33 @@
         ],
       ]);
       map.setPaintProperty('rt-pdf-surf', 'line-opacity', focusOp(0.98));
-      map.setPaintProperty('rt-pdf-ug', 'line-opacity', focusOp(0.92));
+      map.setPaintProperty('rt-pdf-ug', 'line-opacity', focusOp(0.94));
       map.setPaintProperty('rt-fb', 'line-opacity', focusOp(0.88));
       map.setPaintProperty('rt-platforms', 'fill-opacity', focus ? ['case', ['==', ['get', 'lid'], focus], 0.95, 0.15] : 0.88);
-      map.setPaintProperty('rt-rail', 'line-opacity', focus ? 0.22 : 0.55);
+      map.setPaintProperty('rt-depot-sheds', 'fill-opacity', focus ? ['case', ['==', ['get', 'lid'], focus], 0.22, 0.04] : 0.14);
+      map.setPaintProperty('rt-rail', 'line-opacity', focus ? 0.22 : (isSat ? 0.65 : 0.55));
       updateEvolutionHud();
     } else {
       // 施工进度模式：底网按当前演进日期仅展示已投运真实路轨（排除尚未开通的在建线路，彻底避免与施工层叠画）
       const ymd = C ? C.daysToYmd(S.con.days) : '2026-11-28';
       const yp = ymd.split('-').map(Number);
       const conYear = Math.min(2026.5, (yp[0] || 2026) + ((yp[1] || 11) - 1) / 12 + ((yp[2] || 15) / 365.25));
-      map.setFilter('rt-pdf-surf', ['all', ['==', ['get', 'src'], 'pdf'], ['!=', ['get', 'lid'], 'national_rail'], ['==', ['get', 'ug'], 0], ['<=', ['get', 'ot'], conYear]]);
-      map.setFilter('rt-pdf-ug', ['all', ['==', ['get', 'src'], 'pdf'], ['!=', ['get', 'lid'], 'national_rail'], ['==', ['get', 'ug'], 1], ['<=', ['get', 'ot'], conYear]]);
-      map.setFilter('rt-platforms', ['<=', ['get', 'ot'], conYear]);
+      const surfF = ['all', ['==', ['get', 'src'], 'pdf'], ['!=', ['get', 'lid'], 'national_rail'], ['==', ['get', 'ug'], 0], ['<=', ['get', 'ot'], conYear]];
+      const ugF = ['all', ['==', ['get', 'src'], 'pdf'], ['!=', ['get', 'lid'], 'national_rail'], ['==', ['get', 'ug'], 1], ['<=', ['get', 'ot'], conYear]];
+      const platF = ['all', ['!=', ['get', 'kind'], 'depot_shed'], ['<=', ['get', 'ot'], conYear]];
+      const shedF = ['all', ['==', ['get', 'kind'], 'depot_shed'], ['<=', ['get', 'ot'], conYear]];
+      map.setFilter('rt-pdf-surf', surfF);
+      map.setFilter('rt-pdf-surf-casing', surfF);
+      map.setFilter('rt-pdf-ug', ugF);
+      map.setFilter('rt-pdf-ug-casing', ugF);
+      map.setFilter('rt-platforms', platF);
+      map.setFilter('rt-platforms-outline', platF);
+      map.setFilter('rt-depot-sheds', shedF);
+      map.setFilter('rt-depot-sheds-outline', shedF);
       map.setPaintProperty('rt-pdf-surf', 'line-opacity', 0.42);
       map.setPaintProperty('rt-pdf-ug', 'line-opacity', 0.36);
       map.setPaintProperty('rt-platforms', 'fill-opacity', 0.42);
+      map.setPaintProperty('rt-depot-sheds', 'fill-opacity', 0.08);
       map.setPaintProperty('rt-rail', 'line-opacity', 0.26);
     }
   }
@@ -689,9 +808,10 @@
       if (!C.isLineStartedAtDays(ln, S.conData, days)) continue;
       visibleLineIds.add(ln.id);
       const isOpened = C.isLineOpenedAtDays(ln, S.conData, days);
-      const dimmed = focus && focus !== ln.id ? 1 : 0;
+      const baseDimmed = focus && focus !== ln.id ? 1 : 0;
+      const diffActive = !!(S.con.showDiff && diff && diff.prevSnapId);
 
-      // 1. 区间双轨/单洞（优先采用 V1.0b 真实对齐双轨，端墙裁切与车站严格分离）
+      // 1. 区间双轨/单洞（采用真实对齐双轨，与车站严格分离）
       for (const iv of ln.intervals || []) {
         const ivDiff = diff && diff.intervalTracks ? diff.intervalTracks.get(iv.id) : null;
         const gIv = cgIv[iv.id] || null;
@@ -702,6 +822,7 @@
         const pushTrack = (trackSide, rawCoords, trState, reverseDir, changedFlag, offSign) => {
           if (!rawCoords || rawCoords.length < 2) return;
           const trMeta = C.getIntervalStage(trState.status);
+          const effDim = baseDimmed || (diffActive && !changedFlag ? 1 : 0);
           const casingColor = changedFlag
             ? '#e11d48'
             : (iv.boreType === 'elevated' ? '#1d4ed8' : (iv.boreType === 'open_cut' ? '#92400e' : '#0f172a'));
@@ -721,7 +842,7 @@
             stageColor: trMeta.color,
             casingColor,
             offSign,
-            dimmed,
+            dimmed: effDim,
             changed: changedFlag,
             progressPct: Math.round((trState.progress || 0) * 100),
             tbmName: trState.tbmName || '',
@@ -754,7 +875,7 @@
                   tbmName: trState.tbmName || '',
                   progressPct: Math.round(trState.progress * 100),
                   color: '#F59E0B',
-                  dimmed,
+                  dimmed: effDim,
                 },
                 geometry: { type: 'Point', coordinates: dc(sliced.headCoord[0], sliced.headCoord[1]) },
               });
@@ -793,10 +914,10 @@
         }
       }
 
-      // 2. 在建车站真尺寸多边形（1:1 PDF 站台或真实物理尺寸 180m/220m 站体）+ 远景锚点
+      // 2. 在建车站真尺寸多边形 + 远景锚点
       for (const st of ln.stations || []) {
         const code = C.evaluateStationAtDays(st, S.conData, days);
-        const meta = C.getStationStage(code);
+        const meta = C.getStationStageForType ? C.getStationStageForType(code, st.stationType) : C.getStationStage(code);
         if (!isOpened && code !== 'operating') {
           stTotal++;
           if (meta.rank >= C.STATION_STAGES.capped.rank) stCapped++;
@@ -806,6 +927,7 @@
         const isElevated = st.stationType === 'elevated';
         const strokeColor = isElevated ? '#1D4ED8' : (st.stationType === 'reserved' ? '#9333EA' : (meta.stroke || '#0f172a'));
         const changed = S.con.showDiff && diff && diff.stations.has(st.id) ? 1 : 0;
+        const stDim = baseDimmed || (diffActive && !changed ? 1 : 0);
         const stProps = {
           id: st.id,
           lineId: ln.id,
@@ -818,7 +940,7 @@
           stageColor: meta.color,
           strokeColor,
           changed,
-          dimmed,
+          dimmed: stDim,
           geomSrc: (gSt && gSt.src) || 'synth',
           halfLenM: (gSt && gSt.halfLenM) || 90,
         };
@@ -918,12 +1040,17 @@
     const tk = $('conTicker');
     if (tk) {
       tk.textContent = '';
-      if (latest) {
+      if (S.con.showDiff && diff && diff.prevSnapId) {
+        const b = document.createElement('b');
+        b.style.color = '#be123c';
+        b.textContent = `本期变化高亮（${diff.prevSnapId} → ${snapId}）：`;
+        tk.append(b, document.createTextNode(`已突出 ${diff.stations.size} 座车站、${diff.intervals.size} 处区间，其余工点已淡化`));
+      } else if (latest) {
         const b = document.createElement('b');
         b.textContent = latest.date + ' [' + latest.lineName + ' / ' + latest.badge + '] ';
         tk.append(b, document.createTextNode(latest.title));
       } else {
-        tk.textContent = '叠加 @J_C_Y114 2021–2026 施工进度至 1:1 真实路轨底网';
+        tk.textContent = '叠加 2021–2026 在建施工进度至真实轨道地图';
       }
     }
     renderLabels();
@@ -958,6 +1085,7 @@
     if (z < 11.4) return;
     const w = map.getContainer().clientWidth;
     const h = map.getContainer().clientHeight;
+    const isMob = w <= 768;
     const dc = S.dispCoord;
     const activeY = currentActiveYear();
     const placed = [];
@@ -965,11 +1093,11 @@
     const tryPlace = (name, lon, lat, cls) => {
       const pt = map.project(dc(lon, lat));
       if (pt.x < 10 || pt.x > w - 10 || pt.y < 10 || pt.y > h - 10) return;
-      const bw = Math.max(36, name.length * 11 + 8);
-      const bh = 16;
+      const bw = Math.max(38, name.length * (isMob ? 13 : 11) + (isMob ? 12 : 8));
+      const bh = isMob ? 21 : 17;
       for (let i = 0; i < placed.length; i++) {
         const o = placed[i];
-        if (Math.abs(pt.x - o[0]) < (bw + o[2]) * 0.52 && Math.abs(pt.y - o[1]) < bh) return;
+        if (Math.abs(pt.x - o[0]) < (bw + o[2]) * (isMob ? 0.56 : 0.52) && Math.abs(pt.y - o[1]) < bh) return;
       }
       placed.push([pt.x, pt.y, bw]);
       const el = document.createElement('div');
@@ -1055,7 +1183,7 @@
           nm.textContent = r.name;
           const bg = document.createElement('span');
           bg.className = 'lr-badge ' + (r.hasPdf ? 'is-pdf' : 'is-fb');
-          bg.textContent = r.hasPdf ? '真实路轨' : '现有配置';
+          bg.textContent = r.hasPdf ? '真实配线' : '规划示意';
           const meta = document.createElement('span');
           meta.className = 'lr-meta';
           meta.textContent = Number.isFinite(r.officialKm) ? (V.formatKm(r.officialKm) + 'km') : (r.firstOpen || '');
@@ -1064,8 +1192,8 @@
           host.appendChild(el);
         }
       };
-      renderGroup('既有运营线路（V1.0b 1:1 真实配线）', opened);
-      renderGroup('在建与近期明确线路（V1.0b 真实路轨 + 现有配置）', planned);
+      renderGroup('已开通运营线路', opened);
+      renderGroup('在建与近期规划线路', planned);
 
       // 站名搜索快捷定位
       if (q && S.labelsRaw && Array.isArray(S.labelsRaw.labels)) {
@@ -1073,7 +1201,7 @@
         if (hits.length) {
           const cap = document.createElement('div');
           cap.className = 'sec-cap';
-          cap.innerHTML = `<span>PDF 车站 / 枢纽定位</span><span>${hits.length} 处</span>`;
+          cap.innerHTML = `<span>车站与枢纽定位</span><span>${hits.length} 处</span>`;
           host.appendChild(cap);
           for (const lb of hits) {
             const el = document.createElement('div');
@@ -1102,7 +1230,7 @@
         });
       const cap = document.createElement('div');
       cap.className = 'sec-cap';
-      cap.innerHTML = `<span>在建与近年开通线路（叠加真实路轨底网）</span><span>${lines.length} 条</span>`;
+      cap.innerHTML = `<span>在建与近期开通线路</span><span>${lines.length} 条</span>`;
       host.appendChild(cap);
       for (const ln of lines) {
         const st = C.computeLineStats(ln, snapId);
@@ -1128,7 +1256,7 @@
             if (bb) {
               const p0 = S.dispCoord(bb[0][0], bb[0][1]);
               const p1 = S.dispCoord(bb[1][0], bb[1][1]);
-              S.map.fitBounds([p0, p1], { padding: { top: 60, bottom: 160, left: 370, right: 60 }, maxZoom: 13.5, duration: 750 });
+              S.map.fitBounds([p0, p1], { padding: getTrackmapFitPadding(), maxZoom: 13.5, duration: 750 });
             }
             showDetailCard(ln.name, [
               ['类别', ln.category || '—'],
@@ -1146,6 +1274,49 @@
     }
   }
 
+  function getTrackmapFitPadding() {
+    const vw = window.innerWidth || 1280;
+    const vh = window.innerHeight || 800;
+    const isNarrow = vw <= 900;
+    let left = 36, right = 36, top = 44, bottom = 48;
+    const panel = $('panel');
+    if (panel && !panel.classList.contains('collapsed')) {
+      const r = panel.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        if (!isNarrow) left = Math.max(left, Math.round(r.right + 28));
+        else top = Math.max(top, Math.round(r.bottom + 14));
+      }
+    }
+    const hud = $('conTopHud');
+    if (hud && !hud.hidden) {
+      const r = hud.getBoundingClientRect();
+      if (r.height > 0) top = Math.max(top, Math.round(r.bottom + 24));
+    }
+    const leg = $('legendCard');
+    if (leg && !leg.hidden && getComputedStyle(leg).display !== 'none') {
+      const r = leg.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0 && !isNarrow) right = Math.max(right, Math.round((vw - r.left) + 28));
+    }
+    const dock = S.mode === 'construction' ? $('conDock') : $('evoDock');
+    if (dock && !dock.hidden) {
+      const r = dock.getBoundingClientRect();
+      if (r.height > 0) bottom = Math.max(bottom, Math.round((vh - r.top) + 26));
+    }
+    const maxH = Math.round(vw * 0.72);
+    if (left + right > maxH) {
+      const s = maxH / (left + right);
+      left = Math.round(left * s);
+      right = Math.round(right * s);
+    }
+    const maxV = Math.round(vh * 0.72);
+    if (top + bottom > maxV) {
+      const s = maxV / (top + bottom);
+      top = Math.round(top * s);
+      bottom = Math.round(bottom * s);
+    }
+    return { top, right, bottom, left };
+  }
+
   function toggleFocusLine(rec) {
     if (S.focusLineId === rec.lid) {
       S.focusLineId = null;
@@ -1156,11 +1327,11 @@
       if (bb && S.map) {
         const p0 = S.dispCoord(bb[0], bb[1]);
         const p1 = S.dispCoord(bb[2], bb[3]);
-        S.map.fitBounds([p0, p1], { padding: { top: 60, bottom: 170, left: 370, right: 60 }, maxZoom: 14.2, duration: 750 });
+        S.map.fitBounds([p0, p1], { padding: getTrackmapFitPadding(), maxZoom: 14.2, duration: 750 });
       }
       const rows = [
-        ['几何来源', rec.hasPdf ? `PDF 1:1 真实路轨 (${rec.pdfCount} 股)` + (rec.hasFallback ? ` + 现有配置补全 (${rec.fbCount} 段)` : '') : `现有配置 (${rec.fbCount} 段)`],
-        ['权威里程', Number.isFinite(rec.officialKm) ? V.formatKm(rec.officialKm) + ' km' : '—'],
+        ['轨道底图', rec.hasPdf ? `真实配线（${rec.pdfCount} 段）` + (rec.hasFallback ? `，另含规划示意 ${rec.fbCount} 段` : '') : `规划示意走向（${rec.fbCount} 段）`],
+        ['线路里程', Number.isFinite(rec.officialKm) ? V.formatKm(rec.officialKm) + ' km' : '—'],
         ['首通 / 计划时间', rec.firstOpen || '—'],
       ];
       if (rec.kmNote) rows.push(['里程口径', rec.kmNote]);
@@ -1216,30 +1387,30 @@
       const f = hits[0];
       const p = f.properties || {};
       if (f.layer.id === 'con-stations-poly' || f.layer.id === 'con-stations') {
-        const stg = C.getStationStage(p.status);
-        const typeLbl = p.stationType === 'elevated' ? '高架站' : (p.stationType === 'shaft' ? '中间风井 / 工作井' : '地下车站');
+        const stg = C.getStationStageForType ? C.getStationStageForType(p.status, p.stationType) : C.getStationStage(p.status);
+        const typeLbl = p.stationType === 'elevated' ? '高架站' : (p.stationType === 'shaft' ? '区间风井 / 工作井' : '地下车站');
         showDetailCard((p.lineName || '') + ' ' + (p.name || ''), [
           ['车站阶段', stg.label],
           ['车站类型', typeLbl],
-          ['真尺寸来源', p.geomSrc === 'pdf' ? `PDF 1:1 真实站台（约 ${Math.round((p.halfLenM || 80) * 2)}m）` : `按轨道切线真尺寸站体（约 ${Math.round((p.halfLenM || 90) * 2)}m）`],
+          ['站台尺寸', p.geomSrc === 'pdf' ? `实测站台轮廓（长约 ${Math.round((p.halfLenM || 80) * 2)} 米）` : `按标准站体比例绘制（长约 ${Math.round((p.halfLenM || 90) * 2)} 米）`],
         ]);
       } else if (f.layer.id === 'con-iv-main') {
         const stg = C.getIntervalStage(p.status);
         const srcMap = {
-          pdf_twin: 'PDF 1:1 真实双轨（已按车站端墙分离）',
-          pdf_graph_twin: 'PDF 1:1 真实双轨拼接（已分离）',
-          pdf_single: 'PDF 1:1 真实单洞/高架轨',
-          pdf_single_offset: 'PDF 真实轨对齐 + 14m 双洞展开',
-          pdf_graph_single: 'PDF 真实轨拼接',
-          pdf_graph_offset: 'PDF 真实轨拼接 + 14m 双洞展开',
-          aligned_fallback_twin: '端点对齐 + 14m 真尺寸双洞分离',
-          aligned_fallback_single: '端点对齐 + 端墙裁切',
+          pdf_twin: '按真实双轨配线对齐',
+          pdf_graph_twin: '按真实双轨配线衔接',
+          pdf_single: '按真实单洞/高架轨道对齐',
+          pdf_single_offset: '按真实轨道对齐并分离双线',
+          pdf_graph_single: '按真实轨道配线衔接',
+          pdf_graph_offset: '按真实轨道衔接并分离双线',
+          aligned_fallback_twin: '按规划线位对齐并分离双线',
+          aligned_fallback_single: '按规划线位对齐车站端点',
         };
         const rows = [
           ['线别 / 线位', p.trackLabel || '—'],
           ['区间阶段', stg.label + (p.status === 'boring' ? ` (${p.progressPct || 0}%)` : '')],
           ['隧道制式', (C.getBoreMeta(p.boreType) || {}).label || '—'],
-          ['路轨对齐', srcMap[p.geomSrc] || '真实路轨对齐'],
+          ['轨道绘制', srcMap[p.geomSrc] || '按真实轨道对齐'],
         ];
         if (p.tbmName) rows.push(['盾构机', p.tbmName]);
         showDetailCard((p.lineName || '') + ' ' + (p.name || ''), rows);
@@ -1502,6 +1673,17 @@
         }
       }
     });
+    // 移动端默认收起侧边栏与图例，优先展示清晰地图
+    if (window.innerWidth <= 767) {
+      $('panel').classList.add('collapsed');
+      $('panelToggle').classList.add('stowed');
+      $('panelToggle').textContent = '›';
+      $('evoDock').classList.add('panel-stowed');
+      $('conDock').classList.add('panel-stowed');
+      if ($('conTopHud')) $('conTopHud').classList.add('panel-stowed');
+      $('legendCard').classList.add('collapsed');
+      $('legendArrow').textContent = '▸';
+    }
   }
 
   async function init() {
@@ -1528,7 +1710,7 @@
 
     if (labels && labels.calibration) {
       const cb = labels.calibration;
-      $('calibSubtitle').textContent = `V1.0b 完整版（${labels.counts.pdfTracks} 股真实轨，中位误差 ${cb.medianErrorM}m）/ 在建车站真尺寸对齐`;
+      $('calibSubtitle').textContent = `已加载 ${labels.counts.pdfTracks} 段真实轨道（定位精度约 ${cb.medianErrorM} 米）`;
     }
     if (con && C) {
       S.con.events = C.buildGlobalEventStream(con, 'all', null);

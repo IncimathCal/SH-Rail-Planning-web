@@ -697,7 +697,7 @@
         const sx = startX + i * (stW + ivW);
         const sy = trackY - stH / 2;
         const code = st.history[snapId];
-        const meta = C.getStationStage(code);
+        const meta = C.getStationStageForType ? C.getStationStageForType(code, st.stationType) : C.getStationStage(code);
         const isChanged = !!(diff && diff.stations.has(st.id));
 
         const isShaft = st.stationType === 'shaft';
