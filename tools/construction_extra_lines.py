@@ -563,23 +563,42 @@ def build_extra_lines(segs, stops_by_idx, get_seg, slice_polyline, point_on_poly
                   "SG1标", "高架桥梁区段桩基及墩身施工，沿嘉闵线北延伸线型直抵省界"),
         ],
     })
+    def _smooth_lead(ctrl_pts, n_per_seg=4):
+        if len(ctrl_pts) < 3:
+            return [[round(p[0], 5), round(p[1], 5)] for p in ctrl_pts]
+        out = []
+        ext = [ctrl_pts[0]] + list(ctrl_pts) + [ctrl_pts[-1]]
+        for i in range(len(ctrl_pts) - 1):
+            p0, p1, p2, p3 = ext[i], ext[i + 1], ext[i + 2], ext[i + 3]
+            for k in range(n_per_seg):
+                t = k / n_per_seg
+                t2 = t * t
+                t3 = t2 * t
+                x = 0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3)
+                y = 0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)
+                out.append([round(x, 5), round(y, 5)])
+        out.append([round(ctrl_pts[-1][0], 5), round(ctrl_pts[-1][1], 5)])
+        return out
+
     extra_depots.append({
         "id": "dp-taicang",
         "name": "太仓车辆段（苏锡常先导段）",
         "lineIds": ["sxc_tc"],
         "lineLabel": "苏锡常太仓先导段",
         "type": "市域城际车辆段",
-        "coord": [121.2015, 31.5235],
+        "coord": [121.18320, 31.52220],
         "connectStation": "太仓",
-        "leadTrack": [_r5(c_tc), [121.1972, 31.5180], [121.2015, 31.5235]],
-        "area": "太仓市铁路太仓站东北侧（含太仓牵引变电所）",
+        "leadTrack": _smooth_lead([
+            _r5(c_tc), [121.19050, 31.51520], [121.18720, 31.51860], [121.18320, 31.52220],
+        ]),
+        "area": "太仓市铁路太仓站西北侧、沪苏通铁路西侧（站前大道北端出入线接入，含太仓牵引变电所）",
         "bid": "SG2标(出入线) / SG6-1标(房建及主变)",
         "history": {
             "2022-06": "unstarted", "2022-12": "unstarted", "2023-06": "unstarted", "2023-12": "unstarted",
             "2024-06": "unstarted", "2024-12": "unstarted", "2025-06": "site_prep", "2025-12": "enclosure",
             "2026-06": "excavation", "2026-11": "backfill",
         },
-        "note": "2025.09.01出入段线明挖段首幅地墙开工；2026.03.10房建及主变SG6-1标开工；2026.08.30出入段线首块顶板浇筑封顶。",
+        "note": "2021.10太仓站初设批复北端站后双折返线兼出入段线接轨；2025.09.01明挖段开工，2026.03.10房建及主变开工，2026.08.30首块顶板封顶。",
     })
     extra_rs.append({
         "id": "rs-sxc-tc", "lineId": "sxc_tc", "lineName": "苏锡常太仓先导段", "category": "环沪城际",
@@ -684,8 +703,13 @@ def build_extra_lines(segs, stops_by_idx, get_seg, slice_polyline, point_on_poly
         "type": "城际铁路车辆段（4.04万㎡）",
         "coord": [120.0220, 31.0065],
         "connectStation": "洪桥",
-        "leadTrack": [c_hq_snap, [round((c_hq_snap[0] + 120.0220) / 2, 5), round((c_hq_snap[1] + 31.0065) / 2, 5)], [120.0220, 31.0065]],
-        "area": "长兴县洪桥镇（设轨道车库等17个单体建筑）",
+        "leadTrack": _smooth_lead([
+            _r5(c_hq_snap),
+            [round(c_hq_snap[0] + 0.0020, 5), round(c_hq_snap[1] + 0.0070, 5)],
+            [round(c_hq_snap[0] + 0.0090, 5), round(c_hq_snap[1] + 0.0155, 5)],
+            [120.0220, 31.0065],
+        ]),
+        "area": "长兴县洪桥镇东侧（设轨道车库等17个单体建筑）",
         "bid": "湖州段7标",
         "history": {
             "2022-06": "unstarted", "2022-12": "unstarted", "2023-06": "unstarted", "2023-12": "site_prep",

@@ -331,10 +331,10 @@ assert(nfFallbackPlats.some((f) => {
   return Math.abs(c[0] - stJsb.geometry.coordinates[0]) < 0.003 && Math.abs(c[1] - stJsb.geometry.coordinates[1]) < 0.002;
 }), 'A109: real_platforms.geojson must include a real-scale platform at the relocated 金山北站');
 
-// A110 & A114: Refined mainline segments (l0062 seg 7..11, l0033 seg 28, l0013 seg 32) must be dense C2-smooth curves (< 6 deg/vertex)
+// A110, A114, A115: Refined mainline segments must be dense C2-smooth curves (< 6 deg/vertex)
 const smoothChecks = [
   ['l0062', 7], ['l0062', 8], ['l0062', 9], ['l0062', 10], ['l0062', 11],
-  ['l0033', 28], ['l0013', 32],
+  ['l0033', 28], ['l0013', 32], ['l0056', 21], ['l0057', 13], ['l0065', 4],
 ];
 for (const [lid, si] of smoothChecks) {
   const segF = linesFC.features.find((f) => f.properties.lineId === lid && f.properties.segIndex === si);

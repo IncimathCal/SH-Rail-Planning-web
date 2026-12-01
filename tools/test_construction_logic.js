@@ -431,7 +431,10 @@ test('A113: All 15 Shanghai under-construction depots sit in verified 2024-2026 
     'dp-xiayan':      [121.787, 121.795, 31.062, 31.071], // east of G1503 / north of 拱极东路
     'dp-qingpu':      [121.102, 121.111, 31.130, 31.138], // QPC10007 TOD parcel NE of 青浦新城南
     'dp-zhujing':     [121.211, 121.222, 30.892, 30.897], // 沪府规划〔2026〕165号 south of 亭枫公路
+    'dp-taicang':     [121.178, 121.189, 31.518, 31.527], // A115: NW of 太仓站, west of 沪苏通铁路
+    'dp-hongqiao':    [120.015, 120.030, 31.000, 31.013], // A115: 长兴县洪桥镇东侧
   };
+  assert.strictEqual(data.depots.length, 17, `Expected all 17 depots audited, got ${data.depots.length}`);
   for (const [id, [minLon, maxLon, minLat, maxLat]] of Object.entries(shanghaiDepotBounds)) {
     const dp = data.depots.find(d => d.id === id);
     assert.ok(dp, `Missing Shanghai depot ${id}`);
