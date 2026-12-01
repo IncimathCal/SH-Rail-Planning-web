@@ -361,4 +361,33 @@ test('A83 & A84: Dongjinglu depot connects only to 凌空北路 (not 高宝路),
   assert.strictEqual(C.STATION_STAGES.capped.color, '#84CC16');
 });
 
+test('A89, A92, A93: Elevated station wording (no 开挖), focusDepotId dims lines, highlightDiff dims unchanged features', () => {
+  // A93: 高架站（如17号线西延西岑站）不可出现「开挖」字样
+  const elevExc = C.getStationStageForType('excavation', 'elevated');
+  assert.strictEqual(elevExc.label.includes('开挖'), false, `Elevated excavation label must not say 开挖, got ${elevExc.label}`);
+  assert.strictEqual(elevExc.short.includes('开挖'), false, `Elevated excavation short must not say 开挖, got ${elevExc.short}`);
+  assert.strictEqual(elevExc.label, '主体结构');
+  assert.strictEqual(C.getStationStageForType('enclosure', 'elevated').short, '桩基');
+  assert.strictEqual(C.getStationStageForType('backfill', 'elevated').short, '上部');
+  assert.strictEqual(C.getStationStageForType('excavation', 'underground').short, '开挖');
+
+  // A92: focusDepotId 时所有线路均应淡化，仅被聚焦车辆基地保持亮显
+  const dp = data.depots[0];
+  const geoDp = C.buildMapGeoJSONAtDate(data, '2026-11-28', { focusDepotId: dp.id });
+  assert.ok(geoDp.stationsFC.features.every(f => f.properties.dimmed === 1), 'focusDepotId must dim all line stations');
+  const focusedDpFeat = geoDp.depotsFC.features.find(f => f.properties.id === dp.id);
+  const otherDpFeat = geoDp.depotsFC.features.find(f => f.properties.id !== dp.id);
+  assert.strictEqual(focusedDpFeat.properties.dimmed, 0);
+  if (otherDpFeat) assert.strictEqual(otherDpFeat.properties.dimmed, 1);
+
+  // A89: highlightDiff=true 时未变化工点必须淡化 (dimmed=1)，变化工点保持亮显 (dimmed=0, changed=1)
+  const diff = C.computeSnapshotDiff(data, '2026-06', '2026-11');
+  const geoDiff = C.buildMapGeoJSONAtDate(data, '2026-11-28', { diff, highlightDiff: true });
+  const changedSt = geoDiff.stationsFC.features.filter(f => f.properties.changed === 1);
+  const unchangedSt = geoDiff.stationsFC.features.filter(f => f.properties.changed === 0);
+  assert.ok(changedSt.length > 0 && unchangedSt.length > 0);
+  assert.ok(changedSt.every(f => f.properties.dimmed === 0), 'Changed stations must stay bright in diff mode');
+  assert.ok(unchangedSt.every(f => f.properties.dimmed === 1), 'Unchanged stations must dim in diff mode');
+});
+
 console.log(`All ${passed} construction_core & JCYChart tests PASSED.`);

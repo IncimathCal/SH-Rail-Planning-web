@@ -292,6 +292,26 @@ assert(Array.isArray(realLabels.timelineBatches) && realLabels.timelineBatches.l
 assert(realLabels.timelineBatches[0].lineName === '1号线' && realLabels.timelineBatches[0].openTime < 1994, 'First opening batch must be 1993 Line 1 South matching index.html');
 assert(fs.existsSync(path.join(ROOT, 'docs/trackmap.html')) && fs.existsSync(path.join(ROOT, 'docs/src/trackmap.js')), 'Parallel trackmap.html and src/trackmap.js must exist in docs/');
 
+// A86-A106 QA overhaul regression contracts
+assert(!htmlSrc.includes('class="cycle-link" href="construction.html"'), 'A86: duplicate 在建进度 button must be removed from #cycleBar');
+assert(realLabels.counts.depotSheds >= 70 && realLabels.counts.fallbackPlatforms >= 100, 'A88/A91: depotSheds and fallbackPlatforms must be populated');
+assert(realPlats.features.some((f) => f.properties.kind === 'depot_shed'), 'A88: depot_shed polygons must be tagged separately');
+assert(realPlats.features.some((f) => f.properties.src === 'fallback' && f.properties.kind === 'platform'), 'A91: planned/fallback stations must have real-scale platforms');
+const realTracks = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/net/real_tracks.geojson'), 'utf8'));
+const l5PingzhuangTracks = realTracks.features.filter((f) => f.properties.lid === 'l0019' && f.geometry.coordinates[0][1] < 30.914 && f.geometry.coordinates[0][1] >= 30.865);
+assert(l5PingzhuangTracks.length >= 20 && l5PingzhuangTracks.every((f) => f.properties.st === 'opened' && f.properties.ot < 2020), 'A91: Line 5 平庄公路 & depot tracks must be opened (<2020)');
+const plan2 = timeline.keyEvents.find((e) => e.id === 'plan-2');
+assert(plan2 && Array.isArray(plan2.targets) && !plan2.targets.some((t) => t[0] === 'l0009'), 'A98: plan-2 must explicitly exclude 金山线 (l0009)');
+const gb2014 = timeline.keyEvents.find((e) => e.id === 'gb-2014-l14l17');
+assert(gb2014 && Array.isArray(gb2014.targets) && ['l0032', 'l0019', 'l0030'].every((id) => gb2014.targets.some((t) => t[0] === id)), 'A100: gb-2014-l14l17 must target 17号线, 5南延, and 14号线');
+const gbL4 = timeline.keyEvents.find((e) => e.id === 'gb-2000-l4');
+const gbL5 = timeline.keyEvents.find((e) => e.id === 'gb-2000-l5');
+assert(gbL4 && gbL5 && gbL4.targets.some((t) => t[0] === 'l0018') && gbL5.targets.some((t) => t[0] === 'l0019'), 'A97: Line 4 and Line 5 groundbreaking events must be distinct and targeted');
+const plan3Adj2 = timeline.planApprovals.find((p) => p.id === 'plan-3-adj2');
+assert(plan3Adj2 && plan3Adj2.time === 2026.78 && plan3Adj2.date === '2026年10月', 'A104: plan-3-adj2 (三调调) must be at 2026.78 (2026年10月)');
+const planYrd = timeline.keyEvents.find((e) => e.id === 'plan-yrd');
+assert(planYrd && planYrd.targets.some((t) => t[0] === 'l0051'), 'A105: plan-yrd must explicitly target 奉贤线 (l0051)');
+
 console.log('ALL ENHANCEMENT TESTS PASSED!');
 console.log(JSON.stringify({
   physicalStations: netAll.total.stations,

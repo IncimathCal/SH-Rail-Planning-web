@@ -362,6 +362,7 @@
       showcaseHighlight: null,
       lastBuildHiSig: '',
       l24MergeT: Infinity,
+      l30MergeT: Infinity,
       triggeredEventIds: new Set(),
       eventFeedCollapsed: false,
       lastEventSig: '',
@@ -1001,6 +1002,8 @@
         ],
       },
       center: [121.48, 31.22], zoom: 9.5,
+      maxTileCacheSize: 256,
+      fadeDuration: 0,
       attributionControl: false,
     });
     S.map = map;
@@ -2766,13 +2769,28 @@
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'lp-mark lp-mark-' + mk.type;
-    const tail = document.createElement('span');
-    tail.className = 'lp-mark-tail';
-    tail.style.background = 'linear-gradient(90deg, ' + (mk.color || '#888888') + ', rgba(0,0,0,0))';
+    b.style.setProperty('--mk-color', mk.color || '#64748b');
+    const kind = document.createElement('span');
+    kind.className = 'lp-mark-kind';
+    let cleanLabel = String(mk.label || '');
+    if (mk.type === 'conn') {
+      kind.textContent = '跨线';
+      cleanLabel = cleanLabel.replace(/^联络\s*/, '') || cleanLabel;
+    } else if (mk.type === 'branch') {
+      kind.textContent = '支线';
+      cleanLabel = cleanLabel.replace(/^往\s*/, '') || cleanLabel;
+    } else {
+      kind.textContent = '主线';
+      cleanLabel = cleanLabel.replace(/^往\s*/, '') || cleanLabel;
+      if (cleanLabel === '主线') cleanLabel = '返回主线';
+    }
     const txt = document.createElement('span');
     txt.className = 'lp-mark-txt';
-    txt.textContent = mk.label;
-    b.append(tail, txt);
+    txt.textContent = cleanLabel;
+    const arr = document.createElement('span');
+    arr.className = 'lp-mark-arrow';
+    arr.textContent = '›';
+    b.append(kind, txt, arr);
     b.addEventListener('click', (ev) => {
       ev.stopPropagation();
       handleStopListMark(mk);
@@ -3038,6 +3056,68 @@
     const list = document.createElement('div');
     list.className = 'st-lines';
     const details = (sm && sm.lineDetails && sm.lineDetails.length) ? sm.lineDetails : st.lines;
+    // 跨线联络 / 共线 / 支线分岔关系卡：聚合经过本站的联络线与共线关系，直观胶囊展现
+    const rels = [];
+    const relSeen = new Set();
+    const stMainIds = new Set(details.map((d) => String(d.mainId || '')));
+    const stMemberIds = new Set((st.memberIds || []).map(String));
+    for (const lnObj of S.linesMap.values()) {
+      const conns = Array.isArray(lnObj.connects) ? lnObj.connects : [];
+      if (!conns.length) continue;
+      const touchesLine = conns.some((cid) => stMemberIds.has(String(cid)) || stMainIds.has(String((S.lineGroups && S.lineGroups.mainOf.get(String(cid))) || cid)));
+      if (!touchesLine) continue;
+      // 仅当联络线几何端距本站 <= 1.2 km 时归属为本站跨线关系
+      let near = false;
+      for (const seg of lnObj.segments || []) {
+        const cs = seg.coords || [];
+        if (cs.length < 2) continue;
+        const p0 = cs[0], p1 = cs[cs.length - 1];
+        if (V.haversineKm([st.lon, st.lat], p0) <= 1.2 || V.haversineKm([st.lon, st.lat], p1) <= 1.2) {
+          near = true; break;
+        }
+      }
+      if (!near) continue;
+      for (const cid of conns) {
+        const targetMain = String((S.lineGroups && S.lineGroups.mainOf.get(String(cid))) || cid);
+        if (stMainIds.has(targetMain)) continue;
+        const rk = 'conn:' + targetMain;
+        if (relSeen.has(rk)) continue;
+        relSeen.add(rk);
+        const tLn = S.linesMap.get(targetMain);
+        if (tLn) {
+          rels.push({ kind: '跨线联络', targetMain, name: tLn.name || targetMain, color: tLn.color || '#64748b' });
+        }
+      }
+    }
+    if (rels.length) {
+      const relBox = document.createElement('div');
+      relBox.className = 'st-rel-box';
+      const relCap = document.createElement('div');
+      relCap.className = 'st-rel-cap';
+      relCap.textContent = '跨线 / 联络关系';
+      const relList = document.createElement('div');
+      relList.className = 'st-rel-list';
+      for (const rel of rels) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'st-rel-chip';
+        chip.style.setProperty('--rel-color', rel.color);
+        const b = document.createElement('span');
+        b.className = 'st-rel-badge';
+        b.textContent = rel.kind;
+        const nmTxt = document.createElement('span');
+        nmTxt.textContent = rel.name;
+        chip.append(b, nmTxt);
+        chip.addEventListener('click', () => {
+          if (S.tl.active) exitTimelineMode();
+          setFocus(rel.targetMain);
+          openLinePage(rel.targetMain, 'station');
+        });
+        relList.appendChild(chip);
+      }
+      relBox.append(relCap, relList);
+      body.appendChild(relBox);
+    }
     for (const ln of details) {
       const item = document.createElement('div');
       item.className = 'st-line-wrap';
@@ -3501,6 +3581,7 @@
     const nowAnimMs = ra ? performance.now() : 0;
     const holdPreRenameOf = (key) => Boolean(ra && !ra.swapped && ra.key === key);
     const l24MergeT = Number.isFinite(S.tl.l24MergeT) ? S.tl.l24MergeT : Infinity;
+    const l30MergeT = Number.isFinite(S.tl.l30MergeT) ? S.tl.l30MergeT : Infinity;
     const baseLabels = S.tl.active
       ? S.dispLabels.reduce((acc, label) => {
           const ot = S.pinOpenTime && S.pinOpenTime.get(label.key);
@@ -3595,9 +3676,42 @@
             }
             return acc;
           }
+          // 浦电路 / 向城路（g:g0108）：30号线开通前4号线与6号线为独立分站（相距约330m不站内换乘）；
+          // 2024-09-21 前两站均称「浦电路」，2024-09-21 起4号线更名「向城路」、6号线仍称「浦电路」，
+          // 待30号线开通串联三线换乘后合并为三线药丸长条并统一命名为「浦电路」。
+          if (label.key === 'g:g0108' && (S.tl.currentTime < l30MergeT - 1e-4 || (ra && !ra.swapped && ra.evId === 'rn-l0018-pudian-l30'))) {
+            const hasL4 = openedLineIds.indexOf('l0018') >= 0;
+            const hasL6 = openedLineIds.indexOf('l0020') >= 0;
+            if (hasL4) {
+              const holdOldL4 = Boolean(ra && !ra.swapped && ra.key === 'g:g0108' && ra.evId !== 'rn-l0018-pudian-l30');
+              const l4Name = (tlDispT < 2024.72 - 1e-4 || holdOldL4) ? '浦电路' : '向城路';
+              acc.push(Object.assign({}, label, {
+                lon: 121.52776,
+                lat: 31.22392,
+                group: false,
+                deferred: false,
+                lineIds: ['l0018'],
+                displayName: l4Name,
+              }));
+            }
+            if (hasL6) {
+              acc.push(Object.assign({}, label, {
+                key: 'g:g0108:l0020',
+                lon: 121.52447,
+                lat: 31.22298,
+                group: false,
+                deferred: false,
+                lineIds: ['l0020'],
+                displayName: '浦电路',
+              }));
+            }
+            return acc;
+          }
           const histName = (label.key === 'g:g0082')
             ? '上海科技馆'
-            : V.stationNameAt(S.timeline, label.name, openedLineIds.length ? openedLineIds : label.lineIds, tlDispT);
+            : ((label.key === 'g:g0108')
+              ? '浦电路'
+              : V.stationNameAt(S.timeline, label.name, openedLineIds.length ? openedLineIds : label.lineIds, tlDispT));
           const defUntil = S.pinDeferredUntil && S.pinDeferredUntil.get(label.key);
           const isDeferredNow = (Number.isFinite(defUntil) && tlDispT < defUntil - 0.01 && S.tl.currentTime < defUntil - 0.01)
             || (holdPreRenameOf(label.key) && Boolean(ra && ra.isStationOpen));
@@ -3779,6 +3893,8 @@
     $('panelTab').hidden = !collapsed;
     const dock = $('timelineDock');
     if (dock) dock.classList.toggle('panel-stowed', collapsed);
+    const banner = $('tlPlanBanner');
+    if (banner) banner.classList.toggle('panel-stowed', collapsed);
     if (collapsed) closeBasemapMenu();   // 2026-11-27：抽屉收起＝底图按钮不可见，清单一并收起（防展开回来残留）
   }
 
@@ -3790,7 +3906,8 @@
   const TIMELINE_MAX_T = 2040.0;
   const EMPTY_TL_FC = { type: 'FeatureCollection', features: [] };
   const TL_LAYER_IDS = [
-    'tl-ghost', 'tl-approved', 'tl-building', 'tl-build-hi-glow', 'tl-build-hi', 'tl-done', 'tl-done-dash', 'tl-active-glow', 'tl-active',
+    'tl-ghost', 'tl-approved', 'tl-building', 'tl-done', 'tl-done-dash',
+    'tl-build-hi-glow', 'tl-build-hi-casing', 'tl-build-hi', 'tl-active-glow', 'tl-active',
     'tl-pills-outer', 'tl-pills-inner', 'tl-stops', 'tl-stops-dark', 'tl-stops-big', 'tl-stops-fade',
   ];
 
@@ -4274,6 +4391,9 @@
     // 24号线抵达上海科技馆（l0039-s12）的精确时间槽：此前18号线「迎春路」保持独立站台不与2号线合并
     const l24MergeT = stopTimeBySid.get('l0039-s12');
     S.tl.l24MergeT = Number.isFinite(l24MergeT) ? l24MergeT : Infinity;
+    // 30号线抵达浦电路（l0045-s27）的精确时间槽：此前4号线「浦电路/向城路」与6号线「浦电路」保持两座独立圆点，30号线开通后合并为三线药丸
+    const l30MergeT = stopTimeBySid.get('l0045-s27');
+    S.tl.l30MergeT = Number.isFinite(l30MergeT) ? l30MergeT : Infinity;
 
     const mergeLabelMeta = (key, openTime, transferTime, arrivals) => {
       const prevOpen = S.pinOpenTime.get(key);
@@ -4360,6 +4480,10 @@
       if (unitKey === 'g:g0023') timeSet.add(2000.61);
       if (unitKey === 'g:g0076') timeSet.add(2024.72);
       if (unitKey === 'g:g0082' && Number.isFinite(l24MergeT)) timeSet.add(l24MergeT);
+      if (unitKey === 'g:g0108') {
+        timeSet.add(2024.72);
+        if (Number.isFinite(l30MergeT)) timeSet.add(l30MergeT);
+      }
       const eventTimes = Array.from(timeSet).sort((a, b) => a - b);
 
       // 合并相近事件（< 0.004 年视为同一批）
@@ -4433,7 +4557,8 @@
         const isPreMergeRmgc = (unitKey === 'g:g0023' && t < 2000.61 - 1e-4);
         const isPreRenameNecc = (unitKey === 'g:g0076' && t < 2024.72 - 1e-4);
         const isPreMergeKjg = (unitKey === 'g:g0082' && Number.isFinite(l24MergeT) && t < l24MergeT - 1e-4);
-        if (!isPreMergeRmgc && !isPreRenameNecc && !isPreMergeKjg && distinctCount >= 2 && !Number.isFinite(firstTransferTime)) {
+        const isPreMergePudian = (unitKey === 'g:g0108' && Number.isFinite(l30MergeT) && t < l30MergeT - 1e-4);
+        if (!isPreMergeRmgc && !isPreRenameNecc && !isPreMergeKjg && !isPreMergePudian && distinctCount >= 2 && !Number.isFinite(firstTransferTime)) {
           firstTransferTime = t;
         }
 
@@ -4526,6 +4651,39 @@
             isDeferred: false,
             anchorLon: sL2.lon,
             anchorLat: sL2.lat,
+            kind: 'pin',
+            feature: primaryFeat,
+            extraFeatures,
+          });
+          continue;
+        }
+
+        // 浦电路 / 向城路（g:g0108）30号线开通前：4号线与6号线为独立两站，各自在己方位置绘制本线圆点
+        if (isPreMergePudian) {
+          const sL4 = opened.find((s) => s.lineId === 'l0018') || opened[0];
+          const pPrimary = dc(sL4.lon, sL4.lat);
+          const l4Nm = t < 2024.72 - 1e-4 ? '浦电路' : '向城路';
+          const primaryFeat = {
+            type: 'Feature',
+            geometry: { type: 'Point', coordinates: [pPrimary[0], pPrimary[1]] },
+            properties: { key: unitKey, name: sL4.lineId === 'l0018' ? l4Nm : '浦电路', big: 0, dark: 0, deferred: 0, stroke: sL4.color },
+          };
+          const extraFeatures = [];
+          for (const os of opened) {
+            if (os === sL4) continue;
+            const po = dc(os.lon, os.lat);
+            extraFeatures.push({
+              type: 'Feature',
+              geometry: { type: 'Point', coordinates: [po[0], po[1]] },
+              properties: { key: unitKey + ':' + os.lineId, name: '浦电路', big: 0, dark: 0, deferred: 0, stroke: os.color },
+            });
+          }
+          stages.push({
+            fromTime: t,
+            distinctCount: 1,
+            isDeferred: false,
+            anchorLon: sL4.lon,
+            anchorLat: sL4.lat,
             kind: 'pin',
             feature: primaryFeat,
             extraFeatures,
@@ -4679,8 +4837,27 @@
         rkey: 'l0033:上海科技馆',
         coord: [121.544608, 31.220375],
       });
-      baseEvents.sort((a, b) => a.time - b.time);
     }
+    if (Number.isFinite(l30MergeT)) {
+      baseEvents.push({
+        id: 'rn-l0018-pudian-l30',
+        time: l30MergeT,
+        useSlotTime: true,
+        date: '远期规划',
+        type: 'rename',
+        title: '4号线 向城路 → 浦电路（30号线贯通三线换乘）',
+        detail: '30号线开通后串联4号线向城路站与6号线浦电路站形成三线站内换乘，统一命名为浦电路',
+        pauseMs: 2200,
+        focusZoom: 13.8,
+        stationName: '浦电路',
+        stationKey: 'g:g0108',
+        oldName: '向城路',
+        newName: '浦电路',
+        rkey: 'l0018:浦电路',
+        coord: [121.52603, 31.22336],
+      });
+    }
+    baseEvents.sort((a, b) => a.time - b.time);
     S.tl.events = baseEvents;
     S.tl.planApprovals = (S.timeline && Array.isArray(S.timeline.planApprovals)) ? S.timeline.planApprovals : [];
     S.tl.lastDoneSig = '';
@@ -4743,29 +4920,6 @@
         'line-offset': ['coalesce', ['get', 'sharedOffset'], 0],
       },
     }, before);
-    // 线路开工拉远展示高亮层：开工事件触发时以柔和外发光＋醒目虚线呈现新动工线路全貌
-    map.addLayer({
-      id: 'tl-build-hi-glow', type: 'line', source: 'tl-build-hi',
-      layout: { 'line-cap': 'round', 'line-join': 'round', visibility: 'none' },
-      paint: {
-        'line-color': ['get', 'color'],
-        'line-opacity': 0.28,
-        'line-blur': 4,
-        'line-width': V.zoomInterp(V.scaledSize(V.LINE_WIDTH_PX * 2.4), V.LINE_WIDTH_PX * 2.4),
-        'line-offset': ['coalesce', ['get', 'sharedOffset'], 0],
-      },
-    }, before);
-    map.addLayer({
-      id: 'tl-build-hi', type: 'line', source: 'tl-build-hi',
-      layout: { 'line-cap': 'round', 'line-join': 'round', visibility: 'none' },
-      paint: {
-        'line-color': ['get', 'color'],
-        'line-dasharray': [2.4, 1.5],
-        'line-opacity': 0.96,
-        'line-width': V.zoomInterp(V.scaledSize(V.LINE_WIDTH_PX * 1.25), V.LINE_WIDTH_PX * 1.25),
-        'line-offset': ['coalesce', ['get', 'sharedOffset'], 0],
-      },
-    }, before);
     map.addLayer({
       id: 'tl-done', type: 'line', source: 'tl-done',
       filter: ['==', ['get', 'dash'], 0],
@@ -4786,6 +4940,39 @@
         'line-dasharray': CORRIDOR_DASHARRAY.slice(),
         'line-opacity': CORRIDOR_OPACITY,
         'line-width': V.zoomInterp(V.scaledSize(V.LINE_WIDTH_PX), V.LINE_WIDTH_PX),
+        'line-offset': ['coalesce', ['get', 'sharedOffset'], 0],
+      },
+    }, before);
+    // 规划批复 / 线路开工拉远展示高亮层（置于 tl-done 之上，加白色外描边，确保深色线与新批复/开工段清晰醒目）
+    map.addLayer({
+      id: 'tl-build-hi-glow', type: 'line', source: 'tl-build-hi',
+      layout: { 'line-cap': 'round', 'line-join': 'round', visibility: 'none' },
+      paint: {
+        'line-color': ['get', 'color'],
+        'line-opacity': 0.34,
+        'line-blur': 4.5,
+        'line-width': V.zoomInterp(V.scaledSize(V.LINE_WIDTH_PX * 2.8), V.LINE_WIDTH_PX * 2.8),
+        'line-offset': ['coalesce', ['get', 'sharedOffset'], 0],
+      },
+    }, before);
+    map.addLayer({
+      id: 'tl-build-hi-casing', type: 'line', source: 'tl-build-hi',
+      layout: { 'line-cap': 'round', 'line-join': 'round', visibility: 'none' },
+      paint: {
+        'line-color': '#ffffff',
+        'line-opacity': 0.92,
+        'line-width': V.zoomInterp(V.scaledSize(V.LINE_WIDTH_PX * 1.9), V.LINE_WIDTH_PX * 1.9),
+        'line-offset': ['coalesce', ['get', 'sharedOffset'], 0],
+      },
+    }, before);
+    map.addLayer({
+      id: 'tl-build-hi', type: 'line', source: 'tl-build-hi',
+      layout: { 'line-cap': 'round', 'line-join': 'round', visibility: 'none' },
+      paint: {
+        'line-color': ['get', 'color'],
+        'line-dasharray': [2.4, 1.4],
+        'line-opacity': 0.98,
+        'line-width': V.zoomInterp(V.scaledSize(V.LINE_WIDTH_PX * 1.32), V.LINE_WIDTH_PX * 1.32),
         'line-offset': ['coalesce', ['get', 'sharedOffset'], 0],
       },
     }, before);
@@ -4953,14 +5140,26 @@
     const openCy = (h + pad.top - pad.bottom) / 2 + nsBiasY;
     return { pad, nsBiasY, offset, closeZoom, openCx, openCy };
   }
-  function tlShowcaseEventBbox(evType, evTime) {
+  function segMatchesShowcaseEvent(sg, sh) {
+    if (!sg || !sh || !sg.isLocal || sg.isConnector) return false;
+    if (Array.isArray(sh.targets) && sh.targets.length) {
+      for (let ti = 0; ti < sh.targets.length; ti++) {
+        const tgt = sh.targets[ti];
+        if (!Array.isArray(tgt) || tgt.length < 3) continue;
+        if (sg.lineId === tgt[0] && sg.segIndex >= tgt[1] && sg.segIndex <= tgt[2]) return true;
+      }
+      return false;
+    }
+    const cmpT = sh.type === 'plan' ? sg.approveTime : sg.buildTime;
+    return Number.isFinite(cmpT) && Number.isFinite(sh.time) && Math.abs(cmpT - sh.time) <= 0.06;
+  }
+  function tlShowcaseEventBbox(ev) {
+    if (!ev) return null;
     const segs = S.tl.segments || [];
     let bb = null;
     for (let i = 0; i < segs.length; i++) {
       const sg = segs[i];
-      if (!sg.isLocal) continue;
-      const cmpT = evType === 'plan' ? sg.approveTime : sg.buildTime;
-      if (!Number.isFinite(cmpT) || Math.abs(cmpT - evTime) > 0.12) continue;
+      if (!segMatchesShowcaseEvent(sg, ev)) continue;
       for (let k = 0; k < sg.coords.length; k++) {
         const pt = sg.coords[k];
         if (!pt || !Number.isFinite(pt[0]) || !Number.isFinite(pt[1])) continue;
@@ -4978,17 +5177,17 @@
     const dy = Math.max(0.04, (bb[3] - bb[1]) * 0.14);
     return [bb[0] - dx, bb[1] - dy, bb[2] + dx, bb[3] + dy];
   }
-  function panToShowcaseOverview(evType, evTime) {
-    if (!S.map) return 0;
-    const bb = tlShowcaseEventBbox(evType, evTime);
+  function panToShowcaseOverview(ev) {
+    if (!S.map || !ev) return 0;
+    const bb = tlShowcaseEventBbox(ev);
     if (!bb) return 0;
     const pad = tlCameraPadding();
     let cam = null;
     try {
-      cam = S.map.cameraForBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding: pad, maxZoom: 11.2 });
+      cam = S.map.cameraForBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding: pad, maxZoom: 11.4 });
     } catch (e) { cam = null; }
     if (!cam || !cam.center) return 0;
-    const targetZoom = Math.max(9.2, Math.min(11.2, Number.isFinite(cam.zoom) ? cam.zoom : 10.6));
+    const targetZoom = Math.max(9.5, Math.min(11.4, Number.isFinite(cam.zoom) ? cam.zoom : 10.6));
     let distKm = 12;
     try {
       const c = S.map.getCenter();
@@ -4997,7 +5196,7 @@
         distKm = V.haversineKm([c.lng, c.lat], tc);
       }
     } catch (e) { /* fallback */ }
-    const panDur = Math.round(Math.max(680, Math.min(1450, 540 + distKm * 24)));
+    const panDur = Math.round(Math.max(620, Math.min(1300, 500 + distKm * 20)));
     S.map.easeTo({
       center: cam.center,
       zoom: targetZoom,
@@ -5009,8 +5208,9 @@
   }
   function resetShowcaseFlashPaint() {
     if (!S.map) return;
-    if (S.map.getLayer('tl-build-hi')) S.map.setPaintProperty('tl-build-hi', 'line-opacity', 0.92);
-    if (S.map.getLayer('tl-build-hi-glow')) S.map.setPaintProperty('tl-build-hi-glow', 'line-opacity', 0.30);
+    if (S.map.getLayer('tl-build-hi')) S.map.setPaintProperty('tl-build-hi', 'line-opacity', 0.96);
+    if (S.map.getLayer('tl-build-hi-casing')) S.map.setPaintProperty('tl-build-hi-casing', 'line-opacity', 0.90);
+    if (S.map.getLayer('tl-build-hi-glow')) S.map.setPaintProperty('tl-build-hi-glow', 'line-opacity', 0.34);
   }
   // 切换至下一条线路前的「先就位再开行」视口门控：先把目标线路起点平稳平移到可见视口中央，
   // 返回需要等待相机就位的时长（ms）；若起点已在可见中心附近则返回 0 立即开行。
@@ -5109,16 +5309,21 @@
     // ② 线末停顿展示期：保持镜头安静停驻在完工站点上，不提前飞走
     if (!active || t >= active.drawEndTime) return;
 
-    // ③ 沿线逐站推进期：60fps 平稳匀速跟焦，紧跟当前到达的具体车站并避让底部时间轴
+    // ③ 沿线逐站推进期：当线头离开视口中央安全区时再平稳缓动跟焦，大幅减少每帧微平移引发的瓦片频繁重拉与延迟
     if (now < (S.tl.flyInUntilMs || 0)) return;
     let xy = null;
     try { xy = S.map.project(trackCoord); } catch (e) { xy = null; }
     if (!xy) return;
+    const canvas = S.map.getCanvas();
+    const vw = canvas ? canvas.clientWidth : G.innerWidth;
+    const vh = canvas ? canvas.clientHeight : G.innerHeight;
+    const deadX = Math.max(36, vw * 0.14);
+    const deadY = Math.max(28, vh * 0.14);
     const dx = xy.x - spec.openCx;
     const dy = xy.y - spec.openCy;
-    if (Math.hypot(dx, dy) > 0.8) {
+    if (Math.abs(dx) > deadX || Math.abs(dy) > deadY) {
       const stepDt = Number.isFinite(dtSec) && dtSec > 0 ? Math.min(0.05, dtSec) : 0.016;
-      const alpha = 1 - Math.exp(-stepDt * 4.4);
+      const alpha = 1 - Math.exp(-stepDt * 3.2);
       S.map.panBy([dx * alpha, dy * alpha], { animate: false });
     }
   }
@@ -5159,16 +5364,13 @@
       const sg = segs[i];
       const eff = effOfSeg(sg);
       if (sg.startTime > t) {
-        // 线路批复 / 线路开工拉远闪动展示态：高亮对应新批复或新开工线路全貌（即使「批复/在建」关闭也清晰展现）
-        if (shHiTime != null && sg.isLocal) {
-          const cmpT = shHiType === 'plan' ? sg.approveTime : sg.buildTime;
-          if (Number.isFinite(cmpT) && Math.abs(cmpT - shHiTime) <= 0.12) {
-            buildHiFeats.push({
-              type: 'Feature',
-              geometry: { type: 'LineString', coordinates: sg.coords },
-              properties: { color: eff.color, sharedOffset: sg.sharedOffset },
-            });
-          }
+        // 线路批复 / 线路开工拉远闪动展示态：严格按目标区段清单高亮对应线路（排除联络线干扰）
+        if (shHi && segMatchesShowcaseEvent(sg, shHi)) {
+          buildHiFeats.push({
+            type: 'Feature',
+            geometry: { type: 'LineString', coordinates: sg.coords },
+            properties: { color: eff.color, sharedOffset: sg.sharedOffset },
+          });
         }
         // 严格四态演进：未批复不展示 → 已批复待开工浅色预显（tl-approved）→ 已开工虚线展示（tl-building）→ 已开通实线
         if (S.tl.buildOn && sg.isLocal) {
@@ -5202,6 +5404,14 @@
           geometry: { type: 'LineString', coordinates: sg.coords },
           properties: { color: eff.color, dash: sg.dash, local: sg.isLocal ? 1 : 0, sharedOffset: sg.sharedOffset },
         });
+        // 无论初通还是后续延伸/分段开通，当前开通批次的全部已完成区段均保持柔和外发光高亮直至停顿结束
+        if (activeBatch && sg.batchKey === activeBatch.key && sg.isLocal && !sg.isConnector) {
+          activeFeats.push({
+            type: 'Feature',
+            geometry: { type: 'LineString', coordinates: sg.coords },
+            properties: { color: eff.color, sharedOffset: sg.sharedOffset },
+          });
+        }
       } else {
         const segDur = Math.max(1e-6, sg.endTime - sg.startTime);
         const rawP = Math.max(0, Math.min(1, (t - sg.startTime) / segDur));
@@ -5251,7 +5461,7 @@
       S.tl.lastBuildSig = buildSig;
       S.map.getSource('tl-building').setData({ type: 'FeatureCollection', features: buildingFeats });
     }
-    const buildHiSig = (shHiTime != null ? (shHiType + ':' + shHiTime) : '') + ':' + buildHiFeats.length;
+    const buildHiSig = (shHi ? (shHi.id || (shHiType + ':' + shHiTime)) : '') + ':' + buildHiFeats.length;
     if (force || buildHiSig !== S.tl.lastBuildHiSig) {
       S.tl.lastBuildHiSig = buildHiSig;
       if (S.map.getSource('tl-build-hi')) {
@@ -5385,8 +5595,8 @@
       });
       eras.querySelectorAll('.tl-era-btn').forEach((eb) => eb.classList.toggle('active', eb === bestBtn));
     }
-    // 顶部各期建设规划批复横幅 + 右上角上海地铁关键事件列表同步
-    syncPlanBanner(displayT);
+    // 顶部关键事件横幅（批复/开工/开通/更名/站点） + 右上角上海地铁关键事件列表同步
+    syncPlanBanner(displayT, activeBatch);
     syncEventFeed(displayT, force);
 
     // 视口聚焦更新点（站级跟焦，若已开启且未处于起飞门控）
@@ -5402,19 +5612,34 @@
   }
 
   const TL_EVENT_TYPE_ZH = { plan: '批复', build: '开工', station: '站点', rename: '更名', open: '开通' };
+  const TL_BANNER_BADGE_ZH = { plan: '规划批复', build: '线路开工', station: '站点启用', rename: '车站更名', open: '线路开通' };
 
-  function syncPlanBanner(displayT) {
+  function syncPlanBanner(displayT, activeBatch) {
     const banner = $('tlPlanBanner');
     if (!banner) return;
     if (!S.tl.active) { banner.hidden = true; return; }
     banner.classList.toggle('panel-stowed', S.panelCollapsed);
     let shown = S.tl.activePlanBanner || null;
+    if (!shown && activeBatch) {
+      const stageZh = activeBatch.stage === 'opened' ? '正式开通' : (V.TIMELINE_STAGE_ZH[activeBatch.stage] || '开通');
+      const segTitle = activeBatch.lineName + (activeBatch.label ? (' ' + activeBatch.label) : '');
+      const dateStr = activeBatch.openText || V.formatDecimalYear(displayT);
+      const kmTxt = (Number.isFinite(activeBatch.totalKm) && activeBatch.totalKm > 0)
+        ? ('（本段约 ' + activeBatch.totalKm.toFixed(1) + ' km）') : '';
+      shown = {
+        id: 'batch:' + activeBatch.key,
+        type: 'open',
+        title: segTitle,
+        date: dateStr,
+        detail: dateStr + ' ' + stageZh + kmTxt,
+      };
+    }
     if (!shown) {
       const plans = S.tl.planApprovals || [];
       for (let i = plans.length - 1; i >= 0; i--) {
         const p = plans[i];
         if (displayT >= p.time - 0.02 && displayT <= p.time + 0.25) {
-          shown = p;
+          shown = Object.assign({ type: 'plan' }, p);
           break;
         }
       }
@@ -5422,24 +5647,30 @@
     if (!shown) {
       banner.hidden = true;
       banner.dataset.planId = '';
+      banner.dataset.type = '';
       return;
     }
+    const evType = shown.type || 'plan';
     if (banner.hidden || banner.dataset.planId !== shown.id) {
       banner.dataset.planId = shown.id;
+      banner.dataset.type = evType;
       const tEl = $('tlPlanTitle');
       const sEl = $('tlPlanSub');
-      if (shown.type === 'rename') {
-        if (tEl) tEl.textContent = '车站更名：' + (shown.title || '');
-        if (sEl) sEl.textContent = (shown.date ? (shown.date + ' ') : '') + (shown.detail || '');
-      } else if (shown.type === 'station') {
-        if (tEl) tEl.textContent = '暂缓站开通：' + (shown.title || '');
-        if (sEl) sEl.textContent = (shown.date ? (shown.date + ' ') : '') + (shown.detail || '');
-      } else if (shown.type === 'build') {
-        if (tEl) tEl.textContent = '线路开工：' + (shown.title || '');
-        if (sEl) sEl.textContent = (shown.date ? (shown.date + ' ') : '') + (shown.detail || '');
-      } else {
-        if (tEl) tEl.textContent = shown.title || '';
-        if (sEl) sEl.textContent = (shown.date ? (shown.date + '获批：') : '') + (shown.detail || '');
+      if (tEl) {
+        tEl.textContent = '';
+        const b = document.createElement('span');
+        b.className = 'tl-plan-badge';
+        b.textContent = TL_BANNER_BADGE_ZH[evType] || '里程碑';
+        tEl.append(b, document.createTextNode(shown.title || ''));
+      }
+      if (sEl) {
+        if (evType === 'plan') {
+          sEl.textContent = (shown.date ? (shown.date + '获批：') : '') + (shown.detail || '');
+        } else if (evType === 'open') {
+          sEl.textContent = shown.detail || ((shown.date ? (shown.date + ' ') : '') + '线路开通');
+        } else {
+          sEl.textContent = (shown.date ? (shown.date + ' ') : '') + (shown.detail || '');
+        }
       }
       banner.hidden = false;
     }
@@ -5500,14 +5731,16 @@
         S.tl.eventPanUntilMs = 0;
         S.tl.eventPauseUntilMs = 0;
         S.tl.eventPauseId = '';
-        S.tl.activePlanBanner = (ev.type === 'plan' || ev.type === 'rename' || ev.type === 'station' || ev.type === 'build') ? ev : null;
-        S.tl.showcaseHighlight = (ev.type === 'build' || ev.type === 'plan') ? { type: ev.type, time: ev.time, panDoneMs: 0, endMs: 0 } : null;
+        S.tl.activePlanBanner = (ev.type === 'plan' || ev.type === 'rename' || ev.type === 'station' || ev.type === 'build' || ev.type === 'open') ? ev : null;
+        S.tl.showcaseHighlight = (ev.type === 'build' || ev.type === 'plan')
+          ? { id: ev.id, type: ev.type, time: ev.time, targets: ev.targets || null, panDoneMs: 0, endMs: 0 }
+          : null;
         resetShowcaseFlashPaint();
         pruneTriggeredEventsAfter(ev.time);
         const ab = timelineActiveBatchAt(targetT);
         S.tl.arrivedBatchKey = ab ? ab.key : '';
         if (S.tl.followOn && (ev.type === 'build' || ev.type === 'plan') && S.map) {
-          panToShowcaseOverview(ev.type, ev.time);
+          panToShowcaseOverview(ev);
           renderTimelineFrame(true, 0, true);
         } else if (S.tl.followOn && Array.isArray(ev.coord) && ev.coord.length >= 2 && S.map) {
           const pad = tlCameraPadding();
@@ -5555,6 +5788,7 @@
     if (rk === 'l0016:人民广场') return 'g:g0023';
     if (rk === '国家会展中心') return 'g:g0076';
     if (rk === '上海科技馆' || rk === 'l0033:上海科技馆') return 'g:g0082';
+    if (rk === 'l0018:浦电路' || rk === '浦电路') return 'g:g0108';
     const wantLid = (Array.isArray(ev.lineIds) && ev.lineIds[0]) || (rk.indexOf(':') > 0 ? rk.split(':')[0] : '');
     const wantName = ev.stationName || (rk.indexOf(':') > 0 ? rk.split(':')[1] : rk);
     for (const lb of S.dispLabels || []) {
@@ -5585,15 +5819,17 @@
         if (S.tl.showcaseHighlight && S.map) {
           const sh = S.tl.showcaseHighlight;
           if (nowMs < sh.panDoneMs) {
-            if (S.map.getLayer('tl-build-hi')) S.map.setPaintProperty('tl-build-hi', 'line-opacity', 0.72);
-            if (S.map.getLayer('tl-build-hi-glow')) S.map.setPaintProperty('tl-build-hi-glow', 'line-opacity', 0.20);
+            if (S.map.getLayer('tl-build-hi')) S.map.setPaintProperty('tl-build-hi', 'line-opacity', 0.78);
+            if (S.map.getLayer('tl-build-hi-casing')) S.map.setPaintProperty('tl-build-hi-casing', 'line-opacity', 0.72);
+            if (S.map.getLayer('tl-build-hi-glow')) S.map.setPaintProperty('tl-build-hi-glow', 'line-opacity', 0.24);
           } else {
             // 镜头拉远就位后，让新批复 / 新开工线路清脆闪动 3 个脉冲，醒目呈现覆盖范围
             const dwellTotal = Math.max(400, sh.endMs - sh.panDoneMs);
             const frac = Math.max(0, Math.min(1, (nowMs - sh.panDoneMs) / dwellTotal));
             const pulse = 0.5 - 0.5 * Math.cos(frac * Math.PI * 6);
-            if (S.map.getLayer('tl-build-hi')) S.map.setPaintProperty('tl-build-hi', 'line-opacity', 0.18 + 0.82 * pulse);
-            if (S.map.getLayer('tl-build-hi-glow')) S.map.setPaintProperty('tl-build-hi-glow', 'line-opacity', 0.06 + 0.56 * pulse);
+            if (S.map.getLayer('tl-build-hi')) S.map.setPaintProperty('tl-build-hi', 'line-opacity', 0.24 + 0.76 * pulse);
+            if (S.map.getLayer('tl-build-hi-casing')) S.map.setPaintProperty('tl-build-hi-casing', 'line-opacity', 0.22 + 0.74 * pulse);
+            if (S.map.getLayer('tl-build-hi-glow')) S.map.setPaintProperty('tl-build-hi-glow', 'line-opacity', 0.08 + 0.58 * pulse);
           }
         }
         if (S.tl.renameAnim) {
@@ -5656,13 +5892,36 @@
         yps = (dwellSpan / targetDwellSec) * speed;
       }
     } else {
-      // 无活跃新线生长的空窗期：顺畅过渡到下一条即将开通的线路
-      const eraPace = ct < 2005.5 ? 1.15
-        : (ct >= 2006.8 && ct <= 2011.2 ? 0.72
-          : (ct >= 2026.8 && ct <= 2033.2 ? 0.62 : 0.90));
-      yps = TIMELINE_BASE_YPS * eraPace * speed;
+      // 无活跃新线生长的空窗期：自动压缩多年空白间隔（如 1990→1993→1995→1999），避免前期干等
+      const eraPace = ct < 2005.5 ? 1.25
+        : (ct >= 2006.8 && ct <= 2011.2 ? 0.82
+          : (ct >= 2026.8 && ct <= 2033.2 ? 0.72 : 0.95));
+      const baseYps = TIMELINE_BASE_YPS * eraPace * speed;
+      let nextMilestoneT = TIMELINE_MAX_T;
+      const batchesAll = S.tl.batches || [];
+      for (let bi = 0; bi < batchesAll.length; bi++) {
+        if (batchesAll[bi].startTime > ct + 0.005) {
+          nextMilestoneT = Math.min(nextMilestoneT, batchesAll[bi].startTime);
+          break;
+        }
+      }
+      const evsAll = S.tl.events || [];
+      for (let ei = 0; ei < evsAll.length; ei++) {
+        const ev0 = evsAll[ei];
+        if (!ev0.pauseMs || ev0.pauseMs <= 0 || S.tl.triggeredEventIds.has(ev0.id)) continue;
+        const evCmpT = ev0.time;
+        if (evCmpT > ct + 0.005) {
+          nextMilestoneT = Math.min(nextMilestoneT, evCmpT);
+          break;
+        }
+      }
+      const gapYears = Math.max(0, nextMilestoneT - ct);
+      const compressedYps = gapYears > 0.35
+        ? Math.min(5.2 * speed, Math.max(baseYps, (gapYears / 0.92) * speed))
+        : baseYps;
+      yps = compressedYps;
     }
-    const nextCt = Math.min(TIMELINE_MAX_T, ct + dt * yps);
+    let nextCt = Math.min(TIMELINE_MAX_T, ct + dt * yps);
 
     // 检测关键事件（建设规划批复、车站更名、暂缓站点开通、重大开工）：
     // 车站更名与已建未开站点开通逐一拉近视口特写，且相机平移耗时与特写停顿时间严格分段计算！
@@ -5697,7 +5956,7 @@
                 : Math.round(Math.max(450, ev.pauseMs / pauseScale)))));
         let panDur = 0;
         if (isShowcase && S.tl.followOn && S.map && nowMs >= (S.tl.userPanUntilMs || 0)) {
-          panDur = panToShowcaseOverview(ev.type, ev.time);
+          panDur = panToShowcaseOverview(ev);
           S.tl.lastFollowSig = '';
           S.tl.arrivedBatchKey = '';
         } else if (isCloseup && S.tl.followOn && S.map && nowMs >= (S.tl.userPanUntilMs || 0)) {
@@ -5740,7 +5999,7 @@
         S.tl.eventPauseUntilMs = nowMs + panDur + dwellMs;
         S.tl.activePlanBanner = (isShowcase || isCloseup) ? ev : null;
         S.tl.showcaseHighlight = isShowcase
-          ? { type: ev.type, time: ev.time, panDoneMs: nowMs + panDur, endMs: nowMs + panDur + dwellMs }
+          ? { id: ev.id, type: ev.type, time: ev.time, targets: ev.targets || null, panDoneMs: nowMs + panDur, endMs: nowMs + panDur + dwellMs }
           : null;
         if (ev.type === 'rename' || ev.type === 'station') {
           const rkKey = resolveRenameLabelKey(ev);
@@ -5767,6 +6026,11 @@
             extraOldKey = 'g:g0082:l0033';
             extraOldText = '迎春路';
             newText = '上海科技馆';
+          } else if (!isStOpen && rkKey === 'g:g0108' && ev.id === 'rn-l0018-pudian-l30') {
+            oldText = '向城路';
+            extraOldKey = 'g:g0108:l0020';
+            extraOldText = '浦电路';
+            newText = '浦电路';
           }
           S.tl.renameAnim = rkKey ? {
             evId: ev.id,
@@ -5874,7 +6138,10 @@
     rebuildTimelinePrecomp();
     setNormalLayersVisible(false);
     setTimelineLayersVisible(true);
-    if (isMobileViewport()) applySheetSnap('hidden');
+    if (isMobileViewport()) {
+      applySheetSnap('hidden');
+      S.tl.eventFeedCollapsed = true;
+    }
     if (S.tl.currentTime >= TIMELINE_MAX_T - 0.1) S.tl.currentTime = TIMELINE_MIN_T;
     S.tl.playing = !!autoPlay;
     S.tl.lastFrameMs = 0;

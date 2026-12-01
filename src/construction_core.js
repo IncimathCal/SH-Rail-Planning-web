@@ -59,8 +59,22 @@
     completed:   { rank: 3, label: '改造完成', color: '#0D9488' },
   };
 
+  const ELEVATED_STAGE_OVERRIDES = {
+    enclosure:  { label: '桩基/承台', short: '桩基' },
+    excavation: { label: '主体结构', short: '主体' },
+    backfill:   { label: '上部结构', short: '上部' },
+  };
+
   function getStationStage(code) {
     return STATION_STAGES[code] || STATION_STAGES.unstarted;
+  }
+
+  function getStationStageForType(code, stationType) {
+    const base = getStationStage(code);
+    if (stationType === 'elevated' && ELEVATED_STAGE_OVERRIDES[code]) {
+      return Object.assign({}, base, ELEVATED_STAGE_OVERRIDES[code]);
+    }
+    return base;
   }
 
   function getIntervalStage(code) {
@@ -252,7 +266,7 @@
       for (const s of snaps) {
         const code = (item.history || {})[s.id];
         if (!code) continue;
-        const meta = getStationStage(code);
+        const meta = kind === 'station' ? getStationStageForType(code, item.stationType) : getStationStage(code);
         if (code === 'unstarted') {
           prevKey = code;
           continue;
@@ -460,9 +474,10 @@
   function buildMapGeoJSON(data, snapId, opts) {
     const o = opts || {};
     const focusLineId = o.focusLineId || null;
+    const focusDepotId = o.focusDepotId || null;
     const categoryFilter = o.categoryFilter || 'all';
     const diff = o.diff || null;
-    const highlightDiff = !!o.highlightDiff;
+    const highlightDiff = !!(o.highlightDiff && diff && diff.prevSnapId);
 
     const twinFeatures = [];
     const singleFeatures = [];
@@ -477,7 +492,7 @@
       if (categoryFilter !== 'all' && ln.category !== categoryFilter) continue;
       if (!isLineStartedAt(ln, snapId)) continue;
       visibleLineIds.add(ln.id);
-      const dimmed = focusLineId && focusLineId !== ln.id ? 1 : 0;
+      const baseDimmed = (focusDepotId || (focusLineId && focusLineId !== ln.id)) ? 1 : 0;
 
       for (const iv of ln.intervals || []) {
         const h = iv.history[snapId];
@@ -486,6 +501,8 @@
           const upMeta = getIntervalStage(h.up);
           const dnMeta = getIntervalStage(h.down);
           const asymmetric = h.up !== h.down ? 1 : 0;
+          const upChanged = highlightDiff && ivDiff && ivDiff.upChanged ? 1 : 0;
+          const dnChanged = highlightDiff && ivDiff && ivDiff.downChanged ? 1 : 0;
           twinFeatures.push({
             type: 'Feature',
             geometry: { type: 'LineString', coordinates: iv.coords },
@@ -507,8 +524,8 @@
               otherStatus: h.down,
               otherLabel: dnMeta.label,
               asymmetric,
-              dimmed,
-              changed: highlightDiff && ivDiff && ivDiff.upChanged ? 1 : 0,
+              dimmed: baseDimmed || (highlightDiff && !upChanged ? 1 : 0),
+              changed: upChanged,
             },
           });
           twinFeatures.push({
@@ -532,12 +549,13 @@
               otherStatus: h.up,
               otherLabel: upMeta.label,
               asymmetric,
-              dimmed,
-              changed: highlightDiff && ivDiff && ivDiff.downChanged ? 1 : 0,
+              dimmed: baseDimmed || (highlightDiff && !dnChanged ? 1 : 0),
+              changed: dnChanged,
             },
           });
         } else {
           const stMeta = getIntervalStage(h.up);
+          const sChanged = highlightDiff && ivDiff && (ivDiff.upChanged || ivDiff.downChanged) ? 1 : 0;
           singleFeatures.push({
             type: 'Feature',
             geometry: { type: 'LineString', coordinates: iv.coords },
@@ -556,8 +574,8 @@
               status: h.up,
               statusLabel: stMeta.label,
               color: stMeta.color,
-              dimmed,
-              changed: highlightDiff && ivDiff && (ivDiff.upChanged || ivDiff.downChanged) ? 1 : 0,
+              dimmed: baseDimmed || (highlightDiff && !sChanged ? 1 : 0),
+              changed: sChanged,
             },
           });
         }
@@ -565,8 +583,9 @@
 
       for (const st of ln.stations || []) {
         const code = st.history[snapId];
-        const meta = getStationStage(code);
+        const meta = getStationStageForType(code, st.stationType);
         const isElevated = st.stationType === 'elevated';
+        const stChanged = highlightDiff && diff && diff.stations.has(st.id) ? 1 : 0;
         stationFeatures.push({
           type: 'Feature',
           geometry: { type: 'Point', coordinates: st.coord },
@@ -583,8 +602,8 @@
             color: meta.color,
             stroke: isElevated ? '#1D4ED8' : (st.stationType === 'reserved' ? '#9333EA' : meta.stroke),
             isShaft: st.stationType === 'shaft' ? 1 : 0,
-            dimmed,
-            changed: highlightDiff && diff && diff.stations.has(st.id) ? 1 : 0,
+            dimmed: baseDimmed || (highlightDiff && !stChanged ? 1 : 0),
+            changed: stChanged,
           },
         });
       }
@@ -596,9 +615,12 @@
       const code = dp.history[snapId];
       const dpStarted = getStationStage(code).rank >= STATION_STAGES.site_prep.rank;
       if (!dpStarted && !(dp.lineIds || []).some(id => visibleLineIds.has(id))) continue;
-      const dimmed = focusLineId && !(dp.lineIds || []).includes(focusLineId) ? 1 : 0;
-      const meta = getStationStage(code);
       const changed = highlightDiff && diff && diff.depots.has(dp.id) ? 1 : 0;
+      const focusDim = focusDepotId
+        ? (focusDepotId !== dp.id ? 1 : 0)
+        : (focusLineId && !(dp.lineIds || []).includes(focusLineId) ? 1 : 0);
+      const dimmed = focusDim || (highlightDiff && !changed ? 1 : 0);
+      const meta = getStationStage(code);
       depotFeatures.push({
         type: 'Feature',
         geometry: { type: 'Point', coordinates: dp.coord },
@@ -1304,10 +1326,11 @@
     const days = parseDateToDays(dateOrDays, false);
     const snapId = snapIdForDays(data, days);
     const focusLineId = o.focusLineId || null;
+    const focusDepotId = o.focusDepotId || null;
     const categoryFilter = o.categoryFilter || 'all';
     const selectedSet = toIdSet(o.selectedLineIds);
     const diff = o.diff || null;
-    const highlightDiff = !!o.highlightDiff;
+    const highlightDiff = !!(o.highlightDiff && diff && diff.prevSnapId);
 
     const twinFeatures = [];
     const singleFeatures = [];
@@ -1338,7 +1361,7 @@
         lineCount++;
         activeUnderConstIds.add(ln.id);
       }
-      const dimmed = focusLineId && focusLineId !== ln.id ? 1 : 0;
+      const baseDimmed = (focusDepotId || (focusLineId && focusLineId !== ln.id)) ? 1 : 0;
 
       for (const iv of ln.intervals || []) {
         const ivDiff = diff && diff.intervalTracks ? diff.intervalTracks.get(iv.id) : null;
@@ -1358,12 +1381,13 @@
           const asymmetric = upS.status !== dnS.status ? 1 : 0;
 
           const pushTwinTrack = (trackSide, trState, trMeta, otherMeta, reverseDir, changedFlag) => {
+            const effDim = baseDimmed || (highlightDiff && !changedFlag ? 1 : 0);
             const baseProps = {
               kind: 'interval', id: iv.id, lineId: ln.id, lineName: ln.shortName, lineColor: ln.color,
               name: iv.name, from: iv.from, to: iv.to, boreType: iv.boreType,
               track: trackSide, trackLabel: trackSide === 'up' ? '上行/左线' : '下行/右线',
               status: trState.status, statusLabel: trMeta.label,
-              otherLabel: otherMeta.label, asymmetric, dimmed, changed: changedFlag,
+              otherLabel: otherMeta.label, asymmetric, dimmed: effDim, changed: changedFlag,
               progressPct: Math.round(trState.progress * 100),
               tbmName: trState.tbmName || '',
             };
@@ -1392,7 +1416,7 @@
                   tbmName: trState.tbmName || '',
                   progressPct: Math.round(trState.progress * 100),
                   label: (trState.tbmName ? trState.tbmName + ' ' : '') + Math.round(trState.progress * 100) + '%',
-                  mode: 'boring', color: '#F59E0B', bearing: sliced.bearing, dimmed,
+                  mode: 'boring', color: '#F59E0B', bearing: sliced.bearing, dimmed: effDim,
                 },
               });
             } else {
@@ -1415,7 +1439,7 @@
                     tbmName: trState.tbmName || '',
                     progressPct: 0,
                     label: (trState.tbmName ? trState.tbmName + ' ' : '') + '下井',
-                    mode: 'shaft_ready', color: '#3B82F6', bearing: computeSegmentBearing(startPt, nextPt), dimmed,
+                    mode: 'shaft_ready', color: '#3B82F6', bearing: computeSegmentBearing(startPt, nextPt), dimmed: effDim,
                   },
                 });
               }
@@ -1433,12 +1457,14 @@
             if (r >= 3) trackDone++;
             else if (r === 2) trackBoring++;
           }
+          const sChanged = highlightDiff && ivDiff && (ivDiff.upChanged || ivDiff.downChanged) ? 1 : 0;
+          const effDim = baseDimmed || (highlightDiff && !sChanged ? 1 : 0);
           const baseProps = {
             kind: 'interval', id: iv.id, lineId: ln.id, lineName: ln.shortName, lineColor: ln.color,
             name: iv.name, from: iv.from, to: iv.to, boreType: iv.boreType,
             boreLabel: getBoreMeta(iv.boreType).label, track: 'single',
-            status: stS.status, statusLabel: stMeta.label, dimmed,
-            changed: highlightDiff && ivDiff && (ivDiff.upChanged || ivDiff.downChanged) ? 1 : 0,
+            status: stS.status, statusLabel: stMeta.label, dimmed: effDim,
+            changed: sChanged,
             progressPct: Math.round(stS.progress * 100),
             tbmName: stS.tbmName || '',
           };
@@ -1467,7 +1493,7 @@
                 tbmName: stS.tbmName || '',
                 progressPct: Math.round(stS.progress * 100),
                 label: (stS.tbmName ? stS.tbmName + ' ' : '') + Math.round(stS.progress * 100) + '%',
-                mode: 'boring', color: '#F59E0B', bearing: sliced.bearing, dimmed,
+                mode: 'boring', color: '#F59E0B', bearing: sliced.bearing, dimmed: effDim,
               },
             });
           } else {
@@ -1488,7 +1514,7 @@
                   tbmName: stS.tbmName || '',
                   progressPct: 0,
                   label: (stS.tbmName ? stS.tbmName + ' ' : '') + '下井',
-                  mode: 'shaft_ready', color: '#3B82F6', bearing: computeSegmentBearing(startPt, nextPt), dimmed,
+                  mode: 'shaft_ready', color: '#3B82F6', bearing: computeSegmentBearing(startPt, nextPt), dimmed: effDim,
                 },
               });
             }
@@ -1498,12 +1524,14 @@
 
       for (const st of ln.stations || []) {
         const code = evaluateStationAtDays(st, data, days);
-        const meta = getStationStage(code);
+        const meta = getStationStageForType(code, st.stationType);
         if (!isOpened && code !== 'operating') {
           stTotal++;
           if (meta.rank >= STATION_STAGES.capped.rank) stCapped++;
         }
         const isElevated = st.stationType === 'elevated';
+        const stChanged = highlightDiff && diff && diff.stations.has(st.id) ? 1 : 0;
+        const stDim = baseDimmed || (highlightDiff && !stChanged ? 1 : 0);
         stationFeatures.push({
           type: 'Feature',
           geometry: { type: 'Point', coordinates: st.coord },
@@ -1512,8 +1540,8 @@
             name: st.name, stationType: st.stationType, status: code, statusLabel: meta.label,
             color: meta.color,
             stroke: isElevated ? '#1D4ED8' : (st.stationType === 'reserved' ? '#9333EA' : meta.stroke),
-            isShaft: st.stationType === 'shaft' ? 1 : 0, dimmed,
-            changed: highlightDiff && diff && diff.stations.has(st.id) ? 1 : 0,
+            isShaft: st.stationType === 'shaft' ? 1 : 0, dimmed: stDim,
+            changed: stChanged,
           },
         });
       }
@@ -1533,8 +1561,11 @@
         depotTotal++;
         if (meta.rank >= STATION_STAGES.capped.rank) depotDone++;
       }
-      const dimmed = focusLineId && !(dp.lineIds || []).includes(focusLineId) ? 1 : 0;
       const changed = highlightDiff && diff && diff.depots.has(dp.id) ? 1 : 0;
+      const focusDim = focusDepotId
+        ? (focusDepotId !== dp.id ? 1 : 0)
+        : (focusLineId && !(dp.lineIds || []).includes(focusLineId) ? 1 : 0);
+      const dimmed = focusDim || (highlightDiff && !changed ? 1 : 0);
       depotFeatures.push({
         type: 'Feature',
         geometry: { type: 'Point', coordinates: dp.coord },
@@ -1715,6 +1746,7 @@
     VEHICLE_STAGES,
     RENO_STAGES,
     getStationStage,
+    getStationStageForType,
     getIntervalStage,
     getBoreMeta,
     getPrevSnapshotId,

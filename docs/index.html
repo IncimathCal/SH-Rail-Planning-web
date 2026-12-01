@@ -448,10 +448,10 @@
     .ns-dot-ex { background: #111111; }
     .ns-dot-ap { background: #777777; }
 
-    /* 底部五按钮区（显示线路/站名/底图/时间演变/在建进度；列表视图底部、署名行上方；线路页不显示） */
+    /* 底部四按钮区（显示线路/站名/底图/开通时间轴；列表视图底部、署名行上方；线路页不显示） */
     #cycleBar {
-      flex: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px;
-      padding: 9px 10px 10px; border-top: 1px solid var(--panel-border);
+      flex: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      padding: 9px 12px 10px; border-top: 1px solid var(--panel-border);
     }
     .cycle-cell { text-align: center; min-width: 0; }
     .cycle-cell button, .cycle-cell a.cycle-link {
@@ -686,7 +686,7 @@
     .tl-era-btn:hover { border-color: #000; color: #000; }
     .tl-era-btn.active { background: #000; color: #fff; border-color: #000; }
 
-    /* 各期建设规划批复顶部横幅（批复节点醒目展示 + 停顿） */
+    /* 顶部关键事件横幅（规划批复 / 线路开工 / 线路开通 / 车站更名 / 站点启用） */
     #tlPlanBanner {
       position: absolute;
       top: calc(16px + env(safe-area-inset-top, 0px));
@@ -694,28 +694,45 @@
       right: calc(310px + env(safe-area-inset-right, 0px));
       z-index: 16; pointer-events: none;
       display: flex; justify-content: center;
-      transition: left .3s ease, opacity .28s ease, transform .28s ease;
+      transition: left .3s ease, right .3s ease, opacity .28s ease, transform .28s ease;
     }
-    #tlPlanBanner.panel-stowed { left: calc(56px + env(safe-area-inset-left, 0px)); }
+    #tlPlanBanner.panel-stowed {
+      left: calc(64px + env(safe-area-inset-left, 0px));
+      right: calc(64px + env(safe-area-inset-right, 0px));
+    }
     #tlPlanBanner[hidden] { display: none; }
     .tl-plan-card {
-      max-width: 100%; padding: 9px 18px;
-      border-radius: 12px; border: 1.5px solid rgba(18, 28, 45, 0.32);
-      border-left: 4px solid #1e293b;
+      max-width: min(620px, 100%); padding: 9px 18px;
+      border-radius: 12px; border: 1.5px solid rgba(18, 28, 45, 0.28);
+      border-left: 4px solid #1e3a5f;
       text-align: center;
       box-shadow: 0 8px 26px rgba(15, 23, 42, 0.16);
       animation: tl-banner-in .32s cubic-bezier(.22, 1, .36, 1);
     }
+    #tlPlanBanner[data-type="plan"] .tl-plan-card { border-left-color: #1e3a5f; }
+    #tlPlanBanner[data-type="build"] .tl-plan-card { border-left-color: #b45309; }
+    #tlPlanBanner[data-type="open"] .tl-plan-card { border-left-color: #059669; }
+    #tlPlanBanner[data-type="rename"] .tl-plan-card { border-left-color: #6d28d9; }
+    #tlPlanBanner[data-type="station"] .tl-plan-card { border-left-color: #0f766e; }
     @keyframes tl-banner-in {
       from { opacity: 0; transform: translateY(-10px) scale(.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .tl-plan-title {
-      font-size: 16px; font-weight: 700; color: #0f172a; letter-spacing: 0.3px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      font-size: 15.5px; font-weight: 700; color: #0f172a; letter-spacing: 0.3px;
       line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
+    .tl-plan-badge {
+      flex: none; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      color: #fff; background: #1e3a5f; letter-spacing: 0.3px;
+    }
+    #tlPlanBanner[data-type="build"] .tl-plan-badge { background: #b45309; }
+    #tlPlanBanner[data-type="open"] .tl-plan-badge { background: #059669; }
+    #tlPlanBanner[data-type="rename"] .tl-plan-badge { background: #6d28d9; }
+    #tlPlanBanner[data-type="station"] .tl-plan-badge { background: #0f766e; }
     .tl-plan-sub {
-      margin-top: 2px; font-size: 11.5px; color: #334155;
+      margin-top: 3px; font-size: 11.5px; color: #334155;
       line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
@@ -848,36 +865,55 @@
     .lp-row:not(.lp-row-arrow) { cursor: pointer; }
     .lp-row:not(.lp-row-arrow):hover { background: var(--hover); }
     .lp-divider { border-top: 1px solid var(--panel-border); margin: 14px 2px; }
-    .lp-inter { position: relative; min-height: 24px; display: flex; align-items: center; }
-    /* 接入标注：直角短线统一向右渐变到透明（回避支线/联络实际方向未定义），色＝标注
-       所属线的标志色（往支线＝支线色 / 往主线＝主线色 / 联络＝对方线色） */
-    .lp-mark {
-      display: inline-flex; align-items: center; gap: 4px;
-      border: 0; background: none; padding: 3px 4px; margin: 0;
-      font: inherit; color: #000; cursor: pointer; border-radius: 4px;
+    .lp-inter {
+      position: relative; min-height: 28px; display: flex; align-items: center; flex-wrap: wrap;
+      gap: 4px; padding: 3px 0 3px 27px;
     }
-    .lp-mark:hover { background: var(--hover); }
-    .lp-mark-tail { width: 24px; height: 4px; border-radius: 2px; flex: none; }
-    .lp-mark-txt { font-size: 12px; line-height: 1.3; white-space: nowrap; }
-    .lp-inter .lp-mark { margin-left: 6px; }
-    /* 换乘信息（2026-11-27 用户需求）：站行末尾右侧对齐（margin-left:auto）「小色点＋
-       线名」，可点＝跳该线线路页（返回回原线路页）。次要信息弱一档＝12px 灰字（仍黑白灰
-       体系，主站名黑 14px 拉开层级）；色点＝线路标志色（黑白灰 UI 的彩色例外，与 lp-mark
-       尾线/节点描边同源）。真数据单站最多 6 条换乘（上海南站），一行放不下自然换行收紧：
-       .lp-row 已 flex-wrap，本区内部再 wrap、row-gap 2px 行距贴紧；直接可见不 hover 才显 */
+    /* 跨线 / 支线 / 联络关系胶囊徽标（替代旧粗糙渐隐短线，层次清晰不压站名） */
+    .lp-mark {
+      display: inline-flex; align-items: center; gap: 5px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      border-left: 3px solid var(--mk-color, #64748b);
+      background: rgba(255, 255, 255, 0.78);
+      padding: 2px 7px 2px 6px; margin: 2px 0;
+      font: inherit; color: #111827; cursor: pointer; border-radius: 999px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      transition: background .15s ease, border-color .15s ease, transform .15s ease;
+    }
+    .lp-mark:hover {
+      background: rgba(255, 255, 255, 0.98);
+      border-color: var(--mk-color, #111827);
+      transform: translateY(-0.5px);
+    }
+    .lp-mark-icon {
+      flex: none; width: 13px; height: 13px; display: inline-flex; align-items: center; justify-content: center;
+      color: var(--mk-color, #64748b);
+    }
+    .lp-mark-kind {
+      flex: none; font-size: 9.5px; font-weight: 700; line-height: 1.25;
+      padding: 1px 5px; border-radius: 999px;
+      color: #ffffff; background: var(--mk-color, #64748b);
+      letter-spacing: 0.2px;
+    }
+    .lp-mark-txt { font-size: 11.5px; font-weight: 500; line-height: 1.3; white-space: nowrap; color: #111827; }
+    .lp-mark-arrow { font-size: 11px; color: #6b7280; margin-left: -1px; }
+    .lp-inter .lp-mark { margin-left: 0; }
+    /* 换乘信息胶囊：紧致圆角徽标，清晰区分于支线/联络/共线 */
     .lp-xfer {
       margin-left: auto;
       display: inline-flex; flex-wrap: wrap; justify-content: flex-end;
-      gap: 2px 2px;
+      gap: 3px 4px;
     }
     .lp-xfer-item {
-      display: inline-flex; align-items: center; gap: 3px;
-      border: 0; background: none; padding: 2px 3px; margin: 0;
-      font: inherit; cursor: pointer; border-radius: 4px;
+      display: inline-flex; align-items: center; gap: 4px;
+      border: 1px solid rgba(0, 0, 0, 0.09); background: rgba(255, 255, 255, 0.65);
+      padding: 1.5px 6px 1.5px 5px; margin: 0;
+      font: inherit; cursor: pointer; border-radius: 999px;
+      transition: background .14s ease, border-color .14s ease;
     }
-    .lp-xfer-item:hover { background: var(--hover); }
-    .lp-xfer-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; }
-    .lp-xfer-name { font-size: 12px; line-height: 1.3; color: #555555; white-space: nowrap; }
+    .lp-xfer-item:hover { background: rgba(255, 255, 255, 0.96); border-color: rgba(0, 0, 0, 0.28); }
+    .lp-xfer-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; }
+    .lp-xfer-name { font-size: 11px; line-height: 1.3; color: #334155; white-space: nowrap; font-weight: 500; }
 
     /* ---- 环线表达（2026-11-28 用户改版，真机目验裁定「C 形回环线诡异」）：只留
        段顶「环线」小字＋rail 头尾与出省端同款箭头（lp-rail-head/lp-rail-tail 端
@@ -924,11 +960,36 @@
     }
     .lp-shared-tag {
       display: inline-flex; align-items: center; gap: 4px;
-      font-size: 12px; line-height: 1.3; color: #555555; white-space: nowrap;
+      font-size: 10.5px; font-weight: 500; line-height: 1.3; color: #334155; white-space: nowrap;
+      padding: 1.5px 7px 1.5px 6px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72); border: 1px dashed rgba(0, 0, 0, 0.16);
     }
     .lp-shared-tag::before {
-      content: ''; flex: none; width: 9px; height: 3px; border-radius: 1.5px;
+      content: ''; flex: none; width: 10px; height: 3.5px; border-radius: 2px;
       background: var(--shared-color, #888888);
+    }
+    /* 车站详情页跨线/联络/共线关系卡 */
+    .st-rel-box {
+      margin: 8px 0 10px; padding: 9px 11px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.56); border: 1px solid var(--panel-border);
+    }
+    .st-rel-cap {
+      font-size: 11px; font-weight: 600; color: #475569; margin-bottom: 6px;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .st-rel-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .st-rel-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px 3px 7px; border-radius: 999px; cursor: pointer;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      border-left: 3px solid var(--rel-color, #64748b);
+      background: rgba(255, 255, 255, 0.85); color: #111827; font: inherit; font-size: 11.5px;
+      transition: background .14s ease, border-color .14s ease;
+    }
+    .st-rel-chip:hover { background: #ffffff; border-color: var(--rel-color, #111827); }
+    .st-rel-badge {
+      font-size: 9.5px; font-weight: 700; color: #fff; background: var(--rel-color, #64748b);
+      padding: 1px 5px; border-radius: 999px; line-height: 1.25;
     }
 
     /* ---- 车站页（2026-11-27 点击车站）：顶条/标题区复用线路页（lp-head/lp-name），
@@ -1127,19 +1188,35 @@
       /* 经纬读数尺等图上小字同步放大一档（站名标签放大走 viewer.js labelScale 断点乘数，
          此处只管 SVG 静态字号） */
       #coordinateRuler text { font-size: 12.5px; }
-      /* 移动端时间轴控制条：浮在收起把手上方全宽排布 */
+      /* 移动端时间轴控制条与顶栏避让（避免与右上角徽标/事件列表重叠） */
+      #brandBadge {
+        top: calc(10px + env(safe-area-inset-top, 0px));
+        right: calc(10px + env(safe-area-inset-right, 0px));
+      }
+      #brandLogo { width: 34px; height: 34px; }
       #timelineDock, #timelineDock.panel-stowed {
         left: 8px; right: 8px;
         bottom: calc(54px + env(safe-area-inset-bottom, 0px));
-        padding: 9px 10px 8px;
+        padding: 8px 10px 7px;
       }
-      .tl-kpis { width: 100%; margin-left: 0; gap: 10px; margin-top: 4px; }
-      #tlDateLabel { font-size: 17px; min-width: 84px; }
-      .tl-controls { flex-wrap: wrap; gap: 6px; }
+      .tl-head { gap: 6px; }
+      .tl-kpis { width: 100%; margin-left: 0; gap: 10px; margin-top: 2px; }
+      #tlDateLabel { font-size: 16px; min-width: 80px; }
+      .tl-controls { flex-wrap: wrap; gap: 5px; }
+      .tl-btn { height: 26px; padding: 0 7px; font-size: 11px; }
       .tl-slider-wrap { order: -1; flex-basis: 100%; }
-      #tlPlanBanner, #tlPlanBanner.panel-stowed { left: 10px; right: 10px; top: calc(10px + env(safe-area-inset-top, 0px)); }
-      .tl-plan-title { font-size: 13px; white-space: normal; }
-      #tlEventFeed { top: calc(60px + env(safe-area-inset-top, 0px)); right: 8px; width: 220px; max-height: 185px; }
+      #tlPlanBanner, #tlPlanBanner.panel-stowed {
+        left: 8px; right: 52px;
+        top: calc(10px + env(safe-area-inset-top, 0px));
+      }
+      .tl-plan-card { padding: 7px 11px; }
+      .tl-plan-title { font-size: 12.5px; white-space: normal; flex-wrap: wrap; }
+      .tl-plan-sub { font-size: 10.5px; white-space: normal; }
+      #tlEventFeed {
+        top: calc(52px + env(safe-area-inset-top, 0px));
+        right: 8px; width: min(238px, calc(100vw - 16px)); max-height: 185px;
+      }
+      #tlEventFeed.is-collapsed { width: auto; }
     }
   </style>
 </head>
@@ -1248,12 +1325,8 @@
             </div>
           </div>
           <div class="cycle-cell">
-            <button id="btnTimeline" type="button">演变</button>
-            <div class="cycle-cap">时间轴</div>
-          </div>
-          <div class="cycle-cell">
-            <a class="cycle-link" href="construction.html">进度</a>
-            <div class="cycle-cap">在建进度</div>
+            <button id="btnTimeline" type="button">演进</button>
+            <div class="cycle-cap">开通时间轴</div>
           </div>
         </div>
       </div>
@@ -1351,10 +1424,10 @@
       <div class="tl-slider-wrap">
         <input id="tlSlider" type="range" min="1990" max="2040" step="0.02" value="1993">
       </div>
-      <button id="tlSpeed" class="tl-btn" type="button">1×</button>
-      <button id="tlFollow" class="tl-btn" type="button" title="开启后自动先将目标线路起点平移至视口中央，再逐站平滑跟焦">聚焦更新</button>
-      <button id="tlBuild" class="tl-btn on" type="button" title="已批复线路以浅色预显，已开工线路以彩色虚线呈现">批复/在建</button>
-      <button id="tlGhost" class="tl-btn" type="button" title="叠加全网远期蓝图底影（默认关闭，未批复线路不提前展示）">蓝图</button>
+      <button id="tlSpeed" class="tl-btn" type="button" title="切换播放倍速">1×</button>
+      <button id="tlFollow" class="tl-btn" type="button" title="开启后自动平移镜头，跟随当前批复、开工或开通的线路">镜头跟随</button>
+      <button id="tlBuild" class="tl-btn on" type="button" title="显示已批复待建线路（浅色）与已开工在建线路（虚线）">显示在建</button>
+      <button id="tlGhost" class="tl-btn" type="button" title="叠加远期规划全网线网底影作为参考">全网底影</button>
     </div>
     <div class="tl-eras" id="tlEras">
       <button type="button" class="tl-era-btn" data-year="1990.20">1990 开工</button>
@@ -1385,7 +1458,7 @@
        ② python -X utf8 tools/serve.py  →  http://localhost:8000/index.html
        正式发布：python -X utf8 tools/publish.py 生成 docs/ 快照（含 net/，GitHub Pages 项目页相对路径不破）。 -->
   <script src="assets/vendor/maplibre-gl.js"></script>
-  <script src="src/viewer_core.js?v=20261129b"></script>
-  <script src="src/viewer.js?v=20261129b"></script>
+  <script src="src/viewer_core.js?v=20261201a"></script>
+  <script src="src/viewer.js?v=20261201a"></script>
 </body>
 </html>

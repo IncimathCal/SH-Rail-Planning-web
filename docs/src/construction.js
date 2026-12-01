@@ -36,6 +36,7 @@
     categoryFilter: 'all',
     searchQuery: '',
     focusLineId: null,
+    focusDepotId: null,
     selectedLineIds: new Set(),
     chartLineId: null,
     chartSnapId: null,
@@ -293,8 +294,8 @@
       layout: { 'line-cap': 'round', 'line-join': 'round' },
       paint: {
         'line-color': '#e11d48',
-        'line-width': ['interpolate', ['linear'], ['zoom'], 9, 11, 13, 19],
-        'line-opacity': ['case', ['==', ['get', 'dimmed'], 1], 0.06, 0.42],
+        'line-width': ['interpolate', ['linear'], ['zoom'], 9, 13, 13, 22],
+        'line-opacity': ['case', ['==', ['get', 'dimmed'], 1], 0.06, 0.68],
       },
     });
     map.addLayer({
@@ -352,7 +353,7 @@
       source: 'iv-twin',
       filter: ['all', ['==', ['get', 'track'], 'up'], ['==', ['get', 'changed'], 1]],
       layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': '#e11d48', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 6.5, 13, 11], 'line-offset': upOffset, 'line-opacity': ['case', ['==', ['get', 'dimmed'], 1], 0.05, 0.45] },
+      paint: { 'line-color': '#e11d48', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 8.2, 13, 13.5], 'line-offset': upOffset, 'line-opacity': ['case', ['==', ['get', 'dimmed'], 1], 0.05, 0.68] },
     });
     map.addLayer({
       id: 'iv-twin-down-diff',
@@ -360,7 +361,7 @@
       source: 'iv-twin',
       filter: ['all', ['==', ['get', 'track'], 'down'], ['==', ['get', 'changed'], 1]],
       layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': '#e11d48', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 6.5, 13, 11], 'line-offset': dnOffset, 'line-opacity': ['case', ['==', ['get', 'dimmed'], 1], 0.05, 0.45] },
+      paint: { 'line-color': '#e11d48', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 8.2, 13, 13.5], 'line-offset': dnOffset, 'line-opacity': ['case', ['==', ['get', 'dimmed'], 1], 0.05, 0.68] },
     });
 
     // 上行线（深色边 + 进度填色）
@@ -426,9 +427,9 @@
       source: 'stations',
       filter: ['==', ['get', 'changed'], 1],
       paint: {
-        'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 7, 13, 12],
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 9.5, 13, 15.5],
         'circle-color': '#e11d48',
-        'circle-opacity': ['case', ['==', ['get', 'dimmed'], 1], 0.05, 0.35],
+        'circle-opacity': ['case', ['==', ['get', 'dimmed'], 1], 0.05, 0.56],
       },
     });
     map.addLayer({
@@ -457,9 +458,9 @@
       source: 'depots',
       filter: ['==', ['get', 'changed'], 1],
       paint: {
-        'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 10, 13, 16],
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 12, 13, 19],
         'circle-color': '#e11d48',
-        'circle-opacity': ['case', ['==', ['get', 'dimmed'], 1], 0.05, 0.35],
+        'circle-opacity': ['case', ['==', ['get', 'dimmed'], 1], 0.05, 0.56],
       },
     });
     map.addLayer({
@@ -648,13 +649,17 @@
       const feats = map.queryRenderedFeatures(e.point, { layers: interactiveLayers });
       if (!feats.length) {
         $('detailCard').hidden = true;
+        if (S.focusDepotId) {
+          S.focusDepotId = null;
+          refreshAll();
+        }
         return;
       }
       const p = feats[0].properties;
       if (p.kind === 'tbm_head') showIntervalDetail(p.lineId, p.ivId);
       else if (p.kind === 'station') showStationDetail(p.lineId, p.id);
       else if (p.kind === 'interval') showIntervalDetail(p.lineId, p.id);
-      else if (p.kind === 'depot') showDepotDetail(p.id);
+      else if (p.kind === 'depot') focusDepot(p.id, false);
       else if (p.kind === 'renovation') showRenovationDetail(p.id);
     });
 
@@ -871,6 +876,7 @@
 
     const geo = C.buildMapGeoJSONAtDate(S.data, S.curDays, {
       focusLineId: S.focusLineId,
+      focusDepotId: S.focusDepotId,
       categoryFilter: S.categoryFilter,
       selectedLineIds: S.selectedLineIds,
       diff: S.diff,
@@ -1031,6 +1037,59 @@
     if (S.selectedLineIds.size > 0) fitSelectedLinesBounds();
   }
 
+  // 动态测算四边可见面板占据区域，确保聚焦线路/基地的起终点绝不被左侧栏、顶栏、右图例或底部抽屉遮挡
+  function getMapFitPadding() {
+    const vw = window.innerWidth || 1280;
+    const vh = window.innerHeight || 800;
+    const isNarrow = vw <= 900;
+    let left = 36, right = 36, top = 40, bottom = 48;
+
+    const panel = $('panel');
+    if (panel && !panel.classList.contains('collapsed')) {
+      const r = panel.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        if (!isNarrow) left = Math.max(left, Math.round(r.right + 28));
+        else top = Math.max(top, Math.round(r.bottom + 16));
+      }
+    }
+    const hud = $('topHud');
+    if (hud && !hud.hidden) {
+      const r = hud.getBoundingClientRect();
+      if (r.height > 0 && r.bottom < vh * 0.55) top = Math.max(top, Math.round(r.bottom + 24));
+    }
+    const leg = $('legendCard');
+    if (leg && !leg.hidden && getComputedStyle(leg).display !== 'none') {
+      const r = leg.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        if (!isNarrow) right = Math.max(right, Math.round((vw - r.left) + 28));
+      }
+    }
+    const strip = $('stripDrawer');
+    if (strip && !strip.hidden) {
+      const r = strip.getBoundingClientRect();
+      if (r.height > 0) bottom = Math.max(bottom, Math.round((vh - r.top) + 26));
+    }
+    const dock = $('snapDock');
+    if (dock && !dock.hidden) {
+      const r = dock.getBoundingClientRect();
+      if (r.height > 0) bottom = Math.max(bottom, Math.round((vh - r.top) + 26));
+    }
+
+    const maxH = Math.round(vw * 0.72);
+    if (left + right > maxH) {
+      const scale = maxH / (left + right);
+      left = Math.round(left * scale);
+      right = Math.round(right * scale);
+    }
+    const maxV = Math.round(vh * 0.72);
+    if (top + bottom > maxV) {
+      const scale = maxV / (top + bottom);
+      top = Math.round(top * scale);
+      bottom = Math.round(bottom * scale);
+    }
+    return { top, right, bottom, left };
+  }
+
   function fitSelectedLinesBounds() {
     if (!S.mapReady || !S.selectedLineIds.size) return;
     let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
@@ -1045,7 +1104,7 @@
     }
     if (isFinite(minX)) {
       S.map.fitBounds([[minX, minY], [maxX, maxY]], {
-        padding: { top: 115, bottom: 210, left: 400, right: 280 },
+        padding: getMapFitPadding(),
         maxZoom: 12.6,
         duration: 650,
       });
@@ -1170,10 +1229,18 @@
 
     const curSnap = (S.data.snapshots || []).find((s) => s.id === S.snapId);
     $('snapNoteText').textContent = `时间线事件流：共 ${stream.length} 条记录（拖动滑块或点击事件定位并查看 @J_C_Y114 微博）`;
+    const diffEl = $('diffSummaryText');
     if (S.diff && S.diff.prevSnapId) {
-      $('diffSummaryText').textContent = `基准对照 ${S.snapId}（较 ${S.diff.prevSnapId}：站 +${S.diff.stations.size}，区间 +${S.diff.intervals.size}）`;
+      if (S.highlightDiff) {
+        diffEl.textContent = `本期变化高亮 ${S.diff.prevSnapId} → ${S.snapId}：已突出 ${S.diff.stations.size} 座车站、${S.diff.intervals.size} 处区间，其余工点已淡化`;
+        diffEl.classList.add('is-diff-on');
+      } else {
+        diffEl.textContent = `对照 ${S.diff.prevSnapId} → ${S.snapId}：车站进展 ${S.diff.stations.size} 座，区间进展 ${S.diff.intervals.size} 处`;
+        diffEl.classList.remove('is-diff-on');
+      }
     } else {
-      $('diffSummaryText').textContent = curSnap ? curSnap.note : '';
+      diffEl.textContent = curSnap ? curSnap.note : '';
+      diffEl.classList.remove('is-diff-on');
     }
     $('btnDiffToggle').classList.toggle('on', S.highlightDiff);
   }
@@ -1306,10 +1373,7 @@
       }).join('');
       box.querySelectorAll('.item-card').forEach((el) => {
         el.addEventListener('click', () => {
-          const dp = S.data.depots.find((x) => x.id === el.dataset.depotId);
-          if (!dp) return;
-          S.map.flyTo({ center: dp.coord, zoom: 13.5, duration: 700 });
-          showDepotDetail(dp.id);
+          focusDepot(el.dataset.depotId, true);
         });
       });
     } else if (S.activeTab === 'vehicles') {
@@ -1368,25 +1432,46 @@
     }
   }
 
-  // ---- 聚焦线路 & J_C_Y114 风格线性进度条抽屉 ----
+  // ---- 聚焦线路 & 车辆基地（互斥高亮，点击基地自动清除线路聚焦） ----
   function focusLine(lineId) {
     if (S.focusLineId === lineId) {
       clearFocus();
       return;
     }
+    S.focusDepotId = null;
     S.focusLineId = lineId;
     const ln = S.data.lines.find((l) => l.id === lineId);
     if (!ln) return;
     refreshAll();
     const bounds = C.computeLineBounds(ln, S.data.depots);
     if (bounds && S.mapReady) {
-      const leftPad = $('panel').classList.contains('collapsed') ? 50 : 380;
-      S.map.fitBounds(bounds, { padding: { top: 60, right: 80, bottom: 320, left: leftPad }, maxZoom: 13.5, duration: 750 });
+      const pad = getMapFitPadding();
+      S.map.fitBounds(bounds, { padding: pad, maxZoom: 13.5, duration: 750 });
     }
+  }
+
+  function focusDepot(dpId, fly) {
+    const dp = S.data && S.data.depots.find((x) => x.id === dpId);
+    if (!dp) return;
+    S.focusLineId = null;
+    S.focusDepotId = dp.id;
+    $('stripDrawer').hidden = true;
+    refreshAll();
+    if (fly !== false && S.mapReady) {
+      const pad = getMapFitPadding();
+      S.map.flyTo({
+        center: dp.coord,
+        zoom: 13.8,
+        offset: [(pad.left - pad.right) / 2, (pad.top - pad.bottom) / 2],
+        duration: 700,
+      });
+    }
+    showDepotDetail(dp.id);
   }
 
   function clearFocus() {
     S.focusLineId = null;
+    S.focusDepotId = null;
     $('stripDrawer').hidden = true;
     $('detailCard').hidden = true;
     refreshAll();
@@ -1408,7 +1493,7 @@
     for (let i = 0; i < ln.stations.length; i++) {
       const st = ln.stations[i];
       const code = C.evaluateStationAtDays(st, S.data, S.curDays);
-      const meta = C.getStationStage(code);
+      const meta = C.getStationStageForType ? C.getStationStageForType(code, st.stationType) : C.getStationStage(code);
       const changed = S.highlightDiff && S.diff && S.diff.stations.has(st.id);
       const cls = [
         'str-node',
@@ -1514,11 +1599,7 @@
     });
     drawer.querySelectorAll('[data-jump-depot]').forEach((el) => {
       el.addEventListener('click', () => {
-        const dp = S.data.depots.find((x) => x.id === el.dataset.jumpDepot);
-        if (dp) {
-          S.map.flyTo({ center: dp.coord, zoom: 13.5, duration: 600 });
-          showDepotDetail(dp.id);
-        }
+        focusDepot(el.dataset.jumpDepot, true);
       });
     });
   }
@@ -1608,7 +1689,13 @@
       </div>
       ${extraNote ? `<div class="dc-sec" style="font-size:11.5px;color:#334155">${esc(extraNote)}</div>` : ''}
     `;
-    $('btnCloseDetail').addEventListener('click', () => { card.hidden = true; });
+    $('btnCloseDetail').addEventListener('click', () => {
+      card.hidden = true;
+      if (S.focusDepotId) {
+        S.focusDepotId = null;
+        refreshAll();
+      }
+    });
     bindWeiboExpandButtons(card);
   }
 
@@ -1646,7 +1733,7 @@
     if (!st) return;
     const typeLabel = { underground: '地下站', elevated: '高架/地面站', ground: '地面站', shaft: '区间风井/工作井', reserved: '预留车站' }[st.stationType] || st.stationType;
     const code = C.evaluateStationAtDays(st, S.data, S.curDays);
-    const cur = C.getStationStage(code);
+    const cur = C.getStationStageForType ? C.getStationStageForType(code, st.stationType) : C.getStationStage(code);
     const curDisp = C.daysToDisplay(S.curDays);
     const rows = `
       <div class="dc-row"><span>当前状态 (${esc(curDisp)})</span><span class="stage-pill" style="background:${cur.color};color:${cur.textColor}">${esc(cur.label)}</span></div>
@@ -2157,6 +2244,19 @@
       $('stripDrawer').classList.toggle('panel-stowed', collapsed);
       $('topHud').classList.toggle('panel-stowed', collapsed);
     });
+
+    // 移动端默认收起侧边面板与顶部节点明细，优先露出清晰地图
+    if (window.innerWidth <= 767) {
+      $('panel').classList.add('collapsed');
+      $('panelToggleBtn').classList.add('stowed');
+      $('panelToggleBtn').textContent = '›';
+      $('snapDock').classList.add('panel-stowed');
+      $('stripDrawer').classList.add('panel-stowed');
+      $('topHud').classList.add('panel-stowed', 'collapsed');
+      $('btnHudToggle').textContent = '节点 ▸';
+      $('legendCard').classList.add('collapsed');
+      $('legendArrow').textContent = '▸';
+    }
   }
 
   // ---- 启动 ----
