@@ -331,16 +331,21 @@ assert(nfFallbackPlats.some((f) => {
   return Math.abs(c[0] - stJsb.geometry.coordinates[0]) < 0.003 && Math.abs(c[1] - stJsb.geometry.coordinates[1]) < 0.002;
 }), 'A109: real_platforms.geojson must include a real-scale platform at the relocated 金山北站');
 
-// A110: 南枫线金山段 (l0062 seg 7..11) must be C2-smooth with zero abrupt corners (< 6 deg per vertex)
-for (let si = 7; si <= 11; si++) {
-  const segF = linesFC.features.find((f) => f.properties.lineId === 'l0062' && f.properties.segIndex === si);
-  assert(segF, `l0062 seg ${si} must exist`);
+// A110 & A114: Refined mainline segments (l0062 seg 7..11, l0033 seg 28, l0013 seg 32) must be dense C2-smooth curves (< 6 deg/vertex)
+const smoothChecks = [
+  ['l0062', 7], ['l0062', 8], ['l0062', 9], ['l0062', 10], ['l0062', 11],
+  ['l0033', 28], ['l0013', 32],
+];
+for (const [lid, si] of smoothChecks) {
+  const segF = linesFC.features.find((f) => f.properties.lineId === lid && f.properties.segIndex === si);
+  assert(segF, `${lid} seg ${si} must exist`);
   const pts = segF.geometry.coordinates;
+  assert(pts.length >= 15, `${lid} seg ${si} must be a refined multi-vertex curve (>=15 pts), got ${pts.length}`);
   for (let i = 1; i < pts.length - 1; i++) {
     const b1 = Math.atan2((pts[i][0] - pts[i - 1][0]) * 95600, (pts[i][1] - pts[i - 1][1]) * 111100) * 180 / Math.PI;
     const b2 = Math.atan2((pts[i + 1][0] - pts[i][0]) * 95600, (pts[i + 1][1] - pts[i][1]) * 111100) * 180 / Math.PI;
     const turn = Math.abs(((b2 - b1 + 540) % 360) - 180);
-    assert(turn < 6.0, `A110: abrupt kink (${turn.toFixed(2)} deg) on l0062 seg ${si} idx ${i} at ${JSON.stringify(pts[i])}`);
+    assert(turn < 6.0, `Abrupt kink (${turn.toFixed(2)} deg) on ${lid} seg ${si} idx ${i} at ${JSON.stringify(pts[i])}`);
   }
 }
 

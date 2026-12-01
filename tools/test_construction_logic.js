@@ -414,4 +414,37 @@ test('A108: Nanfeng Jinshan section uses 沪府规划〔2026〕165号 alignment 
   assert.strictEqual(cleaned.includes('·'), false, 'construction_progress.json must not contain non-station middle-dots');
 });
 
+test('A113: All 15 Shanghai under-construction depots sit in verified 2024-2026 official parcels with smooth curved leadTracks', () => {
+  const shanghaiDepotBounds = {
+    'dp-chengjiang':  [121.445, 121.454, 31.080, 31.085],
+    'dp-tieshan':     [121.443, 121.452, 31.380, 31.386], // 2024-07-25 relocated SW of 铁山路/宝杨路
+    'dp-zhenru':      [121.407, 121.414, 31.256, 31.262], // south of Line 20 (府村路以西/礼泉路以北)
+    'dp-huadong':     [121.641, 121.650, 31.314, 31.321], // 沪府规划〔2024〕131号 华东路以北/集海路以东
+    'dp-liuchen':     [121.701, 121.709, 31.152, 31.158], // 南六公路以东/川沙路以西/六陈路以北
+    'dp-dongjing':    [121.640, 121.648, 31.292, 31.297],
+    'dp-chenjiazhen': [121.844, 121.854, 31.542, 31.551], // NW of 裕安站
+    'dp-beizhai':     [121.336, 121.343, 31.228, 31.234], // west of S20 (北翟路1350号)
+    'dp-dongjing12':  [121.239, 121.246, 31.088, 31.093], // 沪府规划〔2025〕171号 沈砖公路/刘五公路西南
+    'dp-huanchengbei':[121.472, 121.481, 30.963, 30.970], // east of 望园路 / south of S324
+    'dp-madong':      [121.289, 121.298, 31.366, 31.374], // 沪府规划〔2025〕199号 G1503以南/澄浏中路以东
+    'dp-shenkun':     [121.324, 121.331, 31.170, 31.178], // SSE of Hongqiao T2
+    'dp-xiayan':      [121.787, 121.795, 31.062, 31.071], // east of G1503 / north of 拱极东路
+    'dp-qingpu':      [121.102, 121.111, 31.130, 31.138], // QPC10007 TOD parcel NE of 青浦新城南
+    'dp-zhujing':     [121.211, 121.222, 30.892, 30.897], // 沪府规划〔2026〕165号 south of 亭枫公路
+  };
+  for (const [id, [minLon, maxLon, minLat, maxLat]] of Object.entries(shanghaiDepotBounds)) {
+    const dp = data.depots.find(d => d.id === id);
+    assert.ok(dp, `Missing Shanghai depot ${id}`);
+    const [lon, lat] = dp.coord;
+    assert.ok(lon >= minLon && lon <= maxLon && lat >= minLat && lat <= maxLat,
+      `${id} coord [${lon}, ${lat}] outside verified parcel [${minLon}..${maxLon}, ${minLat}..${maxLat}]`);
+    assert.ok(Array.isArray(dp.leadTrack) && dp.leadTrack.length >= 10,
+      `${id} must have smooth multi-vertex curved leadTrack (>=10 pts), got ${dp.leadTrack && dp.leadTrack.length}`);
+    const minDistToCoordM = Math.min(...dp.leadTrack.map(pt =>
+      Math.hypot((pt[0] - lon) * 95500, (pt[1] - lat) * 111100)
+    ));
+    assert.ok(minDistToCoordM < 30, `${id} leadTrack must pass through depot coord (<30m), got ${minDistToCoordM.toFixed(1)}m`);
+  }
+});
+
 console.log(`All ${passed} construction_core & JCYChart tests PASSED.`);
