@@ -3768,55 +3768,100 @@
       }
     }
     const w = wrap.clientWidth, h = wrap.clientHeight, M = 60;   // 视口外裁剪边距
-    // 站名文字随画布等比缩放（2026-11-22 用户指示「站名和站点也一样，以 z11 为界」）：
-    // z≥11 恒 1、z<11 按 2^(z−11)——与线宽/站圈同一规则（V.labelScale），挂 transform 末尾
-    // 随标签自身锚点缩不漂移；百分比偏移（-50%/-140%）基于自身盒子也同步缩小，自然贴近站点。
-    // 移动端（2026-11-28）：整体放大一档＝labelScale 再乘断点乘数 V.MOBILE_LABEL_SCALE
-    //（12px→15px、13px→16.25px，组站/普通站同乘）——桌面端不乘（zf 恒 ≤1，拼接行为逐位
-    // 不变：z≥11 时 zf=1 不拼、z<11 时照旧）。
-    const zf = V.labelScale(map.getZoom()) * (isMobileViewport() ? V.MOBILE_LABEL_SCALE : 1);
+    const isMob = isMobileViewport();
+    const zf = V.labelScale(map.getZoom()) * (isMob ? V.MOBILE_LABEL_SCALE : 1);
     const zfTxt = zf !== 1 ? ' scale(' + zf.toFixed(3) + ')' : '';
-    const seen = new Set();
+    // 按优先级做 2D 包围盒防叠避让（移动端高密度站名彻底杜绝文字堆叠，放大后逐级显现）
+    const estTextPx = (str, fs) => {
+      let units = 0;
+      for (let ci = 0; ci < str.length; ci++) {
+        units += str.charCodeAt(ci) > 255 ? 1.04 : 0.62;
+      }
+      return Math.max(fs * 2.0, units * fs + 8);
+    };
+    const candidates = [];
     for (const it of items) {
       let xy;
       // 标签定位过 S.dispCoord（显示侧变换：gaode 下与瓦片同帧；S.dispLabels 本身恒 WGS84）
       try { xy = map.project(S.dispCoord(it.lon, it.lat)); } catch (e) { continue; }
       if (!xy) continue;
       if (xy.x < -M || xy.y < -M || xy.x > w + M || xy.y > h + M) continue;
+      const isRenameTarget = Boolean(ra && (it.key === ra.key || (ra.extraOldKey && it.key === ra.extraOldKey)));
+      const isSelectedStation = Boolean(stationKey && it.key === stationKey);
+      const isTlAct = Boolean(S.tl.active && it.tlActive);
+      const lineCnt = Array.isArray(it.lineIds) ? it.lineIds.length : 1;
+      let prio = 1000;
+      if (isRenameTarget) prio = 10000;
+      else if (isSelectedStation) prio = 9000;
+      else if (isTlAct) prio = 8000 + Math.min(15, lineCnt) * 40 + (it.group ? 100 : 0);
+      else if (it.group) prio = 5000 + Math.min(20, lineCnt) * 100;
+      else if (S.focus) prio = 2500;
+      const txt = (S.tl.active && it.displayName != null) ? it.displayName : (it.name || '');
+      candidates.push({ it, xy, txt, prio, force: isRenameTarget || isSelectedStation });
+    }
+    candidates.sort((a, b) => (b.prio - a.prio) || (a.it.key < b.it.key ? -1 : a.it.key > b.it.key ? 1 : 0));
+
+    const padX = isMob ? 7 : 4;
+    const padY = isMob ? 6 : 3;
+    const placedBoxes = []; // [x0, y0, x1, y1]
+    const seen = new Set();
+    for (const cand of candidates) {
+      const { it, xy, txt, force } = cand;
+      const baseFs = it.group ? 13 : 12;
+      const fs = Math.max(7, baseFs * zf);
+      const bw = estTextPx(txt, fs);
+      const bh = fs * 1.32 + 4;
+      // translate(-50%, -140%) with transform-origin: 50% 140% places box above anchor xy.y
+      const x0 = xy.x - bw * 0.5 - padX;
+      const x1 = xy.x + bw * 0.5 + padX;
+      const y1 = xy.y - bh * 0.36 + padY;
+      const y0 = y1 - bh - padY * 2;
+      if (!force) {
+        let hit = false;
+        for (let pi = 0; pi < placedBoxes.length; pi++) {
+          const b = placedBoxes[pi];
+          if (x0 < b[2] && x1 > b[0] && y0 < b[3] && y1 > b[1]) {
+            hit = true;
+            break;
+          }
+        }
+        if (hit) continue;
+      }
+      placedBoxes.push([x0, y0, x1, y1]);
       seen.add(it.key);
-      let txt = (S.tl.active && it.displayName != null) ? it.displayName : (it.name || '');
+      let dispTxt = txt;
       let animOp = null;
       let animDy = 0;
       let animScale = 1;
       let animCls = '';
       if (ra && (it.key === ra.key || (ra.extraOldKey && it.key === ra.extraOldKey))) {
         const isExtra = Boolean(ra.extraOldKey && it.key === ra.extraOldKey);
-        const oldT = isExtra ? (ra.extraOldText || txt) : (ra.oldText || txt);
-        const newT = ra.newText || txt;
+        const oldT = isExtra ? (ra.extraOldText || dispTxt) : (ra.oldText || dispTxt);
+        const newT = ra.newText || dispTxt;
         if (nowAnimMs < ra.fadeOutStartMs) {
-          txt = oldT;
+          dispTxt = oldT;
           animOp = 1;
           animScale = 1.15;
           animCls = 'old';
         } else if (nowAnimMs < ra.swapMs) {
           const p = Math.max(0, Math.min(1, (nowAnimMs - ra.fadeOutStartMs) / Math.max(1, ra.swapMs - ra.fadeOutStartMs)));
-          txt = oldT;
+          dispTxt = oldT;
           animOp = Math.max(0, 1 - p * p);
           animDy = -9 * p;
           animScale = 1.15 - 0.18 * p;
           animCls = 'old';
         } else if (nowAnimMs < ra.fadeInStartMs) {
-          txt = isExtra ? oldT : newT;
+          dispTxt = isExtra ? oldT : newT;
           animOp = 0;
           animScale = 1;
         } else if (nowAnimMs < ra.fadeInEndMs) {
           if (isExtra) {
-            txt = oldT;
+            dispTxt = oldT;
             animOp = 0;
           } else {
             const p = Math.max(0, Math.min(1, (nowAnimMs - ra.fadeInStartMs) / Math.max(1, ra.fadeInEndMs - ra.fadeInStartMs)));
             const ease = 1 - Math.pow(1 - p, 3);
-            txt = newT;
+            dispTxt = newT;
             animOp = ease;
             animDy = 7 * (1 - ease);
             animScale = 1.32 - 0.18 * ease;
@@ -3824,10 +3869,10 @@
           }
         } else {
           if (isExtra) {
-            txt = oldT;
+            dispTxt = oldT;
             animOp = 0;
           } else {
-            txt = newT;
+            dispTxt = newT;
             animOp = 1;
             animScale = 1.14;
             animCls = 'new';
@@ -3838,14 +3883,14 @@
       if (!el) {
         el = document.createElement('div');
         el.className = 'map-label' + (it.group ? ' is-group' : '') + (it.tlActive ? ' is-tl-active' : '') + (it.deferred ? ' is-deferred' : '');
-        el.textContent = txt;
-        el.dataset.text = txt;   // 双层外描边 ::before content:attr(data-text) 数据源
+        el.textContent = dispTxt;
+        el.dataset.text = dispTxt;   // 双层外描边 ::before content:attr(data-text) 数据源
         wrap.appendChild(el);
         S.labelPool.set(it.key, el);
       } else {
-        if (el.dataset.text !== txt) {
-          el.textContent = txt;
-          el.dataset.text = txt;
+        if (el.dataset.text !== dispTxt) {
+          el.textContent = dispTxt;
+          el.dataset.text = dispTxt;
         }
         el.classList.toggle('is-group', !!it.group);
         el.classList.toggle('is-tl-active', !!(S.tl.active && it.tlActive));

@@ -798,10 +798,14 @@
     const north = b.getNorth() + 0.02;
     const w = map.getContainer().clientWidth;
     const h = map.getContainer().clientHeight;
+    const isMob = w <= 768;
+    const padX = isMob ? 6 : 4;
+    const padY = isMob ? 5 : 3;
     const showDepot = S.layers.depots;
     const showReno = S.layers.renovations;
     const showSt = S.layers.stations;
 
+    const cands = [];
     for (let i = 0; i < S.labelNodes.length; i++) {
       const item = S.labelNodes[i];
       let allow = z >= item.minZoom;
@@ -814,7 +818,6 @@
       if (allow && (item.lon < west || item.lon > east || item.lat < south || item.lat > north)) {
         allow = false;
       }
-
       if (!allow) {
         if (item.vis) {
           item.el.style.display = 'none';
@@ -822,7 +825,6 @@
         }
         continue;
       }
-
       const pt = map.project(item.coord);
       if (pt.x < -80 || pt.x > w + 80 || pt.y < -40 || pt.y > h + 40) {
         if (item.vis) {
@@ -831,13 +833,49 @@
         }
         continue;
       }
+      const isDim = item.el.classList.contains('is-dimmed');
+      const isChanged = item.el.classList.contains('is-changed');
+      let prio = item.kind === 'tbm' ? 1000 : (item.kind === 'depot' ? 850 : (item.kind === 'reno' ? 650 : 400));
+      if (isChanged) prio += 180;
+      if (isDim) prio -= 500;
+      cands.push({ item, pt, prio, idx: i });
+    }
+    cands.sort((a, b) => (b.prio - a.prio) || (a.idx - b.idx));
+
+    const placed = [];
+    for (let ci = 0; ci < cands.length; ci++) {
+      const { item, pt } = cands[ci];
+      const txt = item.el.textContent || '';
+      const fs = item.kind === 'tbm' ? 10.5 : (item.kind === 'depot' ? 11.5 : 11);
+      let units = 0;
+      for (let k = 0; k < txt.length; k++) units += txt.charCodeAt(k) > 255 ? 1.05 : 0.62;
+      const bw = Math.max(30, units * fs + 12);
+      const bh = item.kind === 'tbm' ? 17 : 19;
+      const dy = item.kind === 'depot' ? -14 : (item.kind === 'reno' ? -13 : -9);
+      const nx = Math.round(pt.x);
+      const ny = Math.round(pt.y + dy);
+      const x0 = nx - bw * 0.5 - padX;
+      const x1 = nx + bw * 0.5 + padX;
+      const y1 = ny + padY;
+      const y0 = ny - bh - padY;
+
+      let hit = false;
+      for (let pi = 0; pi < placed.length; pi++) {
+        const b = placed[pi];
+        if (x0 < b[2] && x1 > b[0] && y0 < b[3] && y1 > b[1]) { hit = true; break; }
+      }
+      if (hit) {
+        if (item.vis) {
+          item.el.style.display = 'none';
+          item.vis = false;
+        }
+        continue;
+      }
+      placed.push([x0, y0, x1, y1]);
       if (!item.vis) {
         item.el.style.display = '';
         item.vis = true;
       }
-      const dy = item.kind === 'depot' ? -14 : (item.kind === 'reno' ? -13 : -9);
-      const nx = Math.round(pt.x);
-      const ny = Math.round(pt.y + dy);
       if (nx !== item.tx || ny !== item.ty) {
         item.tx = nx;
         item.ty = ny;

@@ -1085,6 +1085,7 @@
     if (z < 11.4) return;
     const w = map.getContainer().clientWidth;
     const h = map.getContainer().clientHeight;
+    const isMob = w <= 768;
     const dc = S.dispCoord;
     const activeY = currentActiveYear();
     const placed = [];
@@ -1092,11 +1093,11 @@
     const tryPlace = (name, lon, lat, cls) => {
       const pt = map.project(dc(lon, lat));
       if (pt.x < 10 || pt.x > w - 10 || pt.y < 10 || pt.y > h - 10) return;
-      const bw = Math.max(36, name.length * 11 + 8);
-      const bh = 16;
+      const bw = Math.max(38, name.length * (isMob ? 13 : 11) + (isMob ? 12 : 8));
+      const bh = isMob ? 21 : 17;
       for (let i = 0; i < placed.length; i++) {
         const o = placed[i];
-        if (Math.abs(pt.x - o[0]) < (bw + o[2]) * 0.52 && Math.abs(pt.y - o[1]) < bh) return;
+        if (Math.abs(pt.x - o[0]) < (bw + o[2]) * (isMob ? 0.56 : 0.52) && Math.abs(pt.y - o[1]) < bh) return;
       }
       placed.push([pt.x, pt.y, bw]);
       const el = document.createElement('div');
