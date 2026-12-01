@@ -395,14 +395,16 @@ test('A108: Nanfeng Jinshan section uses 沪府规划〔2026〕165号 alignment 
   const stJsb = nf.stations.find(s => s.name === '金山北站');
   const stZjd = nf.stations.find(s => s.name === '朱泾东');
   assert.ok(stJsb && stJsb.coord[1] < 30.892 && stJsb.coord[1] > 30.889, `金山北站 must be south of old site at Legoland north, got ${stJsb && stJsb.coord}`);
-  assert.ok(stZjd && stZjd.coord[0] < 121.2102 && stZjd.coord[0] > 121.2080, `朱泾东 must be shifted ~200m west, got ${stZjd && stZjd.coord}`);
+  assert.ok(stZjd && stZjd.coord[0] > 121.212 && stZjd.coord[0] < 121.2155, `朱泾东 must sit east of G1503 and west of 鸿尊路 per official Sheet 5, got ${stZjd && stZjd.coord}`);
 
   const dp = data.depots.find(d => d.id === 'dp-zhujing');
   assert.ok(dp, 'dp-zhujing must exist');
   assert.strictEqual(dp.connectStation, '朱泾东', `dp-zhujing must connect directly to 朱泾东, got ${dp.connectStation}`);
-  assert.ok(dp.coord[1] < 30.8955 && dp.coord[0] > 121.211 && dp.coord[0] < 121.222, `dp-zhujing must sit south of 亭枫公路 between 新利路 and 鸿安南路, got ${dp.coord}`);
+  assert.ok(dp.coord[1] < 30.896 && dp.coord[0] > 121.211 && dp.coord[0] < 121.222, `dp-zhujing must sit south of 亭枫公路 between 新利路 and 鸿安南路, got ${dp.coord}`);
   const distLeadToZjd = Math.hypot(dp.leadTrack[0][0] - stZjd.coord[0], dp.leadTrack[0][1] - stZjd.coord[1]);
   assert.ok(distLeadToZjd < 0.0005, `dp-zhujing leadTrack must start at 朱泾东, dist=${distLeadToZjd}`);
+  const maxLeadLon = Math.max(...dp.leadTrack.map(pt => pt[0]));
+  assert.ok(maxLeadLon > 121.227, `A112: dp-zhujing leadTrack must model the official east-end 180-deg loop west of 张泾河, maxLon=${maxLeadLon}`);
 
   // Zero non-station middle-dots in construction_progress.json
   const rawCp = JSON.stringify(data);

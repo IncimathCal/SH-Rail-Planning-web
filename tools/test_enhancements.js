@@ -318,8 +318,8 @@ const stZjd = stopsFC.features.find((f) => f.properties.sid === 'l0062-s08');
 const stZjd57 = stopsFC.features.find((f) => f.properties.sid === 'l0057-s12');
 assert(stJsb && stJsb.geometry.coordinates[1] < 30.892 && stJsb.geometry.coordinates[1] > 30.889 && stJsb.geometry.coordinates[0] > 121.086 && stJsb.geometry.coordinates[0] < 121.095,
   `A107: 南枫线金山北站 must be relocated south to 兴豪路以东/乐缤路以北 (Legoland north), got ${JSON.stringify(stJsb && stJsb.geometry.coordinates)}`);
-assert(stZjd && stZjd.geometry.coordinates[0] < 121.2102 && stZjd.geometry.coordinates[0] > 121.2080,
-  `A107: 南枫线朱泾东站 must be shifted ~200m west of G1503, got ${JSON.stringify(stZjd && stZjd.geometry.coordinates)}`);
+assert(stZjd && stZjd.geometry.coordinates[0] > 121.212 && stZjd.geometry.coordinates[0] < 121.2155,
+  `A112: 南枫线朱泾东站 must sit east of G1503 and west of 鸿尊路 per official Sheet 5, got ${JSON.stringify(stZjd && stZjd.geometry.coordinates)}`);
 assert(stZjd57 && Math.hypot(stZjd57.geometry.coordinates[0] - stZjd.geometry.coordinates[0], stZjd57.geometry.coordinates[1] - stZjd.geometry.coordinates[1]) < 0.0001,
   'A107: 嘉青松金线朱泾东站 (g0333) must stay co-located with 南枫线朱泾东站');
 const nfJsbGeom = realConGeom.stations['nf-st2'];
