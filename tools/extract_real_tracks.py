@@ -1480,20 +1480,41 @@ def main():
                     break
             if has_pdf_plat:
                 continue
-            # 沿前后站切线方向构造真实尺寸站台矩形
-            p_prev = st_list[idx_s - 1][2] if idx_s > 0 else None
-            p_next = st_list[idx_s + 1][2] if idx_s + 1 < len(st_list) else None
-            if p_prev and p_next:
-                dx = (p_next[0] - p_prev[0]) * M_PER_DEG_LON
-                dy = (p_next[1] - p_prev[1]) * M_PER_DEG_LAT
-            elif p_next:
-                dx = (p_next[0] - pt[0]) * M_PER_DEG_LON
-                dy = (p_next[1] - pt[1]) * M_PER_DEG_LAT
-            elif p_prev:
-                dx = (pt[0] - p_prev[0]) * M_PER_DEG_LON
-                dy = (pt[1] - p_prev[1]) * M_PER_DEG_LAT
+            # 沿局部线路切线方向构造真实尺寸站台矩形（避免站距过大时弦线方向偏离实际股道）
+            tx_acc, ty_acc = 0.0, 0.0
+            for seg_item in segs_for_line:
+                c_pts = seg_item["coords"]
+                if len(c_pts) < 2:
+                    continue
+                for k in range(len(c_pts) - 1):
+                    a_p, b_p = c_pts[k], c_pts[k + 1]
+                    mid_p = [(a_p[0] + b_p[0]) * 0.5, (a_p[1] + b_p[1]) * 0.5]
+                    if dist_m(pt, mid_p) <= 350.0 or dist_m(pt, a_p) <= 220.0 or dist_m(pt, b_p) <= 220.0:
+                        sdx = (b_p[0] - a_p[0]) * M_PER_DEG_LON
+                        sdy = (b_p[1] - a_p[1]) * M_PER_DEG_LAT
+                        slen = math.hypot(sdx, sdy)
+                        if slen > 1.0:
+                            # Align direction consistently when summing adjacent segments
+                            if (tx_acc * sdx + ty_acc * sdy) < 0.0:
+                                sdx, sdy = -sdx, -sdy
+                            tx_acc += sdx
+                            ty_acc += sdy
+            if math.hypot(tx_acc, ty_acc) > 1.0:
+                dx, dy = tx_acc, ty_acc
             else:
-                dx, dy = 1.0, 0.0
+                p_prev = st_list[idx_s - 1][2] if idx_s > 0 else None
+                p_next = st_list[idx_s + 1][2] if idx_s + 1 < len(st_list) else None
+                if p_prev and p_next:
+                    dx = (p_next[0] - p_prev[0]) * M_PER_DEG_LON
+                    dy = (p_next[1] - p_prev[1]) * M_PER_DEG_LAT
+                elif p_next:
+                    dx = (p_next[0] - pt[0]) * M_PER_DEG_LON
+                    dy = (p_next[1] - pt[1]) * M_PER_DEG_LAT
+                elif p_prev:
+                    dx = (pt[0] - p_prev[0]) * M_PER_DEG_LON
+                    dy = (pt[1] - p_prev[1]) * M_PER_DEG_LAT
+                else:
+                    dx, dy = 1.0, 0.0
             nrm = math.hypot(dx, dy) or 1.0
             ux, uy = dx / nrm, dy / nrm
             length_m = 220.0 if is_sub else 180.0

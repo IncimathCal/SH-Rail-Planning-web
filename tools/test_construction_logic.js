@@ -390,4 +390,26 @@ test('A89, A92, A93: Elevated station wording (no 开挖), focusDepotId dims lin
   assert.ok(unchangedSt.every(f => f.properties.dimmed === 1), 'Unchanged stations must dim in diff mode');
 });
 
+test('A108: Nanfeng Jinshan section uses 沪府规划〔2026〕165号 alignment and Zhujing depot sits south of Tingfeng Hwy connected to 朱泾东', () => {
+  const nf = data.lines.find(l => l.id === 'nanfeng');
+  const stJsb = nf.stations.find(s => s.name === '金山北站');
+  const stZjd = nf.stations.find(s => s.name === '朱泾东');
+  assert.ok(stJsb && stJsb.coord[1] < 30.892 && stJsb.coord[1] > 30.889, `金山北站 must be south of old site at Legoland north, got ${stJsb && stJsb.coord}`);
+  assert.ok(stZjd && stZjd.coord[0] < 121.2102 && stZjd.coord[0] > 121.2080, `朱泾东 must be shifted ~200m west, got ${stZjd && stZjd.coord}`);
+
+  const dp = data.depots.find(d => d.id === 'dp-zhujing');
+  assert.ok(dp, 'dp-zhujing must exist');
+  assert.strictEqual(dp.connectStation, '朱泾东', `dp-zhujing must connect directly to 朱泾东, got ${dp.connectStation}`);
+  assert.ok(dp.coord[1] < 30.8955 && dp.coord[0] > 121.211 && dp.coord[0] < 121.222, `dp-zhujing must sit south of 亭枫公路 between 新利路 and 鸿安南路, got ${dp.coord}`);
+  const distLeadToZjd = Math.hypot(dp.leadTrack[0][0] - stZjd.coord[0], dp.leadTrack[0][1] - stZjd.coord[1]);
+  assert.ok(distLeadToZjd < 0.0005, `dp-zhujing leadTrack must start at 朱泾东, dist=${distLeadToZjd}`);
+
+  // Zero non-station middle-dots in construction_progress.json
+  const rawCp = JSON.stringify(data);
+  const allowedDots = ['一大会址·黄陂南路', '一大会址·新天地', '蟠祥路·国家会计学院'];
+  let cleaned = rawCp;
+  for (const nm of allowedDots) cleaned = cleaned.split(nm).join('');
+  assert.strictEqual(cleaned.includes('·'), false, 'construction_progress.json must not contain non-station middle-dots');
+});
+
 console.log(`All ${passed} construction_core & JCYChart tests PASSED.`);

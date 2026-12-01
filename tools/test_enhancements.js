@@ -312,6 +312,25 @@ assert(plan3Adj2 && plan3Adj2.time === 2026.78 && plan3Adj2.date === '2026年10�
 const planYrd = timeline.keyEvents.find((e) => e.id === 'plan-yrd');
 assert(planYrd && planYrd.targets.some((t) => t[0] === 'l0051'), 'A105: plan-yrd must explicitly target 奉贤线 (l0051)');
 
+// A107-A109: 南枫线金山段 沪府规划〔2026〕165号 选线专项规划局部调整
+const stJsb = stopsFC.features.find((f) => f.properties.sid === 'l0062-s10');
+const stZjd = stopsFC.features.find((f) => f.properties.sid === 'l0062-s08');
+const stZjd57 = stopsFC.features.find((f) => f.properties.sid === 'l0057-s12');
+assert(stJsb && stJsb.geometry.coordinates[1] < 30.892 && stJsb.geometry.coordinates[1] > 30.889 && stJsb.geometry.coordinates[0] > 121.086 && stJsb.geometry.coordinates[0] < 121.095,
+  `A107: 南枫线金山北站 must be relocated south to 兴豪路以东/乐缤路以北 (Legoland north), got ${JSON.stringify(stJsb && stJsb.geometry.coordinates)}`);
+assert(stZjd && stZjd.geometry.coordinates[0] < 121.2102 && stZjd.geometry.coordinates[0] > 121.2080,
+  `A107: 南枫线朱泾东站 must be shifted ~200m west of G1503, got ${JSON.stringify(stZjd && stZjd.geometry.coordinates)}`);
+assert(stZjd57 && Math.hypot(stZjd57.geometry.coordinates[0] - stZjd.geometry.coordinates[0], stZjd57.geometry.coordinates[1] - stZjd.geometry.coordinates[1]) < 0.0001,
+  'A107: 嘉青松金线朱泾东站 (g0333) must stay co-located with 南枫线朱泾东站');
+const nfJsbGeom = realConGeom.stations['nf-st2'];
+assert(nfJsbGeom && nfJsbGeom.polygons && nfJsbGeom.polygons[0][0][1] < 30.892,
+  'A109: trackmap real_construction_geom nf-st2 (金山北站) must reflect relocated Legoland-north site');
+const nfFallbackPlats = realPlats.features.filter((f) => f.properties.lid === 'l0062');
+assert(nfFallbackPlats.some((f) => {
+  const c = f.geometry.coordinates[0][0];
+  return Math.abs(c[0] - stJsb.geometry.coordinates[0]) < 0.003 && Math.abs(c[1] - stJsb.geometry.coordinates[1]) < 0.002;
+}), 'A109: real_platforms.geojson must include a real-scale platform at the relocated 金山北站');
+
 console.log('ALL ENHANCEMENT TESTS PASSED!');
 console.log(JSON.stringify({
   physicalStations: netAll.total.stations,
